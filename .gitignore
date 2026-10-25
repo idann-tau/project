@@ -29,7 +29,9 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
-~$*                 # Office lock files, e.g. ~$presentation.pptx
+# Office lock files, e.g. ~$presentation.pptx. NOTE: .gitignore has no
+# trailing comments - the whole line is the pattern, so this one is alone.
+~$*
 
 # ── video ──────────────────────────────────────────────────────────────────
 *.mp4
