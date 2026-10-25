@@ -1,0 +1,51 @@
+23:52:30 search process 24768 ready in 0.0 s
+23:52:30 frame 1: DJI notification bar 190 px
+23:52:30 frame 1: start global search (process)
+23:52:39 frame 48: global answered nothing
+23:52:39 frame 48: start global search (process)
+23:52:47 frame 96: global answered nothing
+23:52:47 frame 96: start global search (process)
+23:52:54   level camera instead of [2.58, 1.08, 0.4] pitch 20: [2.68, 0.96, 0.81] pitch 3, 15 edges 3.92 px
+23:52:54 frame 124: (rect seen: window above bed 15 edges 3.92 px at [2.68, 0.96, 0.81] yaw 168; gyro yaw - ok=False anchor -)
+23:52:54 frame 124: rectangle window above bed on this frame: 15 edges 3.92 px at [2.68, 0.96, 0.81]
+23:52:56 frame 130: (rect seen: picture mat 13 edges 3.59 px at [2.11, 1.22, 1.58] yaw 168; gyro yaw - ok=False anchor -)
+23:52:56 frame 130: rectangle picture mat on this frame: 13 edges 3.59 px at [2.11, 1.22, 1.58]
+23:52:56 frame 131: global answered nothing
+23:52:56 frame 131: start global search (process)
+23:52:59   level camera instead of [2.64, 1.2, 0.52] pitch 23: [2.68, 0.76, 1.18] pitch 0, 11 edges 1.85 px
+23:52:59 frame 136: (rect seen: window above bed 11 edges 1.85 px at [2.68, 0.76, 1.18] yaw 175; gyro yaw - ok=False anchor -)
+23:52:59 frame 136: rectangle window above bed on this frame: 11 edges 1.85 px at [2.68, 0.76, 1.18]
+23:53:02   level camera instead of [2.63, 1.2, 0.49] pitch 23: [2.7, 0.92, 1.25] pitch 3, 13 edges 2.86 px
+23:53:02 frame 139: (rect seen: window above bed 13 edges 2.86 px at [2.7, 0.92, 1.25] yaw 179; gyro yaw - ok=False anchor -)
+23:53:02 frame 139: rectangle window above bed on this frame: 13 edges 2.86 px at [2.7, 0.92, 1.25]
+23:53:02 frame 139: rectangle confirmed (2 agreeing) - tracking
+23:53:05 frame 147: global answered nothing
+23:53:08 frame 154: start lost search (process)
+23:53:11 frame 175: lost answered nothing
+23:53:11 frame 175: start lost search (process)
+23:53:13 frame 195: lost answered nothing
+23:53:13 frame 195: start lost search (process)
+23:53:14 frame 201: expected in view (gyro yaw 118): nothing named
+23:53:15 frame 201: (rect seen: picture 11 edges 2.73 px at [2.09, 1.27, 1.65] yaw 128; gyro yaw 118 ok=True anchor [2.82, 1.0, 1.32])
+23:53:15 frame 201: rectangle picture on this frame: 11 edges 2.73 px at [2.09, 1.27, 1.65]
+23:53:15 frame 201: re-found by the picture rectangle (agrees with the gyro)
+23:53:16 frame 204: lost answered nothing
+23:53:16 frame 204: start lost search (process)
+23:53:19 frame 219: lost answered nothing
+23:53:19 frame 219: start lost search (process)
+23:53:22 frame 243: lost answered nothing
+23:53:22 frame 243: start lost search (process)
+23:53:26 frame 259: lost answered nothing
+23:53:26 frame 259: start lost search (process)
+23:53:30 frame 282: lost answered nothing
+23:53:30 frame 282: start global search (process)
+23:53:39 frame 338: (rect seen: picture photo 10 edges 2.30 px at [1.58, 1.78, 1.63] yaw 170; gyro yaw -69 ok=False anchor [2.09, 1.26, 1.72])
+23:53:39 frame 338: rectangle picture photo on this frame: 10 edges 2.30 px at [1.58, 1.78, 1.63]
+23:53:43 frame 347: (rect seen: picture 14 edges 3.15 px at [2.09, 1.46, 1.66] yaw 172; gyro yaw -50 ok=False anchor [2.09, 1.26, 1.72])
+23:53:47 frame 366: global answered nothing
+23:53:47 frame 366: start global search (process)
+23:53:49   level camera instead of [2.44, 0.97, 0.91] pitch 16: [2.42, 0.88, 1.16] pitch 1, 12 edges 2.35 px
+23:53:49 frame 368: (rect seen: window above bed 12 edges 2.35 px at [2.42, 0.88, 1.16] yaw -172; gyro yaw -24 ok=False anchor [2.09, 1.26, 1.72])
+23:53:49 frame 368: rectangle window above bed on this frame: 12 edges 2.35 px at [2.42, 0.88, 1.16]
+23:54:03 frame 437: global answered nothing
+23:54:03 frame 437: start global search (process)

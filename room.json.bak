@@ -1,0 +1,91 @@
+{
+  "_how_to_measure": [
+    "Stand in one corner. That corner is (0, 0, 0). The two walls",
+    "meeting there are the planes x=0 and y=0, and the floor is z=0.",
+    "",
+    "room_m is [L, W, H]: L along the y=0 wall, W along the x=0 wall,",
+    "H floor to ceiling. Measure all three with a tape. H especially:",
+    "it is the one people guess, and every height in the model sits on",
+    "top of it.",
+    "",
+    "WHAT TO PUT IN, AND WHAT TO LEAVE OUT",
+    "Model the room's SHAPES: furniture and architecture. A bed, a desk,",
+    "a wardrobe, a door frame, a window. Leave out posters, pictures,",
+    "screens and other flat decoration, even though they are easy to",
+    "mark -- they move, they are particular to one room, and a poster is",
+    "close to being a texture patch, which is the kind of detail this",
+    "whole approach exists to stop leaning on. A window frame is part of",
+    "the building; a poster is something hanging on it.",
+    "",
+    "RECTANGLES (window, door, a flat panel that is part of the room):",
+    "  on   which plane: x0, y0, xL, yW, floor, ceiling",
+    "  u_m  distance FROM THE ORIGIN CORNER along that wall",
+    "  z_m  height of its BOTTOM edge off the floor",
+    "  w_m, h_m  its width and height",
+    "Never mind which way is left in the photo -- that is worked out",
+    "for you from which side of the wall the room is on.",
+    "",
+    "BOXES (bed, desk, nightstand, shelf unit, wardrobe):",
+    "  at_m    the corner NEAREST the origin, as [x, y, z]",
+    "  size_m  [along x, along y, up] before any rotation",
+    "  yaw_deg turn about the vertical through at_m; 0 for furniture",
+    "          square to the walls, which is most of it",
+    "",
+    "Delete what you do not have. Six or seven objects is plenty --",
+    "this is meant to be an abstract model, not a copy of the room.",
+    "",
+    "Then:  --check, then --view, then --solve on a photo.",
+    "When --solve asks which object to mark, prefer a BOX. Its corners",
+    "span three planes rather than one, which removes the pose",
+    "ambiguity outright and conditions the solve far better."
+  ],
+  "room_m": [
+    2.927,
+    2.693,
+    2.644
+  ],
+  "objects": [
+    {
+      "name": "poster",
+      "kind": "rect",
+      "on": "x0",
+      "u_m": 0.294,
+      "z_m": 1.296,
+      "w_m": 0.429,
+      "h_m": 0.299
+    },
+    {
+      "name": "window",
+      "kind": "rect",
+      "on": "x0",
+      "u_m": 1.056,
+      "z_m": 1.058,
+      "w_m": 1.07,
+      "h_m": 0.97
+    },
+    {
+      "name": "bed",
+      "kind": "box",
+      "at_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "size_m": [
+        0.986,
+        1.977,
+        0.153
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "name": "poster2",
+      "kind": "rect",
+      "on": "x0",
+      "u_m": 0.487,
+      "z_m": 1.406,
+      "w_m": 0.3,
+      "h_m": 0.428
+    }
+  ]
+}

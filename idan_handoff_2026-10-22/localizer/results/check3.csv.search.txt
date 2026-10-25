@@ -1,0 +1,16 @@
+02:27:42 search process 15 ready in 0.6 s
+02:27:47 frame 28: rectangle poster on this frame: 9 edges 2.21 px at [1.63, 1.5, 0.63]
+02:27:48 frame 31: rectangle poster on this frame: 9 edges 0.84 px at [1.63, 1.49, 0.64]
+02:27:48 frame 31: rectangle confirmed (2 agreeing) - tracking
+02:27:51 frame 46: start challenge search (process)
+02:27:53 frame 55: challenge answered 8 edges 0.97 px at [1.55, 1.59, 0.6]
+02:27:53 job challenge: 8 edges -> on this frame TRACK 8 edges
+02:27:54 frame 61: start challenge search (process)
+02:27:56 frame 72: challenge answered 8 edges 1.06 px at [1.55, 1.6, 0.6]
+02:27:56 job challenge: 8 edges -> on this frame TRACK 8 edges
+02:27:57 frame 76: start challenge search (process)
+02:27:59 frame 82: challenge answered 8 edges 1.11 px at [1.56, 1.59, 0.6]
+02:27:59 job challenge: 8 edges -> on this frame TRACK 8 edges
+02:28:00 frame 91: start challenge search (process)
+02:28:02 frame 97: challenge answered 8 edges 0.93 px at [1.56, 1.58, 0.6]
+02:28:02 job challenge: 8 edges -> on this frame TRACK 8 edges

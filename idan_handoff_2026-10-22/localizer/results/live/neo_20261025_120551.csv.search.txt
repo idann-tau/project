@@ -1,0 +1,3 @@
+12:05:52 search process 28296 ready in 0.1 s
+12:05:52 frame 1: DJI notification bar 110 px
+12:05:52 frame 1: start global search (process)

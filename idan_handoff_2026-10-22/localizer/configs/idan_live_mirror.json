@@ -1,0 +1,27 @@
+{
+ "title": "Idan's room | LIVE from the Neo through the phone | run via code\\neo_live.py --config configs\\idan_live_mirror.json",
+ "video": "tcp://127.0.0.1:5000",
+ "model": "models/idan_room/room.json",
+ "calib": "calib/neo_phone_mirror_elhar.npz",
+ "solver": "code/idan",
+ "detector_skip": [
+  "bed",
+  "mattress",
+  "desk",
+  "nightstand"
+ ],
+ "edge_skip": [
+  "bed",
+  "mattress"
+ ],
+ "options": {
+  "scale": 1.0,
+  "min_side": 0.025,
+  "min_quad": 0.006
+ },
+ "_explain": {
+  "why": "same room settings as idan_check*.json (they reach ~6 cm vs laser on the drone's own recordings), but LIVE: the picture comes from the phone screen (neo_live.py), so the calibration is the phone-mirror one, scaled to the picture automatically",
+  "no_global": "not set here: live there is no start position, so the whole-room search is on. If the posters start it reliably, add \"no_global\": true to options like the check configs",
+  "expect": "optional: {\"expect\": \"<object name>\"} = the object the camera faces at the start; until the first fix only answers that see it count"
+ }
+}

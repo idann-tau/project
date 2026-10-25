@@ -1,0 +1,22 @@
+# Idan works on Windows, Elhar's package came from Windows, and the sandbox
+# that runs the checks is Linux. Normalise line endings in text so a file does
+# not show up as "entirely changed" just because it crossed machines.
+* text=auto
+
+*.py        text diff=python
+*.md        text
+*.json      text
+*.csv       text
+*.txt       text
+*.js        text
+
+# Keep these exactly as they are.
+*.npz       binary
+*.pptx      binary
+*.pdf       binary
+*.docx      binary
+*.png       binary
+*.jpg       binary
+*.jar       binary
+*.exe       binary
+*.dll       binary

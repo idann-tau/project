@@ -1,0 +1,22 @@
+{
+  "title": "Student club | LIVE through the phone mirror | run via neo_stream --phone --config",
+  "video": "tcp://127.0.0.1:5000",
+  "model": "models/club/room.json",
+  "calib": "calib/neo_phone_mirror_elhar.npz",
+  "solver": "code/idan",
+  "detector_skip": [
+    "door_leaf"
+  ],
+  "options": {},
+  "_explain": {
+    "video": "what to look at: file, camera index, or stream URL",
+    "model": "the room, partner format. Edit THIS to improve the model",
+    "calib": "the camera that recorded `video`. Must match it - nothing can detect a mismatch",
+    "solver": "the partner's solver code (unchanged)",
+    "detector_skip": "objects the rectangle detector should ignore because another object has nearly the same shape",
+    "truth": "laser position X Y Z, if measured",
+    "options": "any localize.py flag, e.g. {\"scale\": 0.75, \"recheck\": 10}",
+    "edge_skip": "objects whose edges are NOT used to fit the pose (soft things: beds, mattresses, sofas)"
+  },
+  "edge_skip": []
+}

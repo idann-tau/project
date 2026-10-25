@@ -1,0 +1,43 @@
+13:28:53 search process 19952 ready in 0.2 s
+13:28:53 frame 1: start global search (process)
+13:28:59 frame 42: global answered nothing
+13:28:59 frame 42: start global search (process)
+13:29:05 frame 83: global answered nothing
+13:29:05 frame 83: start global search (process)
+13:29:10 frame 120: global answered nothing
+13:29:10 frame 120: start global search (process)
+13:29:15 frame 154: global answered nothing
+13:29:15 frame 154: start global search (process)
+13:29:21 frame 194: global answered nothing
+13:29:21 frame 194: start global search (process)
+13:29:25 frame 216: DJI notification bar 110 px
+13:29:27 frame 226: global answered nothing
+13:29:27 frame 226: start global search (process)
+13:29:33 frame 265: global answered nothing
+13:29:33 frame 265: start global search (process)
+13:29:38 frame 302: global answered nothing
+13:29:38 frame 302: start global search (process)
+13:29:44 frame 352: global answered nothing
+13:29:44 frame 352: start global search (process)
+13:29:50 frame 394: global answered nothing
+13:29:50 frame 394: start global search (process)
+13:29:57 frame 437: global answered nothing
+13:29:57 frame 437: start global search (process)
+13:30:03 frame 481: global answered nothing
+13:30:03 frame 481: start global search (process)
+13:30:10 frame 527: global answered nothing
+13:30:10 frame 527: start global search (process)
+13:30:17 frame 571: global answered nothing
+13:30:17 frame 571: start global search (process)
+13:30:21 frame 601: global answered nothing
+13:30:21 frame 601: start global search (process)
+13:30:27 frame 650: global answered nothing
+13:30:27 frame 650: start global search (process)
+13:30:33 frame 695: global answered nothing
+13:30:33 frame 695: start global search (process)
+13:30:39 frame 732: global answered nothing
+13:30:39 frame 732: start global search (process)
+13:30:44 frame 770: global answered nothing
+13:30:44 frame 770: start global search (process)
+13:30:49 frame 806: global answered nothing
+13:30:49 frame 806: start global search (process)

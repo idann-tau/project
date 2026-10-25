@@ -1,0 +1,192 @@
+12:01:38 search process 21076 ready in 0.1 s
+12:01:38 frame 1: DJI notification bar 110 px
+12:01:38 frame 1: start global search (process)
+12:01:43 frame 30: global answered nothing
+12:01:43 frame 30: start global search (process)
+12:01:48 frame 67: global answered nothing
+12:01:48 frame 67: start global search (process)
+12:01:53 frame 99: global answered nothing
+12:01:53 frame 99: start global search (process)
+12:01:57 frame 132: global answered nothing
+12:01:57 frame 132: start global search (process)
+12:02:03 frame 168: global answered nothing
+12:02:03 frame 168: start global search (process)
+12:02:08 frame 206: global answered nothing
+12:02:08 frame 206: start global search (process)
+12:02:13 frame 244: global answered nothing
+12:02:13 frame 244: start global search (process)
+12:02:19 frame 277: global answered nothing
+12:02:19 frame 277: start global search (process)
+12:02:24 frame 324: global answered nothing
+12:02:24 frame 324: start global search (process)
+12:02:29 frame 361: global answered nothing
+12:02:29 frame 361: start global search (process)
+12:02:33 frame 392: global answered nothing
+12:02:33 frame 392: start global search (process)
+12:02:37 frame 421: global answered nothing
+12:02:37 frame 421: start global search (process)
+12:02:42 frame 455: global answered nothing
+12:02:42 frame 455: start global search (process)
+12:02:46 frame 488: global answered nothing
+12:02:46 frame 488: start global search (process)
+12:02:50 frame 519: global answered nothing
+12:02:50 frame 519: start global search (process)
+12:02:53 frame 540: global answered nothing
+12:02:53 frame 540: start global search (process)
+12:02:56 frame 566: global answered nothing
+12:02:56 frame 566: start global search (process)
+12:02:57 frame 577: (rect seen: poster 6 edges 0.31 px at [1.41, 1.12, 1.29] yaw -143; gyro yaw - ok=False anchor -)
+12:02:58 frame 580: (rect seen: poster 6 edges 0.71 px at [1.39, 1.12, 1.35] yaw -143; gyro yaw - ok=False anchor -)
+12:02:59 frame 583: (rect seen: poster 8 edges 1.65 px at [1.39, 1.09, 1.45] yaw -148; gyro yaw - ok=False anchor -)
+12:02:59 frame 586: (rect seen: poster 7 edges 0.87 px at [1.34, 1.15, 1.53] yaw -148; gyro yaw - ok=False anchor -)
+12:02:59 frame 587: global answered nothing
+12:02:59 frame 587: start global search (process)
+12:03:00 frame 589: (rect seen: poster 7 edges 0.86 px at [1.35, 1.15, 1.52] yaw -149; gyro yaw - ok=False anchor -)
+12:03:00 frame 592: (rect seen: poster 7 edges 1.15 px at [1.32, 1.17, 1.58] yaw -147; gyro yaw - ok=False anchor -)
+12:03:01 frame 595: (rect seen: poster 8 edges 0.84 px at [1.33, 1.18, 1.57] yaw -144; gyro yaw - ok=False anchor -)
+12:03:02 frame 598: (rect seen: poster 8 edges 0.95 px at [1.33, 1.17, 1.56] yaw -139; gyro yaw - ok=False anchor -)
+12:03:03 frame 601: (rect seen: poster 8 edges 0.94 px at [1.33, 1.16, 1.53] yaw -137; gyro yaw - ok=False anchor -)
+12:03:03 frame 604: global answered nothing
+12:03:03 frame 604: start global search (process)
+12:03:04 frame 604: (rect seen: poster2 8 edges 0.86 px at [1.33, 1.16, 1.5] yaw -134; gyro yaw - ok=False anchor -)
+12:03:05 frame 607: (rect seen: poster 8 edges 0.85 px at [1.33, 1.17, 1.48] yaw -133; gyro yaw - ok=False anchor -)
+12:03:06 frame 610: (rect seen: poster 8 edges 0.77 px at [1.33, 1.17, 1.48] yaw -134; gyro yaw - ok=False anchor -)
+12:03:06 frame 613: (rect seen: poster 8 edges 0.74 px at [1.34, 1.17, 1.46] yaw -135; gyro yaw - ok=False anchor -)
+12:03:07 frame 616: (rect seen: poster 7 edges 0.62 px at [1.42, 1.17, 1.37] yaw -139; gyro yaw - ok=False anchor -)
+12:03:07 frame 617: global answered nothing
+12:03:07 frame 617: start global search (process)
+12:03:08 frame 619: (rect seen: poster 7 edges 1.40 px at [1.44, 1.17, 1.38] yaw -140; gyro yaw - ok=False anchor -)
+12:03:08 frame 622: (rect seen: poster 8 edges 1.38 px at [1.46, 1.18, 1.37] yaw -142; gyro yaw - ok=False anchor -)
+12:03:09 frame 625: (rect seen: poster 7 edges 0.79 px at [1.45, 1.23, 1.35] yaw -142; gyro yaw - ok=False anchor -)
+12:03:10 frame 628: (rect seen: poster 9 edges 2.71 px at [1.47, 1.26, 1.37] yaw -143; gyro yaw - ok=False anchor -)
+12:03:10 frame 631: (rect seen: poster 8 edges 1.34 px at [1.47, 1.25, 1.4] yaw -144; gyro yaw - ok=False anchor -)
+12:03:11 frame 634: (rect seen: poster 9 edges 1.27 px at [1.47, 1.24, 1.42] yaw -144; gyro yaw - ok=False anchor -)
+12:03:11 frame 634: rectangle poster on this frame: 9 edges 1.27 px at [1.47, 1.24, 1.42]
+12:03:11 frame 635: global answered nothing
+12:03:11 frame 635: start global search (process)
+12:03:12 frame 637: (rect seen: poster 9 edges 0.57 px at [1.45, 1.25, 1.46] yaw -146; gyro yaw - ok=False anchor -)
+12:03:12 frame 637: rectangle poster on this frame: 9 edges 0.57 px at [1.45, 1.25, 1.46]
+12:03:12 frame 637: rectangle confirmed (2 agreeing) - tracking
+12:03:12 frame 638: global answered 9 edges 1.39 px at [1.5, 1.22, 1.45]
+12:03:12 job global: 9 edges -> on this frame TRACK weak 4 edges
+12:03:13 frame 640: start global search (process)
+12:03:17 frame 671: global answered nothing
+12:03:17 frame 671: start global search (process)
+12:03:17 frame 674: global answered 9 edges 2.41 px at [1.49, 1.23, 1.39]
+12:03:17 job global: 9 edges -> on this frame TRACK 9 edges
+12:03:19 frame 687: start challenge search (process)
+12:03:20 frame 690: challenge answered 8 edges 0.65 px at [1.43, 1.26, 1.45]
+12:03:21 job challenge: 8 edges -> on this frame TRACK 10 edges
+12:03:25 frame 702: start challenge search (process)
+12:03:26 frame 707: challenge answered 8 edges 1.06 px at [1.41, 1.24, 1.51]
+12:03:26 job challenge: 8 edges -> on this frame None 0 edges
+12:03:26 frame 709: start lost search (process)
+12:03:27 frame 711: lost answered 7 edges 1.02 px at [1.37, 1.17, 1.51]
+12:03:27 job lost: 7 edges -> on this frame TRACK 5 edges
+12:03:29 frame 720: start challenge search (process)
+12:03:29 frame 724: challenge answered 5 edges 0.57 px at [1.32, 1.21, 1.6]
+12:03:30 job challenge: 5 edges -> on this frame TRACK 4 edges
+12:03:31 frame 728: start lost search (process)
+12:03:32 frame 732: lost answered nothing
+12:03:32 frame 732: start lost search (process)
+12:03:33 frame 736: lost answered nothing
+12:03:33 frame 736: start lost search (process)
+12:03:34 frame 742: lost answered nothing
+12:03:34 frame 742: start lost search (process)
+12:03:35 frame 749: lost answered nothing
+12:03:35 frame 749: start lost search (process)
+12:03:36 frame 755: lost answered nothing
+12:03:36 frame 755: start lost search (process)
+12:03:37 frame 761: lost answered nothing
+12:03:37 frame 761: start lost search (process)
+12:03:37 frame 767: lost answered nothing
+12:03:37 frame 767: start lost search (process)
+12:03:38 frame 773: lost answered nothing
+12:03:38 frame 773: start lost search (process)
+12:03:38 frame 775: expected in view (gyro yaw 130): nothing named
+12:03:39 frame 779: lost answered nothing
+12:03:39 frame 779: start lost search (process)
+12:03:39 frame 785: lost answered nothing
+12:03:39 frame 785: start lost search (process)
+12:03:40 frame 791: lost answered nothing
+12:03:40 frame 791: start lost search (process)
+12:03:41 frame 797: lost answered nothing
+12:03:41 frame 797: start lost search (process)
+12:03:41 frame 804: lost answered nothing
+12:03:41 frame 804: start lost search (process)
+12:03:42 frame 805: expected in view (gyro yaw 80): ['poster3']
+12:03:42 frame 811: lost answered nothing
+12:03:42 frame 811: start lost search (process)
+12:03:43 frame 818: lost answered nothing
+12:03:43 frame 818: start lost search (process)
+12:03:44 frame 826: expected in view (gyro yaw 30): ['door_frame', 'poster3']
+12:03:44 frame 829: lost answered nothing
+12:03:44 frame 829: start lost search (process)
+12:03:44 frame 829: expected in view (gyro yaw 23): ['door_frame']
+12:03:45 frame 835: lost answered nothing
+12:03:45 frame 835: start lost search (process)
+12:03:46 frame 841: lost answered nothing
+12:03:46 frame 841: start lost search (process)
+12:03:47 frame 847: lost answered nothing
+12:03:47 frame 847: start lost search (process)
+12:03:47 frame 853: lost answered nothing
+12:03:47 frame 853: start lost search (process)
+12:03:48 frame 858: lost answered nothing
+12:03:48 frame 858: start lost search (process)
+12:03:49 frame 863: lost answered nothing
+12:03:49 frame 863: start lost search (process)
+12:03:50 frame 868: lost answered nothing
+12:03:50 frame 868: start lost search (process)
+12:03:50 frame 868: expected in view (gyro yaw 13): nothing named
+12:03:51 frame 873: lost answered nothing
+12:03:51 frame 873: start lost search (process)
+12:03:51 frame 879: lost answered nothing
+12:03:51 frame 879: start lost search (process)
+12:03:52 frame 886: lost answered nothing
+12:03:52 frame 886: start lost search (process)
+12:03:53 frame 891: lost answered nothing
+12:03:53 frame 891: start lost search (process)
+12:03:54 frame 898: lost answered nothing
+12:03:54 frame 898: start lost search (process)
+12:03:54 frame 903: lost answered nothing
+12:03:54 frame 903: start lost search (process)
+12:03:55 frame 904: expected in view (gyro yaw 171): ['window']
+12:03:55 frame 908: lost answered nothing
+12:03:55 frame 908: start lost search (process)
+12:03:55 frame 910: expected in view (gyro yaw -175): ['poster', 'window']
+12:03:56 frame 913: expected in view (gyro yaw -167): ['poster']
+12:03:56 frame 914: lost answered nothing
+12:03:56 frame 914: start lost search (process)
+12:03:57 frame 917: lost answered nothing
+12:03:57 frame 917: start lost search (process)
+12:03:57 frame 920: lost answered nothing
+12:03:57 frame 920: start lost search (process)
+12:03:58 frame 922: lost answered 6 edges 1.00 px at [1.2, 1.21, 1.5]
+12:03:58 job lost: 6 edges -> on this frame TRACK 7 edges
+12:04:00 frame 930: start challenge search (process)
+12:04:01 frame 933: challenge answered 7 edges 0.95 px at [1.28, 1.1, 1.49]
+12:04:01 job challenge: 7 edges -> on this frame TRACK 4 edges
+12:04:04 frame 942: start lost search (process)
+12:04:05 frame 947: lost answered nothing
+12:04:05 frame 947: start challenge search (process)
+12:04:06 frame 951: challenge answered nothing
+12:04:09 frame 962: start challenge search (process)
+12:04:10 frame 966: challenge answered 7 edges 0.82 px at [1.18, 1.16, 1.45]
+12:04:10 job challenge: 7 edges -> on this frame TRACK 7 edges
+12:04:12 frame 977: start challenge search (process)
+12:04:13 frame 981: challenge answered 5 edges 0.95 px at [1.16, 1.18, 1.55]
+12:04:13 job challenge: 5 edges -> on this frame None 0 edges
+12:04:15 frame 988: start lost search (process)
+12:04:15 frame 991: lost answered nothing
+12:04:16 frame 993: start challenge search (process)
+12:04:16 frame 997: challenge answered 5 edges 0.36 px at [1.14, 1.24, 1.73]
+12:04:16 job challenge: 5 edges -> on this frame None 0 edges
+12:04:19 frame 1008: start lost search (process)
+12:04:20 frame 1014: lost answered nothing
+12:04:20 frame 1014: start lost search (process)
+12:04:20 frame 1019: lost answered nothing
+12:04:20 frame 1019: start global search (process)
+12:04:23 frame 1043: global answered nothing
+12:04:23 frame 1043: start global search (process)
+12:04:26 frame 1069: global answered nothing
+12:04:26 frame 1069: start global search (process)

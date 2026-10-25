@@ -1,0 +1,35 @@
+{
+ "title": "Idan's room | check3 | static, laser (1.556, 1.534, 0.584)",
+ "video": "videos/idan/check3.MP4",
+ "truth": [
+  1.556,
+  1.534,
+  0.584
+ ],
+ "model": "models/idan_room/room.json",
+ "calib": "calib/neo_onboard_idan.npz",
+ "solver": "code/idan",
+ "detector_skip": [
+  "bed",
+  "mattress",
+  "desk",
+  "nightstand"
+ ],
+ "edge_skip": [
+  "bed",
+  "mattress"
+ ],
+ "options": {
+  "no_global": true
+ },
+ "_explain": {
+  "video": "what to look at: file, camera index, or stream URL",
+  "model": "the room, partner format. Edit THIS to improve the model",
+  "calib": "the camera that recorded `video`. Must match it - nothing can detect a mismatch",
+  "solver": "the partner's solver code (unchanged)",
+  "detector_skip": "objects the rectangle detector should ignore because another object has nearly the same shape",
+  "truth": "laser position X Y Z, if measured",
+  "options": "any localize.py flag, e.g. {\"scale\": 0.75, \"recheck\": 10}  no_global: this room starts reliably from its posters (rectangle search); the whole-room search is for rooms without unique rectangles",
+  "edge_skip": "objects whose edges are NOT used to fit the pose. The bed base and the mattress are soft and covered by a duvet - their drawn edges are not sharp lines, and on check3 dropping them took the error from 22 cm to 10 cm"
+ }
+}

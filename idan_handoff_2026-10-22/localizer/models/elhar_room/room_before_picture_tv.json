@@ -1,0 +1,280 @@
+{
+  "_from": "converted from elhars_room_model.json by to_room_json.py",
+  "_frame": "x along the 3.70 wall, y along the 2.70 wall, z up; origin at the corner by the bed's head on the window side",
+  "room_m": [
+    3.7,
+    2.7,
+    2.55
+  ],
+  "objects": [
+    {
+      "name": "window",
+      "kind": "rect",
+      "on": "y0",
+      "u_m": 1.33,
+      "z_m": 1.1,
+      "w_m": 1.04,
+      "h_m": 0.95
+    },
+    {
+      "name": "door",
+      "kind": "rect",
+      "on": "yW",
+      "u_m": 2.85,
+      "z_m": 0.0,
+      "w_m": 0.75,
+      "h_m": 1.95
+    },
+    {
+      "name": "bed",
+      "kind": "box",
+      "at_m": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "size_m": [
+        2.1,
+        1.7,
+        0.55
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "name": "wardrobe",
+      "kind": "box",
+      "at_m": [
+        3.14,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.56,
+        1.9,
+        2.37
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "name": "door 1",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          0.0,
+          0.06
+        ],
+        [
+          3.14,
+          0.38,
+          0.06
+        ],
+        [
+          3.14,
+          0.38,
+          2.31
+        ],
+        [
+          3.14,
+          0.0,
+          2.31
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "door 2",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          0.38,
+          0.06
+        ],
+        [
+          3.14,
+          0.76,
+          0.06
+        ],
+        [
+          3.14,
+          0.76,
+          2.31
+        ],
+        [
+          3.14,
+          0.38,
+          2.31
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "door 3",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          0.76,
+          0.8
+        ],
+        [
+          3.14,
+          1.14,
+          0.8
+        ],
+        [
+          3.14,
+          1.14,
+          2.31
+        ],
+        [
+          3.14,
+          0.76,
+          2.31
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "door 4",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          1.14,
+          0.8
+        ],
+        [
+          3.14,
+          1.52,
+          0.8
+        ],
+        [
+          3.14,
+          1.52,
+          2.31
+        ],
+        [
+          3.14,
+          1.14,
+          2.31
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "door 5",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          1.52,
+          0.06
+        ],
+        [
+          3.14,
+          1.9,
+          0.06
+        ],
+        [
+          3.14,
+          1.9,
+          2.31
+        ],
+        [
+          3.14,
+          1.52,
+          2.31
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "drawer bank",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.14,
+          0.76,
+          0.06
+        ],
+        [
+          3.14,
+          1.52,
+          0.06
+        ],
+        [
+          3.14,
+          1.52,
+          0.76
+        ],
+        [
+          3.14,
+          0.76,
+          0.76
+        ]
+      ],
+      "_note": "on a furniture face, not a room wall - corners_m bypasses the wall frame"
+    },
+    {
+      "name": "mirror",
+      "kind": "rect",
+      "corners_m": [
+        [
+          3.62,
+          2.08,
+          0.0
+        ],
+        [
+          3.62,
+          2.52,
+          0.0
+        ],
+        [
+          3.7,
+          2.52,
+          1.1372
+        ],
+        [
+          3.7,
+          2.08,
+          1.1372
+        ]
+      ],
+      "_note": "back of a mirror, 0.44 x 1.14, frame facing the room, standing on the floor and leaning on the wardrobe wall. MEASURED: size. ASSUMED: centred in the gap, bottom 8 cm off the wall. Same shape as the door (0.39 vs 0.38 ratio) - geometry tells them apart."
+    },
+    {
+      "name": "nightstand window side",
+      "kind": "box",
+      "at_m": [
+        0.0,
+        0.055,
+        0.38
+      ],
+      "size_m": [
+        0.3,
+        0.39,
+        0.15
+      ],
+      "yaw_deg": 0.0,
+      "_note": "nightstand drawer body: MEASURED 0.39 wide, 0.30 deep, top 0.53, box 0.15 tall. ASSUMED: against the head wall, centred in the 0.50 gap beside the bed."
+    },
+    {
+      "name": "nightstand door side",
+      "kind": "box",
+      "at_m": [
+        0.0,
+        2.255,
+        0.38
+      ],
+      "size_m": [
+        0.3,
+        0.39,
+        0.15
+      ],
+      "yaw_deg": 0.0,
+      "_note": "nightstand drawer body: MEASURED 0.39 wide, 0.30 deep, top 0.53, box 0.15 tall. ASSUMED: against the head wall, centred in the 0.50 gap beside the bed."
+    }
+  ]
+}

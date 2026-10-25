@@ -1,0 +1,274 @@
+12:26:26 search process 17636 ready in 0.1 s
+12:26:26 frame 1: start global search (process)
+12:26:30 frame 29: global answered nothing
+12:26:30 frame 29: start global search (process)
+12:26:33 frame 64: global answered nothing
+12:26:33 frame 64: start global search (process)
+12:26:37 frame 96: global answered nothing
+12:26:37 frame 96: start global search (process)
+12:26:41 frame 131: global answered nothing
+12:26:41 frame 131: start global search (process)
+12:26:44 frame 158: global answered nothing
+12:26:44 frame 158: start global search (process)
+12:26:47 frame 181: global answered nothing
+12:26:47 frame 181: start global search (process)
+12:26:51 frame 203: global answered nothing
+12:26:51 frame 203: start global search (process)
+12:26:54 frame 227: global answered nothing
+12:26:54 frame 227: start global search (process)
+12:26:58 frame 251: global answered nothing
+12:26:58 frame 251: start global search (process)
+12:27:01 frame 277: global answered nothing
+12:27:01 frame 277: start global search (process)
+12:27:05 frame 303: global answered nothing
+12:27:05 frame 303: start global search (process)
+12:27:08 frame 330: global answered nothing
+12:27:08 frame 330: start global search (process)
+12:27:12 frame 359: global answered nothing
+12:27:12 frame 359: start global search (process)
+12:27:13 frame 373: rectangle poster on this frame: 9 edges 2.27 px at [1.74, 1.08, 0.96]
+12:27:15 frame 386: global answered nothing
+12:27:15 frame 386: start global search (process)
+12:27:19 frame 426: global answered nothing
+12:27:19 frame 426: start global search (process)
+12:27:23 frame 455: global answered nothing
+12:27:23 frame 455: start global search (process)
+12:27:27 frame 493: global answered nothing
+12:27:27 frame 493: start global search (process)
+12:27:31 frame 531: global answered nothing
+12:27:31 frame 531: start global search (process)
+12:27:35 frame 575: global answered nothing
+12:27:35 frame 575: start global search (process)
+12:27:38 frame 617: global answered nothing
+12:27:38 frame 617: start global search (process)
+12:27:41 frame 643: rectangle poster on this frame: 9 edges 2.29 px at [1.8, 1.12, 0.96]
+12:27:42 frame 646: rectangle poster on this frame: 9 edges 1.18 px at [1.78, 1.16, 0.98]
+12:27:42 frame 646: rectangle confirmed (2 agreeing) - tracking
+12:27:42 frame 647: global answered nothing
+12:27:44 frame 661: start challenge search (process)
+12:27:45 frame 667: challenge answered nothing
+12:27:45 frame 667: start lost search (process)
+12:27:46 frame 672: lost answered nothing
+12:27:46 frame 672: start lost search (process)
+12:27:47 frame 677: lost answered nothing
+12:27:47 frame 677: start lost search (process)
+12:27:48 frame 683: lost answered nothing
+12:27:48 frame 683: start lost search (process)
+12:27:49 frame 690: lost answered nothing
+12:27:49 frame 690: start lost search (process)
+12:27:50 frame 699: lost answered nothing
+12:27:50 frame 699: start lost search (process)
+12:27:51 frame 708: lost answered nothing
+12:27:51 frame 708: start lost search (process)
+12:27:51 frame 716: lost answered nothing
+12:27:51 frame 716: start lost search (process)
+12:27:52 frame 724: lost answered nothing
+12:27:52 frame 724: start lost search (process)
+12:27:53 frame 735: lost answered 7 edges 0.20 px at [1.68, 0.64, 0.75]
+12:27:53 frame 735: start lost search (process)
+12:27:54 frame 738: lost answered 10 edges 0.78 px at [1.86, 1.02, 0.77]
+12:27:54 job lost: 10 edges -> on this frame TRACK 10 edges
+12:27:55 frame 742: start lost search (process)
+12:27:55 frame 744: lost answered 11 edges 1.99 px at [1.86, 1.18, 0.76]
+12:27:55 job lost: 11 edges -> on this frame TRACK 10 edges
+12:27:57 frame 749: start lost search (process)
+12:27:57 frame 751: lost answered 13 edges 1.45 px at [1.86, 1.37, 0.74]
+12:27:57 job lost: 13 edges -> on this frame TRACK 7 edges
+12:27:57 frame 752: start lost search (process)
+12:27:59 frame 757: lost answered nothing
+12:27:59 frame 759: start lost search (process)
+12:28:00 frame 761: lost answered 8 edges 1.35 px at [1.66, 0.75, 0.32]
+12:28:00 frame 761: start lost search (process)
+12:28:00 frame 763: lost answered 9 edges 1.37 px at [1.67, 0.95, 0.72]
+12:28:00 job lost: 9 edges -> on this frame TRACK 7 edges
+12:28:00 frame 764: start challenge search (process)
+12:28:01 frame 768: challenge answered nothing
+12:28:01 frame 768: start lost search (process)
+12:28:02 frame 776: lost answered nothing
+12:28:02 frame 776: start lost search (process)
+12:28:03 frame 784: lost answered nothing
+12:28:03 frame 784: start lost search (process)
+12:28:04 frame 791: lost answered nothing
+12:28:04 frame 791: start lost search (process)
+12:28:05 frame 798: lost answered nothing
+12:28:05 frame 798: start lost search (process)
+12:28:06 frame 807: lost answered nothing
+12:28:06 frame 807: start lost search (process)
+12:28:07 frame 818: lost answered nothing
+12:28:07 frame 818: start lost search (process)
+12:28:08 frame 827: lost answered nothing
+12:28:08 frame 827: start lost search (process)
+12:28:09 frame 838: lost answered nothing
+12:28:09 frame 838: start lost search (process)
+12:28:10 frame 848: lost answered nothing
+12:28:10 frame 848: start lost search (process)
+12:28:10 frame 858: lost answered nothing
+12:28:10 frame 858: start lost search (process)
+12:28:11 frame 865: lost answered nothing
+12:28:11 frame 865: start lost search (process)
+12:28:12 frame 872: lost answered nothing
+12:28:12 frame 872: start lost search (process)
+12:28:13 frame 881: lost answered nothing
+12:28:13 frame 881: start lost search (process)
+12:28:13 frame 888: lost answered nothing
+12:28:13 frame 888: start lost search (process)
+12:28:14 frame 896: lost answered nothing
+12:28:14 frame 896: start lost search (process)
+12:28:14 frame 903: lost answered nothing
+12:28:14 frame 903: start lost search (process)
+12:28:15 frame 910: lost answered nothing
+12:28:15 frame 910: start lost search (process)
+12:28:16 frame 917: lost answered nothing
+12:28:16 frame 917: start lost search (process)
+12:28:16 frame 924: lost answered nothing
+12:28:16 frame 924: start lost search (process)
+12:28:17 frame 930: lost answered nothing
+12:28:17 frame 930: start lost search (process)
+12:28:18 frame 933: re-found by 3 sightings of the poster that agree with each other and with the gyro: [1.76, 1.17, 1.03] yaw -142
+12:28:18 frame 935: lost answered nothing
+12:28:20 frame 946: start challenge search (process)
+12:28:21 frame 952: challenge answered nothing
+12:28:21 frame 952: start lost search (process)
+12:28:21 frame 954: lost answered 5 edges 1.36 px at [1.57, 1.29, 1.03]
+12:28:21 job lost: 5 edges -> on this frame TRACK 5 edges
+12:28:21 frame 955: start lost search (process)
+12:28:22 frame 961: lost answered nothing
+12:28:22 frame 961: start lost search (process)
+12:28:23 frame 966: lost answered nothing
+12:28:23 frame 966: start lost search (process)
+12:28:24 frame 970: lost answered nothing
+12:28:24 frame 970: start lost search (process)
+12:28:25 frame 975: lost answered nothing
+12:28:25 frame 975: start lost search (process)
+12:28:26 frame 980: lost answered nothing
+12:28:26 frame 980: start lost search (process)
+12:28:26 frame 988: lost answered nothing
+12:28:26 frame 988: start lost search (process)
+12:28:27 frame 994: lost answered nothing
+12:28:27 frame 994: start lost search (process)
+12:28:28 frame 1001: lost answered nothing
+12:28:28 frame 1001: start lost search (process)
+12:28:29 frame 1008: lost answered nothing
+12:28:29 frame 1008: start lost search (process)
+12:28:30 frame 1016: lost answered nothing
+12:28:30 frame 1016: start lost search (process)
+12:28:31 frame 1024: lost answered nothing
+12:28:31 frame 1024: start lost search (process)
+12:28:32 frame 1031: lost answered nothing
+12:28:32 frame 1031: start lost search (process)
+12:28:33 frame 1039: lost answered nothing
+12:28:33 frame 1039: start lost search (process)
+12:28:34 frame 1046: lost answered nothing
+12:28:34 frame 1046: start lost search (process)
+12:28:35 frame 1054: lost answered nothing
+12:28:35 frame 1054: start lost search (process)
+12:28:36 frame 1062: lost answered nothing
+12:28:36 frame 1062: start lost search (process)
+12:28:37 frame 1069: lost answered nothing
+12:28:37 frame 1069: start global search (process)
+12:28:41 frame 1101: global answered nothing
+12:28:41 frame 1101: start global search (process)
+12:28:42 frame 1115: DJI notification bar 190 px
+12:28:45 frame 1138: global answered nothing
+12:28:45 frame 1138: start global search (process)
+12:28:48 frame 1165: global answered nothing
+12:28:48 frame 1165: start global search (process)
+12:28:51 frame 1193: global answered nothing
+12:28:51 frame 1193: start global search (process)
+12:28:55 frame 1229: global answered nothing
+12:28:55 frame 1229: start global search (process)
+12:28:59 frame 1262: global answered nothing
+12:28:59 frame 1262: start global search (process)
+12:29:03 frame 1301: global answered nothing
+12:29:03 frame 1301: start global search (process)
+12:29:06 frame 1330: global answered nothing
+12:29:06 frame 1330: start global search (process)
+12:29:08 frame 1358: global answered nothing
+12:29:08 frame 1358: start global search (process)
+12:29:11 frame 1386: global answered nothing
+12:29:11 frame 1386: start global search (process)
+12:29:14 frame 1414: global answered nothing
+12:29:14 frame 1414: start global search (process)
+12:29:15 frame 1419: rectangle poster on this frame: 9 edges 0.62 px at [1.67, 1.12, 0.97]
+12:29:15 frame 1422: rectangle poster on this frame: 9 edges 0.75 px at [1.67, 1.13, 1.0]
+12:29:15 frame 1422: rectangle confirmed (2 agreeing) - tracking
+12:29:18 frame 1438: global answered 9 edges 0.82 px at [1.67, 1.13, 0.89]
+12:29:18 job global: 9 edges -> on this frame None 0 edges
+12:29:18 frame 1438: start challenge search (process)
+12:29:19 frame 1443: challenge answered 10 edges 1.12 px at [1.69, 1.09, 1.23]
+12:29:19 job challenge: 10 edges -> on this frame TRACK 5 edges
+12:29:21 frame 1453: start challenge search (process)
+12:29:21 frame 1458: challenge answered 10 edges 0.84 px at [1.7, 1.1, 1.22]
+12:29:21 job challenge: 10 edges -> on this frame TRACK 5 edges
+12:29:23 frame 1468: start challenge search (process)
+12:29:24 frame 1474: challenge answered 10 edges 1.02 px at [1.7, 1.09, 1.21]
+12:29:24 job challenge: 10 edges -> on this frame TRACK 5 edges
+12:29:25 frame 1483: start challenge search (process)
+12:29:26 frame 1488: challenge answered 10 edges 1.06 px at [1.68, 1.1, 1.21]
+12:29:26 job challenge: 10 edges -> on this frame TRACK 6 edges
+12:29:29 frame 1498: start challenge search (process)
+12:29:30 frame 1503: challenge answered 10 edges 1.16 px at [1.7, 1.08, 1.46]
+12:29:30 job challenge: 10 edges -> on this frame TRACK 8 edges
+12:29:32 frame 1514: start challenge search (process)
+12:29:33 frame 1519: challenge answered 8 edges 2.30 px at [1.35, 1.44, 1.52]
+12:29:33 job challenge: 8 edges -> on this frame TRACK 8 edges
+12:29:35 frame 1529: start challenge search (process)
+12:29:36 frame 1534: challenge answered 8 edges 2.28 px at [1.35, 1.45, 1.52]
+12:29:36 job challenge: 8 edges -> on this frame TRACK 6 edges
+12:29:38 frame 1544: start challenge search (process)
+12:29:38 frame 1549: challenge answered 8 edges 1.88 px at [1.34, 1.44, 1.52]
+12:29:38 job challenge: 8 edges -> on this frame TRACK 8 edges
+12:29:40 frame 1559: start challenge search (process)
+12:29:41 frame 1563: challenge answered 8 edges 1.82 px at [1.36, 1.39, 1.49]
+12:29:41 job challenge: 8 edges -> on this frame TRACK 8 edges
+12:29:44 frame 1574: start challenge search (process)
+12:29:44 frame 1579: challenge answered 8 edges 1.84 px at [1.36, 1.39, 1.49]
+12:29:45 job challenge: 8 edges -> on this frame TRACK 6 edges
+12:29:46 frame 1589: start challenge search (process)
+12:29:47 frame 1593: challenge answered 6 edges 1.85 px at [1.37, 1.4, 1.5]
+12:29:47 job challenge: 6 edges -> on this frame TRACK 6 edges
+12:29:49 frame 1604: start challenge search (process)
+12:29:50 frame 1609: challenge answered 8 edges 1.78 px at [1.35, 1.44, 1.53]
+12:29:50 job challenge: 8 edges -> on this frame TRACK 6 edges
+12:29:52 frame 1619: start challenge search (process)
+12:29:53 frame 1623: challenge answered 8 edges 0.75 px at [1.22, 1.52, 1.48]
+12:29:53 job challenge: 8 edges -> on this frame TRACK 5 edges
+12:29:55 frame 1634: start challenge search (process)
+12:29:56 frame 1639: challenge answered 8 edges 0.77 px at [1.2, 1.53, 1.49]
+12:29:56 job challenge: 8 edges -> on this frame TRACK 8 edges
+12:29:58 frame 1649: start challenge search (process)
+12:29:59 frame 1654: challenge answered 8 edges 0.56 px at [1.22, 1.52, 1.48]
+12:29:59 job challenge: 8 edges -> on this frame TRACK 4 edges
+12:30:01 frame 1664: start challenge search (process)
+12:30:02 frame 1668: challenge answered nothing
+12:30:02 frame 1668: start lost search (process)
+12:30:02 frame 1674: lost answered nothing
+12:30:02 frame 1674: start lost search (process)
+12:30:03 frame 1680: lost answered nothing
+12:30:03 frame 1680: start lost search (process)
+12:30:03 frame 1686: lost answered nothing
+12:30:03 frame 1686: start lost search (process)
+12:30:04 frame 1692: lost answered nothing
+12:30:04 frame 1692: start lost search (process)
+12:30:05 frame 1698: lost answered nothing
+12:30:05 frame 1698: start lost search (process)
+12:30:06 frame 1706: lost answered nothing
+12:30:06 frame 1706: start lost search (process)
+12:30:06 frame 1713: lost answered nothing
+12:30:06 frame 1713: start lost search (process)
+12:30:07 frame 1719: lost answered nothing
+12:30:07 frame 1719: start lost search (process)
+12:30:08 frame 1725: lost answered nothing
+12:30:08 frame 1725: start lost search (process)
+12:30:09 frame 1732: lost answered nothing
+12:30:09 frame 1732: start lost search (process)
+12:30:10 frame 1738: lost answered nothing
+12:30:10 frame 1738: start lost search (process)
+12:30:11 frame 1744: lost answered nothing
+12:30:11 frame 1744: start lost search (process)
+12:30:12 frame 1751: lost answered nothing
+12:30:12 frame 1751: start lost search (process)
+12:30:12 frame 1757: lost answered nothing
+12:30:12 frame 1757: start lost search (process)
+12:30:13 frame 1763: lost answered nothing
+12:30:13 frame 1763: start lost search (process)

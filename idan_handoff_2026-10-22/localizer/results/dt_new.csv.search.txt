@@ -1,0 +1,136 @@
+02:44:47 search process 14 ready in 0.5 s
+02:44:48 frame 1: rectangle poster2 on this frame: 10 edges 1.34 px at [1.28, 1.96, 1.14]
+02:44:48 frame 4: rectangle poster on this frame: 10 edges 1.20 px at [1.28, 1.96, 1.14]
+02:44:48 frame 4: rectangle confirmed (2 agreeing) - tracking
+02:44:50 frame 19: start challenge search (process)
+02:44:52 frame 28: challenge answered 10 edges 1.14 px at [1.32, 1.94, 1.13]
+02:44:52 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:44:52 frame 34: start challenge search (process)
+02:44:54 frame 42: challenge answered 10 edges 1.22 px at [1.3, 1.96, 1.12]
+02:44:54 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:44:55 frame 49: start challenge search (process)
+02:44:56 frame 54: challenge answered 10 edges 1.23 px at [1.32, 1.94, 1.11]
+02:44:56 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:44:58 frame 64: start challenge search (process)
+02:44:59 frame 73: challenge answered 10 edges 1.11 px at [1.36, 1.91, 1.09]
+02:44:59 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:00 frame 79: start challenge search (process)
+02:45:01 frame 88: challenge answered 10 edges 1.07 px at [1.37, 1.9, 1.06]
+02:45:01 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:02 frame 94: start challenge search (process)
+02:45:03 frame 100: challenge answered 9 edges 1.20 px at [1.36, 1.91, 1.01]
+02:45:04 frame 109: start challenge search (process)
+02:45:05 frame 114: challenge answered 10 edges 1.37 px at [1.33, 1.9, 0.98]
+02:45:07 frame 124: start challenge search (process)
+02:45:08 frame 134: challenge answered 10 edges 1.17 px at [1.37, 1.86, 0.96]
+02:45:08 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:09 frame 139: start challenge search (process)
+02:45:10 frame 149: challenge answered 10 edges 1.23 px at [1.37, 1.86, 0.94]
+02:45:10 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:11 frame 154: start challenge search (process)
+02:45:11 frame 159: challenge answered 10 edges 1.48 px at [1.34, 1.88, 0.92]
+02:45:13 frame 169: start challenge search (process)
+02:45:14 frame 178: challenge answered 9 edges 1.80 px at [1.35, 1.86, 0.91]
+02:45:14 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:15 frame 184: start challenge search (process)
+02:45:16 frame 192: challenge answered 8 edges 1.61 px at [1.37, 1.84, 0.9]
+02:45:16 job challenge: 8 edges -> on this frame TRACK 9 edges
+02:45:17 frame 199: start challenge search (process)
+02:45:18 frame 207: challenge answered 9 edges 1.58 px at [1.37, 1.85, 0.92]
+02:45:18 job challenge: 9 edges -> on this frame TRACK 10 edges
+02:45:19 frame 214: start challenge search (process)
+02:45:20 frame 220: challenge answered 10 edges 1.34 px at [1.34, 1.87, 0.96]
+02:45:21 frame 229: start challenge search (process)
+02:45:22 frame 234: challenge answered 9 edges 1.25 px at [1.38, 1.84, 0.98]
+02:45:22 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:24 frame 244: start challenge search (process)
+02:45:25 frame 249: challenge answered 10 edges 1.40 px at [1.36, 1.84, 1.04]
+02:45:25 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:26 frame 259: start challenge search (process)
+02:45:27 frame 263: challenge answered 10 edges 1.39 px at [1.34, 1.85, 1.06]
+02:45:27 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:29 frame 274: start challenge search (process)
+02:45:29 frame 279: challenge answered 9 edges 1.57 px at [1.36, 1.83, 1.06]
+02:45:30 job challenge: 9 edges -> on this frame TRACK 10 edges
+02:45:31 frame 289: start challenge search (process)
+02:45:32 frame 295: challenge answered 10 edges 1.35 px at [1.36, 1.81, 1.08]
+02:45:32 job challenge: 10 edges -> on this frame TRACK 10 edges
+02:45:34 frame 304: start challenge search (process)
+02:45:35 frame 310: challenge answered 9 edges 1.71 px at [1.39, 1.77, 1.08]
+02:45:35 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:36 frame 319: start challenge search (process)
+02:45:37 frame 325: challenge answered 9 edges 1.50 px at [1.4, 1.75, 1.09]
+02:45:37 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:38 frame 334: start challenge search (process)
+02:45:40 frame 339: challenge answered 9 edges 1.04 px at [1.4, 1.72, 1.09]
+02:45:40 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:41 frame 349: start challenge search (process)
+02:45:42 frame 353: challenge answered 9 edges 0.86 px at [1.43, 1.68, 1.09]
+02:45:42 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:44 frame 364: start challenge search (process)
+02:45:45 frame 371: challenge answered 9 edges 0.97 px at [1.44, 1.63, 1.09]
+02:45:45 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:46 frame 379: start challenge search (process)
+02:45:48 frame 388: challenge answered 9 edges 0.90 px at [1.45, 1.58, 1.08]
+02:45:48 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:48 frame 394: start challenge search (process)
+02:45:50 frame 401: challenge answered 9 edges 0.91 px at [1.46, 1.54, 1.09]
+02:45:50 job challenge: 9 edges -> on this frame TRACK 9 edges
+02:45:51 frame 409: start challenge search (process)
+02:45:52 frame 415: challenge answered 9 edges 1.17 px at [1.5, 1.49, 1.11]
+02:45:52 job challenge: 9 edges -> on this frame TRACK 7 edges
+02:45:54 frame 424: start challenge search (process)
+02:45:55 frame 429: challenge answered 7 edges 1.89 px at [1.45, 1.52, 1.1]
+02:45:55 job challenge: 7 edges -> on this frame TRACK 7 edges
+02:45:57 frame 439: start challenge search (process)
+02:45:58 frame 443: challenge answered nothing
+02:46:00 frame 454: start challenge search (process)
+02:46:01 frame 457: challenge answered 6 edges 2.16 px at [1.51, 1.46, 1.17]
+02:46:01 job challenge: 6 edges -> on this frame TRACK 6 edges
+02:46:03 frame 469: start challenge search (process)
+02:46:04 frame 475: challenge answered 6 edges 2.00 px at [1.5, 1.44, 1.11]
+02:46:04 job challenge: 6 edges -> on this frame TRACK 6 edges
+02:46:06 frame 484: start challenge search (process)
+02:46:07 frame 488: challenge answered 6 edges 1.94 px at [1.49, 1.46, 1.08]
+02:46:07 job challenge: 6 edges -> on this frame TRACK 6 edges
+02:46:09 frame 499: start challenge search (process)
+02:46:10 frame 505: challenge answered 6 edges 1.81 px at [1.48, 1.49, 1.05]
+02:46:10 job challenge: 6 edges -> on this frame TRACK 5 edges
+02:46:11 frame 514: start challenge search (process)
+02:46:12 frame 520: challenge answered 5 edges 1.06 px at [1.5, 1.32, 1.04]
+02:46:12 job challenge: 5 edges -> on this frame TRACK 4 edges
+02:46:14 frame 528: start lost search (process)
+02:46:15 frame 535: lost answered nothing
+02:46:15 frame 535: start challenge search (process)
+02:46:16 frame 542: challenge answered 5 edges 0.39 px at [1.49, 1.45, 0.98]
+02:46:16 job challenge: 5 edges -> on this frame TRACK 5 edges
+02:46:17 frame 550: start challenge search (process)
+02:46:18 frame 557: challenge answered nothing
+02:46:20 frame 565: start challenge search (process)
+02:46:21 frame 574: challenge answered 7 edges 1.75 px at [1.88, 1.94, 0.75]
+02:46:22 frame 580: start challenge search (process)
+02:46:23 frame 585: challenge answered 5 edges 0.40 px at [1.5, 1.44, 0.88]
+02:46:23 job challenge: 5 edges -> on this frame TRACK 5 edges
+02:46:25 frame 595: start challenge search (process)
+02:46:26 frame 600: challenge answered 5 edges 0.33 px at [1.52, 1.39, 0.89]
+02:46:26 job challenge: 5 edges -> on this frame TRACK 5 edges
+02:46:27 frame 605: start lost search (process)
+02:46:28 frame 610: lost answered nothing
+02:46:28 frame 612: start challenge search (process)
+02:46:29 frame 619: challenge answered nothing
+02:46:31 frame 628: start lost search (process)
+02:46:33 frame 635: lost answered nothing
+02:46:33 frame 635: start lost search (process)
+02:46:34 frame 641: lost answered nothing
+02:46:34 frame 641: start challenge search (process)
+02:46:35 frame 646: challenge answered nothing
+02:46:37 frame 657: start challenge search (process)
+02:46:39 frame 662: challenge answered nothing
+02:46:41 frame 672: start challenge search (process)
+02:46:42 frame 679: challenge answered 5 edges 1.10 px at [1.47, 1.51, 0.92]
+02:46:42 job challenge: 5 edges -> on this frame TRACK 5 edges
+02:46:43 frame 687: start challenge search (process)
+02:46:44 frame 692: challenge answered nothing
+02:46:46 frame 702: start challenge search (process)
+02:46:47 frame 707: challenge answered 5 edges 2.06 px at [1.46, 1.72, 0.94]
+02:46:47 job challenge: 5 edges -> on this frame TRACK 6 edges

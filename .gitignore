@@ -1,0 +1,124 @@
+# ───────────────────────────────────────────────────────────────────────────
+# Project 3446 — what does NOT belong in git.
+#
+# The rule: code, configuration, the room model, the camera calibrations and
+# the measured RESULTS (csv) are tracked. The raw media that produced them is
+# not — a single flight recording is 50 MB and a repo full of them is a repo
+# nobody can clone.
+#
+# Recordings live on Idan's machine and in the shared drive. If a number in
+# the report ever has to be re-derived, the csv next to it is enough; the mp4
+# is only needed to look at it again with human eyes.
+# ───────────────────────────────────────────────────────────────────────────
+
+# ── environments and caches ────────────────────────────────────────────────
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# ── editors and OS ─────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*                 # Office lock files, e.g. ~$presentation.pptx
+
+# ── video ──────────────────────────────────────────────────────────────────
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.mp44
+*.mp43
+*.mp445
+
+# ── point clouds, splats and every .npz by default ─────────────────────────
+# One parsed splat map is 114 MB. Rather than chase them one by one, no .npz
+# is tracked unless it is named below.
+*.ply
+*.obj
+*.npz
+*.npz.shards/
+
+# ── stray scratch files with no extension ──────────────────────────────────
+# e.g. "new solver/zisgxr3t", 99 MB of nothing anybody needs
+new solver/zisgxr3t
+*.partial
+
+# ── big scratch images ─────────────────────────────────────────────────────
+start_options_*.png
+stream_frame.png
+live_frame*.png
+Screenshot*.png
+**/Screenshot*.png
+flythrough_preview_*.png
+score_*.png
+renderer_comparison.png
+map_preview.jpg
+o3d_selfcheck.jpg
+virtualview_check.jpg
+
+# ── the DJI library ships its Windows binaries twice ───────────────────────
+# The library's README says to extract windows\ INTO the project folder, and
+# that copy is the one adb is actually found in - so the original subfolder is
+# redundant weight.
+idan_handoff_2026-10-22/DJI-Neo-to-PC-main/windows/
+
+# ── archives: the thing this repo exists to stop us emailing ───────────────
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.rar
+
+# ── scratch output ─────────────────────────────────────────────────────────
+results/snaps/
+results/snaps_*/
+**/results/live/*.mp4
+**/results/experiments/
+chess_frames/
+fails/
+*.log
+*.tmp
+lu4112oyx.tmp
+zi2RIO6a
+ziKGhcyg
+
+# ── superseded working folders ─────────────────────────────────────────────
+# Kept on disk, out of the repo: the SIFT stage is documented in the reports
+# and in the mid-project deck, and nothing current imports from it.
+sift version/
+delivery/
+to_idan/
+to_partner/
+lehakat_rehafim/
+backups/
+idan_handoff_2026-10-14/
+
+# ── but these ARE tracked, whatever the rules above say ────────────────────
+# Camera calibrations are a few kB each and nothing downstream can detect a
+# wrong one, so they travel WITH the code that uses them.
+!camera_calibration_neo.npz
+!camera_calibration.npz
+!camera_calibration_phone.npz
+!**/calib/*.npz
+!**/results/live/*_calib.npz
+# The hand-marked bootstraps behind the laser numbers in the report.
+!drone_bootstrap_pose.npz
+!drone_bootstrap_refined.npz
+!check2_bootstrap_marking.npz
+!check3_bootstrap_marking.npz
+!room_model_pose.npz
+# Every measured result the report and the deck quote.
+!**/*.csv
+!**/*.json

@@ -1,0 +1,57 @@
+23:28:43 search process 27340 ready in 0.0 s
+23:28:44 frame 1: DJI notification bar 190 px
+23:28:44 frame 1: start global search (process)
+23:28:52 frame 48: global answered nothing
+23:28:52 frame 48: start global search (process)
+23:29:00 frame 94: global answered nothing
+23:29:00 frame 94: start global search (process)
+23:29:07 frame 136: global answered nothing
+23:29:07 frame 136: start global search (process)
+23:29:13 frame 179: global answered nothing
+23:29:13 frame 179: start global search (process)
+23:29:20 frame 224: global answered nothing
+23:29:20 frame 224: start global search (process)
+23:29:21 frame 226: (rect seen: window above bed 13 edges 1.29 px at [2.61, 1.08, 0.41] yaw 179; gyro yaw - ok=False anchor -)
+23:29:21 frame 226: rectangle window above bed on this frame: 13 edges 1.29 px at [2.61, 1.08, 0.41]
+23:29:21 frame 229: (rect seen: window above bed 11 edges 1.85 px at [2.63, 1.08, 0.43] yaw 179; gyro yaw - ok=False anchor -)
+23:29:21 frame 229: rectangle window above bed on this frame: 11 edges 1.85 px at [2.63, 1.08, 0.43]
+23:29:21 frame 229: rectangle confirmed (2 agreeing) - tracking
+23:29:29 frame 275: global answered nothing
+23:29:29 frame 275: start global search (process)
+23:29:29 frame 277: (rect seen: window above bed 11 edges 2.10 px at [2.59, 1.09, 0.44] yaw 178; gyro yaw - ok=False anchor -)
+23:29:29 frame 277: rectangle window above bed on this frame: 11 edges 2.10 px at [2.59, 1.09, 0.44]
+23:29:29 frame 277: rectangle confirmed (3 agreeing) - tracking
+23:29:36 frame 323: global answered nothing
+23:29:36 frame 323: start global search (process)
+23:29:37 frame 325: (rect seen: window above bed 11 edges 2.44 px at [2.68, 1.37, 0.46] yaw -176; gyro yaw - ok=False anchor -)
+23:29:37 frame 325: rectangle window above bed on this frame: 11 edges 2.44 px at [2.68, 1.37, 0.46]
+23:29:37 frame 325: rectangle confirmed (2 agreeing) - tracking
+23:29:46 frame 373: (rect seen: window above bed 10 edges 2.14 px at [2.65, 1.19, 0.5] yaw -180; gyro yaw - ok=False anchor -)
+23:29:46 frame 373: rectangle window above bed on this frame: 10 edges 2.14 px at [2.65, 1.19, 0.5]
+23:29:46 frame 373: rectangle confirmed (2 agreeing) - tracking
+23:29:46 frame 375: global answered nothing
+23:29:47 frame 375: start global search (process)
+23:29:54 frame 421: (rect seen: window above bed 10 edges 2.42 px at [2.65, 1.19, 0.5] yaw -179; gyro yaw - ok=False anchor -)
+23:29:54 frame 421: rectangle window above bed on this frame: 10 edges 2.42 px at [2.65, 1.19, 0.5]
+23:29:54 frame 421: rectangle confirmed (2 agreeing) - tracking
+23:29:55 frame 425: global answered nothing
+23:29:55 frame 425: start lost search (process)
+23:29:58 frame 433: lost answered nothing
+23:29:58 frame 433: start lost search (process)
+23:30:00 frame 444: lost answered nothing
+23:30:00 frame 444: start lost search (process)
+23:30:03 frame 453: lost answered nothing
+23:30:03 frame 453: start lost search (process)
+23:30:05 frame 471: lost answered nothing
+23:30:05 frame 471: start global search (process)
+23:30:17 frame 542: (rect seen: window 9 edges 3.21 px at [1.23, 1.93, 1.1] yaw -83; gyro yaw 16 ok=False anchor [2.79, 1.21, 0.5])
+23:30:21 frame 562: global answered nothing
+23:30:21 frame 562: start global search (process)
+23:30:27 frame 590: (rect seen: picture photo 10 edges 2.11 px at [1.02, 1.83, 1.39] yaw 127; gyro yaw 68 ok=False anchor [2.79, 1.21, 0.5])
+23:30:27 frame 590: rectangle picture photo on this frame: 10 edges 2.11 px at [1.02, 1.83, 1.39]
+23:30:36 frame 658: global answered nothing
+23:30:36 frame 658: start global search (process)
+23:30:52 frame 756: global answered nothing
+23:30:52 frame 756: start global search (process)
+23:31:04 frame 841: global answered nothing
+23:31:04 frame 841: start global search (process)

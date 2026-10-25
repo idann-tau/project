@@ -1,0 +1,41 @@
+12:44:34 search process 22456 ready in 0.1 s
+12:44:34 frame 1: start global search (process)
+12:44:39 frame 38: global answered nothing
+12:44:39 frame 38: start global search (process)
+12:44:43 frame 71: global answered nothing
+12:44:43 frame 71: start global search (process)
+12:44:44 frame 76: DJI notification bar 141 px
+12:44:47 frame 104: global answered nothing
+12:44:47 frame 104: start global search (process)
+12:44:51 frame 139: global answered nothing
+12:44:51 frame 139: start global search (process)
+12:44:54 frame 168: global answered nothing
+12:44:54 frame 168: start global search (process)
+12:44:57 frame 198: global answered nothing
+12:44:57 frame 198: start global search (process)
+12:45:00 frame 230: global answered nothing
+12:45:00 frame 230: start global search (process)
+12:45:03 frame 257: global answered nothing
+12:45:03 frame 257: start global search (process)
+12:45:07 frame 290: global answered nothing
+12:45:07 frame 290: start global search (process)
+12:45:11 frame 327: global answered nothing
+12:45:11 frame 327: start global search (process)
+12:45:14 frame 358: global answered nothing
+12:45:14 frame 358: start global search (process)
+12:45:17 frame 386: global answered nothing
+12:45:17 frame 386: start global search (process)
+12:45:20 frame 415: global answered nothing
+12:45:20 frame 415: start global search (process)
+12:45:23 frame 438: global answered nothing
+12:45:23 frame 438: start global search (process)
+12:45:26 frame 467: global answered nothing
+12:45:26 frame 467: start global search (process)
+12:45:29 frame 494: global answered nothing
+12:45:29 frame 494: start global search (process)
+12:45:34 frame 532: global answered nothing
+12:45:34 frame 532: start global search (process)
+12:45:38 frame 570: global answered nothing
+12:45:38 frame 570: start global search (process)
+12:45:42 frame 603: global answered nothing
+12:45:42 frame 603: start global search (process)

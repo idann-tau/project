@@ -1,0 +1,3 @@
+check1.MP4  check2.MP4  check3.MP4  drone_test.MP4  full_room_test.MP4  real_flight.MP4
+These live in the project root. Copy them here, or run from the project root with:
+    python3 localize.py check3.MP4

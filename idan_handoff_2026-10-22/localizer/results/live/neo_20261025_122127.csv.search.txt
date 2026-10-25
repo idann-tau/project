@@ -1,0 +1,51 @@
+12:21:28 search process 14076 ready in 0.1 s
+12:21:28 frame 1: start global search (process)
+12:21:32 frame 29: global answered nothing
+12:21:32 frame 29: start global search (process)
+12:21:36 frame 61: global answered nothing
+12:21:36 frame 61: start global search (process)
+12:21:39 frame 90: global answered nothing
+12:21:39 frame 90: start global search (process)
+12:21:43 frame 118: global answered nothing
+12:21:43 frame 118: start global search (process)
+12:21:46 frame 147: global answered nothing
+12:21:46 frame 147: start global search (process)
+12:21:51 frame 181: global answered nothing
+12:21:51 frame 181: start global search (process)
+12:21:55 frame 214: global answered 9 edges 1.57 px at [1.31, 0.76, 0.76]
+12:21:55 job global: 9 edges -> on this frame None 0 edges
+12:21:55 frame 214: start global search (process)
+12:21:59 frame 247: global answered nothing
+12:21:59 frame 247: start global search (process)
+12:22:04 frame 282: global answered nothing
+12:22:04 frame 282: start global search (process)
+12:22:09 frame 319: global answered nothing
+12:22:09 frame 319: start global search (process)
+12:22:13 frame 348: global answered nothing
+12:22:13 frame 348: start global search (process)
+12:22:17 frame 378: global answered nothing
+12:22:17 frame 378: start global search (process)
+12:22:23 frame 415: global answered nothing
+12:22:23 frame 415: start global search (process)
+12:22:27 frame 440: global answered nothing
+12:22:27 frame 440: start global search (process)
+12:22:34 frame 487: global answered nothing
+12:22:34 frame 487: start global search (process)
+12:22:38 frame 514: global answered nothing
+12:22:38 frame 514: start global search (process)
+12:22:41 frame 539: global answered nothing
+12:22:41 frame 539: start global search (process)
+12:22:45 frame 569: global answered nothing
+12:22:45 frame 569: start global search (process)
+12:22:51 frame 610: global answered nothing
+12:22:51 frame 610: start global search (process)
+12:22:57 frame 646: global answered nothing
+12:22:57 frame 646: start global search (process)
+12:23:01 frame 681: global answered nothing
+12:23:01 frame 681: start global search (process)
+12:23:06 frame 708: global answered nothing
+12:23:06 frame 708: start global search (process)
+12:23:10 frame 736: global answered nothing
+12:23:10 frame 736: start global search (process)
+12:23:14 frame 763: global answered nothing
+12:23:14 frame 763: start global search (process)

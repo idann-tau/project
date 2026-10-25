@@ -1,0 +1,18 @@
+{
+  "title": "check3.MP4  |  room.json",
+  "video": "/sessions/keen-youthful-dirac/mnt/project/check3.MP4",
+  "model": "/sessions/keen-youthful-dirac/mnt/project/room.json",
+  "calib": "/sessions/keen-youthful-dirac/mnt/project/camera_calibration_neo.npz",
+  "solver": "/sessions/keen-youthful-dirac/mnt/project/idan_handoff_2026-10-22/localizer/code/idan",
+  "detector_skip": [
+    "bed",
+    "mattress",
+    "desk",
+    "nightstand"
+  ],
+  "edge_skip": [
+    "bed",
+    "mattress"
+  ],
+  "options": {}
+}

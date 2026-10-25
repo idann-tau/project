@@ -1,0 +1,61 @@
+12:45:57 search process 22208 ready in 0.1 s
+12:45:57 frame 1: start global search (process)
+12:46:01 frame 39: global answered nothing
+12:46:01 frame 39: start global search (process)
+12:46:06 frame 76: global answered nothing
+12:46:06 frame 76: start global search (process)
+12:46:10 frame 116: global answered nothing
+12:46:10 frame 116: start global search (process)
+12:46:15 frame 155: global answered nothing
+12:46:15 frame 155: start global search (process)
+12:46:19 frame 199: global answered nothing
+12:46:19 frame 199: start global search (process)
+12:46:23 frame 248: global answered nothing
+12:46:23 frame 248: start global search (process)
+12:46:24 frame 253: rectangle poster on this frame: 9 edges 0.62 px at [2.01, 1.3, 1.06]
+12:46:24 frame 256: rectangle poster on this frame: 9 edges 1.07 px at [2.02, 1.26, 1.02]
+12:46:24 frame 256: rectangle confirmed (2 agreeing) - tracking
+12:46:26 frame 269: global answered nothing
+12:46:27 frame 271: start challenge search (process)
+12:46:27 frame 275: challenge answered 7 edges 0.70 px at [1.97, 1.41, 0.94]
+12:46:28 job challenge: 7 edges -> on this frame None 0 edges
+12:46:30 frame 286: start challenge search (process)
+12:46:31 frame 291: challenge answered 8 edges 2.20 px at [1.52, 1.35, 0.87]
+12:46:31 job challenge: 8 edges -> on this frame TRACK 8 edges
+12:46:33 frame 301: start challenge search (process)
+12:46:34 frame 307: challenge answered 8 edges 1.25 px at [1.7, 1.36, 0.88]
+12:46:34 job challenge: 8 edges -> on this frame TRACK 5 edges
+12:46:35 frame 316: start challenge search (process)
+12:46:36 frame 322: challenge answered 8 edges 1.80 px at [2.15, 1.33, 0.97]
+12:46:36 job challenge: 8 edges -> on this frame TRACK 4 edges
+12:46:38 frame 331: start challenge search (process)
+12:46:39 frame 338: challenge answered 8 edges 1.75 px at [2.13, 1.32, 0.96]
+12:46:39 job challenge: 8 edges -> on this frame None 0 edges
+12:46:41 frame 346: start challenge search (process)
+12:46:41 frame 349: challenge answered 7 edges 1.90 px at [2.13, 1.35, 0.92]
+12:46:41 job challenge: 7 edges -> on this frame None 0 edges
+12:46:43 frame 355: start lost search (process)
+12:46:44 frame 359: lost answered nothing
+12:46:44 frame 359: start lost search (process)
+12:46:45 frame 365: lost answered nothing
+12:46:45 frame 365: start lost search (process)
+12:46:45 frame 371: lost answered nothing
+12:46:45 frame 371: start lost search (process)
+12:46:46 frame 378: lost answered nothing
+12:46:46 frame 378: start lost search (process)
+12:46:47 frame 384: lost answered nothing
+12:46:47 frame 384: start lost search (process)
+12:46:47 frame 390: lost answered nothing
+12:46:47 frame 390: start lost search (process)
+12:46:48 frame 396: lost answered nothing
+12:46:48 frame 396: start lost search (process)
+12:46:49 frame 400: lost answered nothing
+12:46:50 frame 401: start lost search (process)
+12:46:50 frame 405: lost answered nothing
+12:46:50 frame 405: start lost search (process)
+12:46:51 frame 409: lost answered nothing
+12:46:51 frame 409: start lost search (process)
+12:46:52 frame 415: lost answered nothing
+12:46:52 frame 415: start lost search (process)
+12:46:53 frame 421: lost answered nothing
+12:46:53 frame 421: start lost search (process)

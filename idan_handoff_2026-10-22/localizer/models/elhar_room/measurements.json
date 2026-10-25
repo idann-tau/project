@@ -1,0 +1,144 @@
+{
+  "_comment": [
+    "Elhar's room, metres.  Layout fixed from the photo taken FROM the bed.",
+    "Frame: x = 0 at the bed's head wall, x = 3.70 at the wardrobe wall.",
+    "       y = 0 is the window wall (to your RIGHT as you sit on the bed),",
+    "       y = 2.70 is the door wall (to your LEFT).  z up.",
+    "Sitting on the bed you look toward +x, so your right is -y and your left is +y.",
+    "items:    size = [width ALONG its wall, depth AWAY from its wall, height]",
+    "openings: size = [width, height], sill = height of the bottom edge",
+    "offset  = from that wall's x=0 / y=0 corner to the near edge",
+    "ASSUMED marks my guess, not your measurement."
+  ],
+  "room": {
+    "length": 3.7,
+    "width": 2.7,
+    "height": 2.55,
+    "height_source": "ASSUMED - photo shows a small gap above the 2.37 wardrobe"
+  },
+  "items": [
+    {
+      "name": "bed",
+      "size": [
+        1.7,
+        2.1,
+        0.55
+      ],
+      "height_source": "ASSUMED 0.55",
+      "wall": "x-",
+      "offset": 0.5,
+      "offset_note": "centred on the 2.70 wall - 'memurkezet le-rochba'",
+      "colour": [
+        0.62,
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "name": "wardrobe",
+      "size": [
+        1.9,
+        0.56,
+        2.37
+      ],
+      "wall": "x+",
+      "offset": 0.0,
+      "offset_note": "flush to the window side; the 0.80 gap is on the door side, as in the photo",
+      "colour": [
+        0.72,
+        0.62,
+        0.44
+      ],
+      "panels_source": "ESTIMATED from the photo, NOT measured - replace with a tape measure",
+      "panels": [
+        {
+          "name": "door 1",
+          "face": "x-",
+          "u": 0.0,
+          "v": 0.06,
+          "w": 0.38,
+          "h": 2.25
+        },
+        {
+          "name": "door 2",
+          "face": "x-",
+          "u": 0.38,
+          "v": 0.06,
+          "w": 0.38,
+          "h": 2.25
+        },
+        {
+          "name": "door 3",
+          "face": "x-",
+          "u": 0.76,
+          "v": 0.8,
+          "w": 0.38,
+          "h": 1.51
+        },
+        {
+          "name": "door 4",
+          "face": "x-",
+          "u": 1.14,
+          "v": 0.8,
+          "w": 0.38,
+          "h": 1.51
+        },
+        {
+          "name": "door 5",
+          "face": "x-",
+          "u": 1.52,
+          "v": 0.06,
+          "w": 0.38,
+          "h": 2.25
+        },
+        {
+          "name": "drawer bank",
+          "face": "x-",
+          "u": 0.76,
+          "v": 0.06,
+          "w": 0.76,
+          "h": 0.7
+        }
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "name": "window",
+      "wall": "y-",
+      "size": [
+        1.04,
+        0.95
+      ],
+      "offset": 1.33,
+      "offset_source": "ASSUMED - centred on the 3.70 wall",
+      "sill": 1.1,
+      "sill_source": "ASSUMED"
+    },
+    {
+      "name": "door",
+      "wall": "y+",
+      "size": [
+        0.75,
+        1.95
+      ],
+      "offset": 2.85,
+      "offset_source": "ASSUMED - at the wardrobe end of the left wall, as in the photo",
+      "sill": 0.0
+    }
+  ],
+  "added_directly_in_room_json": {
+    "when": "2026-10-13",
+    "objects": [
+      "mirror",
+      "nightstand window side",
+      "nightstand door side",
+      "picture",
+      "tv",
+      "headboard",
+      "window above bed"
+    ],
+    "why": "leaning / raised objects that measurements.json has no field for; room.json is the file the localizer reads",
+    "backup": "room_before_mirror_nightstands.json"
+  }
+}

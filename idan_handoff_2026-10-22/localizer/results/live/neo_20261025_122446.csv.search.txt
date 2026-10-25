@@ -1,0 +1,18 @@
+12:24:47 search process 6932 ready in 0.1 s
+12:24:47 frame 1: start global search (process)
+12:24:51 frame 35: global answered nothing
+12:24:51 frame 35: start global search (process)
+12:24:55 frame 65: global answered nothing
+12:24:55 frame 65: start global search (process)
+12:24:59 frame 95: global answered nothing
+12:24:59 frame 95: start global search (process)
+12:25:02 frame 123: global answered nothing
+12:25:02 frame 123: start global search (process)
+12:25:06 frame 155: global answered nothing
+12:25:06 frame 155: start global search (process)
+12:25:09 frame 183: global answered nothing
+12:25:09 frame 183: start global search (process)
+12:25:13 frame 212: global answered nothing
+12:25:13 frame 212: start global search (process)
+12:25:17 frame 245: global answered nothing
+12:25:17 frame 245: start global search (process)

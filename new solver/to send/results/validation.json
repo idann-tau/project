@@ -1,0 +1,75 @@
+{
+  "units": "m for positions, cm for errors, deg for angles",
+  "calibration": "fx 953.6 fy 955.1 cx 642.7 cy 359.4, distortion zero",
+  "frames": [
+    {
+      "frame": "06",
+      "measured": [
+        2.49,
+        1.4,
+        1.645
+      ],
+      "solved": [
+        2.433,
+        1.457,
+        1.803
+      ],
+      "error_cm": [
+        -5.7,
+        5.7,
+        15.8
+      ],
+      "abs_error_cm": 17.8,
+      "yaw": -163.9,
+      "pitch": -31.7,
+      "roll": -8.3,
+      "marking_rms_px": 3.75
+    },
+    {
+      "frame": "07",
+      "measured": [
+        1.69,
+        1.64,
+        1.227
+      ],
+      "solved": [
+        1.657,
+        1.579,
+        1.235
+      ],
+      "error_cm": [
+        -3.3,
+        -6.1,
+        0.8
+      ],
+      "abs_error_cm": 7.0,
+      "yaw": -152.5,
+      "pitch": 8.1,
+      "roll": -3.3,
+      "marking_rms_px": 2.46
+    },
+    {
+      "frame": "08",
+      "measured": [
+        1.782,
+        2.144,
+        0.824
+      ],
+      "solved": [
+        1.719,
+        2.204,
+        0.784
+      ],
+      "error_cm": [
+        -6.3,
+        6.0,
+        -4.0
+      ],
+      "abs_error_cm": 9.6,
+      "yaw": -132.4,
+      "pitch": 2.8,
+      "roll": -0.1,
+      "marking_rms_px": 1.49
+    }
+  ]
+}

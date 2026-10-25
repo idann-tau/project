@@ -1,0 +1,45 @@
+12:50:27 search process 3924 ready in 0.1 s
+12:50:27 frame 1: start global search (process)
+12:50:31 frame 39: global answered nothing
+12:50:31 frame 39: start global search (process)
+12:50:35 frame 79: global answered nothing
+12:50:35 frame 79: start global search (process)
+12:50:36 frame 92: DJI notification bar 190 px
+12:50:39 frame 114: global answered nothing
+12:50:39 frame 114: start global search (process)
+12:50:42 frame 142: global answered nothing
+12:50:42 frame 142: start global search (process)
+12:50:42 frame 143: global answered nothing
+12:50:42 frame 143: start global search (process)
+12:50:45 frame 176: global answered nothing
+12:50:45 frame 176: start global search (process)
+12:50:45 frame 177: global answered nothing
+12:50:45 frame 177: start global search (process)
+12:50:46 frame 178: global answered nothing
+12:50:46 frame 178: start global search (process)
+12:50:46 frame 179: global answered nothing
+12:50:46 frame 179: start global search (process)
+12:50:46 frame 180: global answered nothing
+12:50:46 frame 180: start global search (process)
+12:50:46 frame 181: global answered nothing
+12:50:46 frame 181: start global search (process)
+12:50:46 frame 182: global answered nothing
+12:50:46 frame 182: start global search (process)
+12:50:46 frame 183: global answered nothing
+12:50:46 frame 183: start global search (process)
+12:50:46 frame 184: global answered nothing
+12:50:46 frame 184: start global search (process)
+12:50:46 frame 185: global answered nothing
+12:50:46 frame 185: start global search (process)
+12:50:46 frame 186: global answered nothing
+12:50:46 frame 186: start global search (process)
+12:50:46 frame 187: global answered nothing
+12:50:46 frame 187: start global search (process)
+12:50:47 frame 188: global answered nothing
+12:50:47 frame 188: start global search (process)
+12:50:47 frame 189: global answered nothing
+12:50:47 frame 189: start global search (process)
+12:50:47 frame 190: global answered nothing
+12:50:47 frame 190: start global search (process)
+12:50:50 frame 230: global answered nothing
+12:50:50 frame 230: start global search (process)
