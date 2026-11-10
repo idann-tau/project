@@ -1,0 +1,5 @@
+# PC (Windows): the YOLO part on top of the localizer
+numpy
+opencv-python
+av            # the phone stream (DJI-Neo-to-PC)
+ultralytics   # YOLOE; pulls torch (CPU) with it

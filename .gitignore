@@ -124,3 +124,9 @@ idan_handoff_2026-10-14/
 # Every measured result the report and the deck quote.
 !**/*.csv
 !**/*.json
+
+# ── YOLO: exported copies are made on each machine (code/yolo_export.py) ──
+**/code/yoloe_room_*_ncnn_model/
+**/code/yoloe_room_*.onnx
+**/code/yoloe_room_*_openvino_model/
+**/code/_export_*/

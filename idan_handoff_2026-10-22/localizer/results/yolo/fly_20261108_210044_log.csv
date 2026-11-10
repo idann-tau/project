@@ -1,0 +1,1701 @@
+time,frame,state,x,y,z,yolo_yaw,heading,pos_age,rcw,lr,bf,object,msg
+1794171690.66,1,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.77,2,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.81,3,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.85,4,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.89,5,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.93,6,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171690.96,7,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.0,8,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.04,9,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.08,10,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.12,11,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.16,12,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.2,13,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.24,14,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.28,15,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.32,16,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.36,17,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.4,18,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.44,19,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.47,20,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.51,21,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.55,22,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.59,23,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.63,24,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.66,25,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.7,26,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.74,27,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.78,28,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.82,29,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.86,30,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.9,31,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.94,32,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171691.98,33,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.01,34,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.05,35,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.09,36,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.13,37,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.17,38,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.2,39,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.24,40,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.28,41,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.32,42,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.36,43,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.39,44,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.43,45,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.47,46,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.51,47,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.55,48,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.58,49,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.62,50,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.66,51,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.7,52,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.74,53,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.77,54,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.81,55,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.85,56,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.89,57,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.92,58,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171692.96,59,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.0,60,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.04,61,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.07,62,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.11,63,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.15,64,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.19,65,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.23,66,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.27,67,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.31,68,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.34,69,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.38,70,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.42,71,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.46,72,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.5,73,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.54,74,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.57,75,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.61,76,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.65,77,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.69,78,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.72,79,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.76,80,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.8,81,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.84,82,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.88,83,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.92,84,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.96,85,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171693.99,86,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.03,87,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.07,88,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.11,89,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.14,90,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.18,91,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.22,92,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.26,93,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.29,94,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.33,95,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.37,96,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.41,97,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.45,98,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.48,99,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.52,100,IDLE,,,,,,,0.0,0.0,0.0,,"on the ground / hovering. t take off, g mission"
+1794171694.56,101,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.6,102,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.63,103,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.67,104,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.71,105,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.75,106,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.78,107,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.82,108,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.86,109,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.9,110,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.94,111,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171694.97,112,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.01,113,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.05,114,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.09,115,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.12,116,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.16,117,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.2,118,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.23,119,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.27,120,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.31,121,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.35,122,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.39,123,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.42,124,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.46,125,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.5,126,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.53,127,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.57,128,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.61,129,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.65,130,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.68,131,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.72,132,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.76,133,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.8,134,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.84,135,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.87,136,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.91,137,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.95,138,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171695.99,139,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.03,140,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.06,141,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.1,142,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.14,143,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.18,144,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.22,145,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.25,146,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.29,147,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.33,148,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.37,149,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.4,150,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.44,151,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.48,152,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.52,153,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.56,154,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.59,155,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.63,156,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.67,157,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.71,158,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.75,159,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.78,160,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.82,161,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.86,162,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.9,163,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.94,164,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171696.97,165,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.01,166,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.05,167,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.09,168,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.13,169,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.16,170,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.2,171,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.24,172,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.27,173,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.31,174,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.35,175,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.39,176,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.42,177,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.46,178,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.5,179,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.54,180,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.58,181,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.61,182,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.65,183,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.69,184,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.73,185,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.77,186,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.8,187,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.84,188,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.88,189,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.92,190,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.95,191,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171697.99,192,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.03,193,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.07,194,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.11,195,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.14,196,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.18,197,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.22,198,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.26,199,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.29,200,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.34,201,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.38,202,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.42,203,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.46,204,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.49,205,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.53,206,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.57,207,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.61,208,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.65,209,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.68,210,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.72,211,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.76,212,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.8,213,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.83,214,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.87,215,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.91,216,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.95,217,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171698.99,218,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.03,219,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.06,220,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.1,221,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.14,222,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.18,223,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.22,224,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.25,225,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.29,226,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.33,227,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.37,228,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.41,229,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.44,230,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.48,231,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.52,232,IDLE,,,,,,,0.0,0.0,0.0,,taking off...
+1794171699.56,233,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.6,234,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.64,235,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.68,236,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.71,237,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.75,238,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.79,239,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.83,240,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.86,241,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.9,242,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.94,243,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171699.98,244,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.02,245,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.05,246,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.09,247,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.13,248,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.17,249,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.2,250,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.24,251,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.28,252,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.32,253,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.35,254,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.39,255,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.43,256,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.47,257,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.5,258,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.54,259,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.58,260,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.62,261,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.66,262,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.69,263,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.73,264,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.77,265,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.81,266,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.85,267,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.89,268,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.93,269,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171700.97,270,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.0,271,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.04,272,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.08,273,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.12,274,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.16,275,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.2,276,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.24,277,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.28,278,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.32,279,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.35,280,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.39,281,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.43,282,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.47,283,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.5,284,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.54,285,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.58,286,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.62,287,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.66,288,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.69,289,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.73,290,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.77,291,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.81,292,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.85,293,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.88,294,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.92,295,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171701.96,296,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.0,297,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.04,298,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.07,299,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.11,300,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.15,301,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.19,302,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.23,303,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.26,304,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.3,305,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.34,306,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.38,307,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.42,308,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.46,309,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.49,310,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.53,311,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.57,312,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.61,313,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.64,314,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.68,315,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.72,316,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.76,317,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.8,318,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.83,319,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.87,320,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.91,321,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.95,322,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171702.98,323,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.02,324,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.06,325,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.1,326,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.14,327,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.18,328,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.21,329,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.25,330,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.29,331,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.33,332,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.36,333,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.4,334,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.44,335,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.48,336,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.52,337,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.55,338,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.59,339,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.63,340,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.67,341,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.71,342,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.74,343,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.78,344,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.82,345,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.85,346,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.89,347,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.93,348,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171703.97,349,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.01,350,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.05,351,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.08,352,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.12,353,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.16,354,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.19,355,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.23,356,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.27,357,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.3,358,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.34,359,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.38,360,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.42,361,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.45,362,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.49,363,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.53,364,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.57,365,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.6,366,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.64,367,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.68,368,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.72,369,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.75,370,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.79,371,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.84,372,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.87,373,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.91,374,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.95,375,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171704.99,376,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.02,377,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.06,378,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.1,379,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.14,380,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.18,381,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.22,382,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.26,383,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.29,384,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.33,385,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.37,386,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.41,387,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.45,388,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.49,389,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.52,390,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.56,391,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.6,392,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.64,393,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.67,394,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.71,395,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.75,396,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.79,397,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.83,398,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.86,399,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.9,400,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.94,401,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171705.98,402,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.02,403,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.05,404,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.09,405,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.13,406,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.17,407,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.21,408,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.24,409,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.28,410,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.32,411,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.36,412,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.39,413,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.43,414,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.47,415,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.5,416,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.54,417,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.58,418,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.62,419,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.66,420,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.69,421,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.73,422,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.77,423,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.81,424,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.84,425,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.88,426,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.92,427,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171706.96,428,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.0,429,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.03,430,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.07,431,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.11,432,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.15,433,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.18,434,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.22,435,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.26,436,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.29,437,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.33,438,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.37,439,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.41,440,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.45,441,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.48,442,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.52,443,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.56,444,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.59,445,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.63,446,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.67,447,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.71,448,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.75,449,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.78,450,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.82,451,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.86,452,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.9,453,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.94,454,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171707.97,455,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.01,456,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.05,457,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.09,458,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.12,459,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.16,460,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.2,461,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.23,462,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.27,463,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.31,464,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.35,465,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.39,466,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.42,467,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.46,468,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.5,469,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.54,470,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.58,471,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.62,472,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.66,473,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.7,474,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.73,475,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.77,476,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.81,477,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.85,478,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.89,479,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.93,480,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171708.97,481,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.01,482,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.05,483,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.09,484,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.13,485,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.16,486,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.2,487,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.24,488,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.28,489,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.32,490,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.36,491,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.4,492,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.43,493,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.47,494,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.51,495,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.54,496,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.58,497,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.62,498,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.66,499,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.7,500,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.73,501,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.77,502,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.81,503,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.85,504,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.89,505,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.92,506,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171709.96,507,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.0,508,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.03,509,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.07,510,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.11,511,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.15,512,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.18,513,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.22,514,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.26,515,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.3,516,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.33,517,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.37,518,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.41,519,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.45,520,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.48,521,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.52,522,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.56,523,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.59,524,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.63,525,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.67,526,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.71,527,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.74,528,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.78,529,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.82,530,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.86,531,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.89,532,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.93,533,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171710.97,534,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.01,535,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.04,536,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.08,537,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.12,538,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.16,539,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.2,540,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.23,541,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.27,542,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.31,543,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.35,544,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.38,545,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.42,546,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.46,547,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.5,548,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.53,549,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.57,550,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.61,551,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.65,552,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.69,553,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.73,554,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.77,555,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.8,556,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.84,557,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.88,558,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.92,559,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.95,560,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171711.99,561,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.03,562,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.07,563,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.11,564,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.15,565,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.19,566,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.22,567,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.26,568,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.3,569,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.34,570,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.38,571,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.41,572,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.45,573,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.49,574,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.53,575,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.56,576,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.6,577,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.64,578,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.68,579,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.72,580,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.75,581,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.79,582,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.83,583,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.87,584,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.9,585,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.94,586,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171712.98,587,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.01,588,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.05,589,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.09,590,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.13,591,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.17,592,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.2,593,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.24,594,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.28,595,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.32,596,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.35,597,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.39,598,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.43,599,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.47,600,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.5,601,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.54,602,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.58,603,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.62,604,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.66,605,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.69,606,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.73,607,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.77,608,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.8,609,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.84,610,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.88,611,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.92,612,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.95,613,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171713.99,614,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.03,615,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.07,616,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.11,617,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.14,618,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.18,619,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.22,620,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.26,621,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.3,622,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.34,623,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.37,624,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.41,625,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.45,626,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.49,627,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.52,628,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.56,629,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.6,630,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.63,631,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.67,632,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.71,633,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.75,634,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.78,635,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.82,636,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.86,637,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.9,638,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.94,639,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171714.98,640,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.02,641,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.05,642,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.09,643,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.13,644,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.17,645,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.2,646,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.24,647,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.28,648,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.32,649,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.36,650,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.39,651,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.43,652,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.47,653,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.51,654,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.55,655,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.58,656,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.62,657,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.66,658,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.7,659,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.73,660,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.77,661,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.81,662,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.85,663,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.89,664,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.92,665,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171715.96,666,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.0,667,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.04,668,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.07,669,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.11,670,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.15,671,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.19,672,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.23,673,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.27,674,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.3,675,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.34,676,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.38,677,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.42,678,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.45,679,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.49,680,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.53,681,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.57,682,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.6,683,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.64,684,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.68,685,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.72,686,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.76,687,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.8,688,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.84,689,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.87,690,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.91,691,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.95,692,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171716.99,693,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.02,694,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.06,695,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.1,696,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.14,697,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.18,698,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.21,699,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.25,700,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.29,701,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.33,702,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.37,703,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.41,704,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.44,705,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.48,706,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.52,707,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.56,708,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.6,709,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.63,710,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.67,711,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.71,712,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.75,713,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.78,714,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.82,715,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.86,716,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.9,717,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.94,718,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171717.97,719,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.01,720,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.05,721,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.09,722,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.13,723,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.16,724,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.2,725,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.24,726,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.28,727,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.31,728,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.35,729,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.39,730,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.43,731,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.47,732,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.51,733,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.55,734,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.59,735,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.62,736,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.66,737,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.7,738,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.74,739,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.78,740,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.82,741,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.85,742,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.89,743,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.93,744,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171718.97,745,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.01,746,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.04,747,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.08,748,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.12,749,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.16,750,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.2,751,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.24,752,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.27,753,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.31,754,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.35,755,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.39,756,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.42,757,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.46,758,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.5,759,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.54,760,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.58,761,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.61,762,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.65,763,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.69,764,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.73,765,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.76,766,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.8,767,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.84,768,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.88,769,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.91,770,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.95,771,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171719.99,772,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.03,773,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.07,774,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.11,775,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.17,776,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.21,777,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.24,778,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.28,779,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.32,780,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.35,781,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.39,782,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.43,783,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.47,784,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.5,785,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.54,786,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.58,787,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.62,788,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.66,789,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.7,790,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.74,791,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.78,792,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.81,793,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.85,794,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.89,795,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.93,796,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171720.97,797,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.0,798,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.04,799,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.08,800,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.11,801,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.15,802,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.19,803,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.23,804,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.27,805,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.3,806,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.34,807,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.38,808,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.41,809,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.45,810,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.49,811,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.53,812,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.57,813,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.6,814,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.64,815,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.68,816,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.72,817,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.76,818,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.8,819,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.84,820,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.87,821,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.91,822,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.95,823,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171721.99,824,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.03,825,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.06,826,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.1,827,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.14,828,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.18,829,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.22,830,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.25,831,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.29,832,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.33,833,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.37,834,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.41,835,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.45,836,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.48,837,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.52,838,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.56,839,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.6,840,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.64,841,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.68,842,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.72,843,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.75,844,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.79,845,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.83,846,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.87,847,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.91,848,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.94,849,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171722.98,850,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.02,851,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.06,852,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.1,853,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.14,854,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.18,855,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.22,856,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.25,857,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.29,858,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.33,859,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.37,860,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.41,861,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.44,862,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.48,863,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.52,864,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.56,865,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.6,866,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.63,867,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.67,868,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.71,869,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.75,870,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.79,871,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.82,872,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.86,873,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.9,874,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.94,875,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171723.97,876,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.01,877,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.05,878,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.09,879,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.12,880,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.16,881,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.2,882,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.24,883,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.27,884,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.31,885,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.35,886,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.39,887,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.43,888,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.47,889,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.51,890,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.54,891,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.59,892,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.62,893,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.66,894,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.7,895,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.74,896,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.77,897,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.81,898,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.85,899,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.89,900,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.93,901,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171724.97,902,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.0,903,IDLE,,,,,,,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.04,904,IDLE,2.812,1.128,0.777,-174.6,-174.6,0.0,0.0,0.0,0.0,window above bed,in the air - g to start the mission
+1794171725.08,905,IDLE,2.812,1.128,0.777,-174.6,-174.5,0.04,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.12,906,IDLE,2.812,1.128,0.777,-174.6,-174.5,0.08,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.16,907,IDLE,2.812,1.128,0.777,-174.6,-174.5,0.11,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.2,908,IDLE,2.812,1.128,0.777,,-174.5,0.15,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.24,909,IDLE,2.812,1.128,0.777,,-174.5,0.19,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.27,910,IDLE,2.812,1.128,0.777,,-174.5,0.23,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.31,911,IDLE,2.812,1.128,0.777,,-174.5,0.27,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.35,912,IDLE,2.812,1.128,0.777,,-174.5,0.3,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.39,913,IDLE,2.812,1.128,0.777,,-174.5,0.34,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.42,914,IDLE,2.812,1.128,0.777,,-174.5,0.38,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.46,915,IDLE,2.812,1.128,0.777,,-174.5,0.42,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.5,916,IDLE,2.812,1.128,0.777,,-174.4,0.45,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.54,917,IDLE,2.812,1.128,0.777,,-174.4,0.49,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.58,918,IDLE,2.812,1.128,0.777,,-174.4,0.53,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.62,919,IDLE,2.812,1.128,0.777,,-174.4,0.57,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.66,920,IDLE,2.812,1.128,0.777,,-174.4,0.61,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.69,921,IDLE,2.812,1.128,0.777,,-174.4,0.65,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.73,922,IDLE,2.812,1.128,0.777,,-174.4,0.69,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.77,923,IDLE,2.812,1.128,0.777,,-174.4,0.73,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.81,924,IDLE,2.812,1.128,0.777,,-174.4,0.76,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.85,925,IDLE,2.812,1.128,0.777,,-174.3,0.8,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.88,926,IDLE,2.812,1.128,0.777,,-174.3,0.84,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.92,927,IDLE,2.812,1.128,0.777,,-174.3,0.88,0.0,0.0,0.0,,in the air - g to start the mission
+1794171725.96,928,IDLE,2.812,1.128,0.777,,-174.3,0.92,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.0,929,IDLE,2.812,1.128,0.777,,-174.3,0.96,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.04,930,IDLE,2.812,1.128,0.777,,-174.3,0.99,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.08,931,IDLE,2.812,1.128,0.777,,-174.3,1.03,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.12,932,IDLE,2.812,1.128,0.777,,-174.3,1.07,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.15,933,IDLE,2.812,1.128,0.777,,-174.3,1.11,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.19,934,IDLE,2.812,1.128,0.777,,-174.3,1.15,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.23,935,IDLE,2.812,1.128,0.777,,-174.2,1.19,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.27,936,IDLE,2.812,1.128,0.777,,-174.2,1.22,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.31,937,IDLE,2.812,1.128,0.777,,-174.2,1.26,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.34,938,IDLE,2.812,1.128,0.777,,-174.2,1.3,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.38,939,IDLE,2.837,1.155,1.027,-174.0,-174.0,0.0,0.0,0.0,0.0,window above bed,in the air - g to start the mission
+1794171726.42,940,IDLE,2.837,1.155,1.027,-174.0,-173.9,0.04,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.46,941,IDLE,2.837,1.155,1.027,-174.0,-173.9,0.08,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.5,942,IDLE,2.837,1.155,1.027,-174.0,-173.9,0.11,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.53,943,IDLE,2.837,1.155,1.027,-174.0,-173.9,0.15,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.57,944,IDLE,2.893,1.097,1.331,-175.1,-175.1,0.0,0.0,0.0,0.0,window above bed,in the air - g to start the mission
+1794171726.61,945,IDLE,2.893,1.097,1.331,-175.1,-175.0,0.04,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.65,946,IDLE,2.893,1.097,1.331,-175.1,-175.0,0.08,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.69,947,IDLE,2.893,1.097,1.331,-175.1,-175.1,0.11,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.73,948,IDLE,2.849,1.162,1.141,-173.8,-173.8,0.0,0.0,0.0,0.0,window above bed,in the air - g to start the mission
+1794171726.76,949,IDLE,2.849,1.162,1.141,-173.8,-173.8,0.04,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.8,950,IDLE,2.849,1.162,1.141,-173.8,-173.8,0.08,0.0,0.0,0.0,,in the air - g to start the mission
+1794171726.84,951,LOCATE,2.849,1.162,1.141,-173.8,-173.8,0.11,0.0,0.0,0.0,,mission: finding the position
+1794171726.88,952,LOCATE,2.849,1.162,1.141,,-173.8,0.15,0.0,0.0,0.0,,mission: finding the position
+1794171726.92,953,PROBE,2.849,1.162,1.141,,-173.8,0.19,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171726.95,954,PROBE,2.849,1.162,1.141,,-173.7,0.23,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171726.99,955,PROBE,2.868,1.167,1.252,-173.7,-173.7,0.0,0.0,0.0,0.0,window above bed,position found - measuring which way the yaw stick turns
+1794171727.03,956,PROBE,2.868,1.167,1.252,-173.7,-173.7,0.04,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.07,957,PROBE,2.868,1.167,1.252,-173.7,-173.7,0.08,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.11,958,PROBE,2.868,1.167,1.252,-173.7,-173.7,0.12,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.15,959,PROBE,2.868,1.167,1.252,,-173.7,0.15,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.19,960,PROBE,2.868,1.167,1.252,,-173.7,0.19,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.22,961,PROBE,2.868,1.167,1.252,,-173.7,0.23,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.26,962,PROBE,2.847,1.262,2.08,-171.8,-171.8,0.0,0.0,0.0,0.0,window above bed,position found - measuring which way the yaw stick turns
+1794171727.3,963,PROBE,2.847,1.262,2.08,-171.8,-171.8,0.04,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.34,964,PROBE,2.847,1.262,2.08,-171.8,-171.8,0.08,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.38,965,PROBE,2.847,1.262,2.08,-171.8,-171.8,0.12,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.42,966,PROBE,2.862,1.322,2.031,-170.6,-170.7,0.0,0.0,0.0,0.0,window above bed,position found - measuring which way the yaw stick turns
+1794171727.46,967,PROBE,2.862,1.322,2.031,-170.6,-170.7,0.04,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.5,968,PROBE,2.862,1.322,2.031,-170.6,-170.7,0.08,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.53,969,PROBE,2.862,1.322,2.031,-170.6,-170.7,0.11,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.57,970,PROBE,2.862,1.322,2.031,-170.6,-170.7,0.15,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.61,971,PROBE,2.835,1.379,2.103,-169.5,-169.6,0.0,0.0,0.0,0.0,window above bed,position found - measuring which way the yaw stick turns
+1794171727.65,972,PROBE,2.835,1.379,2.103,-169.5,-169.6,0.04,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.69,973,PROBE,2.835,1.379,2.103,-169.5,-169.6,0.08,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.73,974,PROBE,2.835,1.379,2.103,-169.5,-169.6,0.12,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.77,975,PROBE,2.835,1.379,2.103,-169.5,-169.7,0.16,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.81,976,PROBE,2.835,1.379,2.103,-169.5,-169.7,0.2,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.85,977,PROBE,2.857,1.358,2.046,-170.0,-170.1,0.0,0.0,0.0,0.0,window above bed,position found - measuring which way the yaw stick turns
+1794171727.88,978,PROBE,2.857,1.358,2.046,-170.0,-170.1,0.04,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.92,979,PROBE,2.857,1.358,2.046,-170.0,-170.2,0.08,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171727.96,980,PROBE,2.857,1.358,2.046,-170.0,-170.2,0.12,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171728.0,981,PROBE,2.857,1.358,2.046,,-170.2,0.15,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171728.04,982,PROBE,2.857,1.358,2.046,,-170.2,0.19,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171728.08,983,PROBE,2.857,1.358,2.046,,-170.2,0.23,0.0,0.0,0.0,,position found - measuring which way the yaw stick turns
+1794171728.12,984,TURN,2.857,1.358,2.046,,-170.2,0.27,0.0,0.0,0.0,,yaw stick +0.2 turned +3 deg. Leg 1: turning to 180
+1794171728.16,985,TURN,2.773,1.105,0.877,-175.1,-175.1,0.0,0.0,0.0,0.0,window above bed,yaw stick +0.2 turned +3 deg. Leg 1: turning to 180
+1794171728.2,986,TURN,2.773,1.105,0.877,-175.1,-175.1,0.04,0.0,0.0,0.0,,yaw stick +0.2 turned +3 deg. Leg 1: turning to 180
+1794171728.24,987,LEG,2.773,1.105,0.877,-175.1,-175.1,0.08,0.0,0.0,0.0,,"leg 1: facing -175 - flying to (1.9, 0.9)"
+1794171728.28,988,LEG,2.773,1.105,0.877,-175.1,-175.1,0.12,0.0,0.0,0.0,,"leg 1: facing -175 - flying to (1.9, 0.9)"
+1794171728.31,989,LEG,2.773,1.105,0.877,,-175.1,0.16,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.35,990,LEG,2.773,1.105,0.877,,-175.1,0.2,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.39,991,LEG,2.773,1.105,0.877,,-175.1,0.23,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.43,992,LEG,2.869,1.304,1.973,-171.3,-171.3,0.0,0.0,0.0,0.0,window above bed,height 2.05 m - a little down
+1794171728.47,993,LEG,2.869,1.304,1.973,-171.3,-171.3,0.04,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.51,994,LEG,2.869,1.304,1.973,-171.3,-171.3,0.08,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.55,995,LEG,2.869,1.304,1.973,-171.3,-171.3,0.12,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.59,996,LEG,2.869,1.304,1.973,,-171.3,0.15,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.63,997,LEG,2.869,1.304,1.973,,-171.2,0.19,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.66,998,LEG,2.869,1.304,1.973,,-171.2,0.23,0.0,0.0,0.0,,height 2.05 m - a little down
+1794171728.7,999,LEG,2.871,1.309,1.964,-171.1,-171.1,0.0,0.0,0.0,0.0,window above bed,height 2.05 m - a little down
+1794171728.74,1000,LEG,2.871,1.309,1.964,-171.1,-171.1,0.04,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171728.78,1001,LEG,2.871,1.309,1.964,-171.1,-171.0,0.08,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171728.82,1002,LEG,2.877,1.032,1.38,-176.6,-176.5,0.0,-0.1,-0.05,0.19,window above bed,height 2.05 m - a little down
+1794171728.86,1003,LEG,2.877,1.032,1.38,-176.6,-176.5,0.04,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171728.9,1004,LEG,2.877,1.032,1.38,-176.6,-176.5,0.08,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171728.94,1005,LEG,2.833,1.055,1.131,-176.0,-176.0,0.0,-0.1,-0.05,0.19,window above bed,height 2.05 m - a little down
+1794171728.98,1006,LEG,2.833,1.055,1.131,-176.0,-176.0,0.04,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171729.02,1007,LEG,2.833,1.055,1.131,-176.0,-176.0,0.08,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171729.05,1008,LEG,2.833,1.055,1.131,-176.0,-176.0,0.11,-0.1,-0.05,0.19,,height 2.05 m - a little down
+1794171729.09,1009,LEG,2.81,1.102,1.029,-175.1,-175.1,0.0,-0.1,-0.05,0.19,window above bed,height 2.05 m - a little down
+1794171729.13,1010,LEG,2.81,1.102,1.029,-175.1,-175.1,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.17,1011,LEG,2.81,1.102,1.029,-175.1,-175.1,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.21,1012,LEG,2.81,1.102,1.029,,-175.1,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.25,1013,LEG,2.81,1.102,1.029,,-175.1,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.29,1014,LEG,2.81,1.102,1.029,,-175.1,0.2,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.33,1015,LEG,2.81,1.102,1.029,,-175.1,0.24,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.37,1016,LEG,2.81,1.102,1.029,,-175.1,0.28,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.41,1017,LEG,2.81,1.102,1.029,,-175.1,0.32,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.45,1018,LEG,2.81,1.102,1.029,,-175.1,0.36,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.49,1019,LEG,2.812,1.352,2.147,-170.0,-170.1,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.53,1020,LEG,2.812,1.352,2.147,-170.0,-170.1,0.04,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.57,1021,LEG,2.812,1.352,2.147,-170.0,-170.1,0.08,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.61,1022,LEG,2.812,1.352,2.147,-170.0,-170.1,0.12,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.65,1023,LEG,2.812,1.352,2.147,,-170.1,0.16,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.69,1024,LEG,2.812,1.352,2.147,,-170.1,0.2,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.73,1025,LEG,2.812,1.352,2.147,,-170.1,0.24,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.77,1026,LEG,2.825,1.154,1.095,-174.2,-174.2,0.0,-0.11,-0.06,0.19,window above bed,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.81,1027,LEG,2.825,1.154,1.095,-174.2,-174.2,0.04,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.85,1028,LEG,2.825,1.154,1.095,-174.2,-174.2,0.08,-0.11,-0.06,0.19,,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.89,1029,LEG,2.807,1.097,1.021,-175.3,-175.3,0.0,-0.11,-0.06,0.19,window above bed,"leg 1 to (1.9, 0.9): 1.05 m [yolo]   fwd +0.19 side -0.05  heading -171  speed 2.0"
+1794171729.93,1030,LEG,2.807,1.097,1.021,-175.3,-175.3,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171729.97,1031,LEG,2.807,1.097,1.021,-175.3,-175.4,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.01,1032,LEG,2.808,1.104,1.025,-175.2,-175.2,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.05,1033,LEG,2.808,1.104,1.025,-175.2,-175.2,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.09,1034,LEG,2.808,1.104,1.025,-175.2,-175.2,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.12,1035,LEG,2.808,1.104,1.025,-175.2,-175.2,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.16,1036,LEG,2.808,1.104,1.025,-175.2,-175.2,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.2,1037,LEG,2.808,1.104,1.025,-175.2,-175.2,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 1.02 m [yolo]   fwd +0.19 side -0.06  heading -170  speed 1.6"
+1794171730.24,1038,LEG,2.808,1.104,1.025,-175.2,-175.1,0.08,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.28,1039,LEG,2.823,1.14,1.092,-174.5,-174.6,0.0,0.0,0.0,0.0,window above bed,height 1.03 m - a little up
+1794171730.32,1040,LEG,2.823,1.14,1.092,-174.5,-174.6,0.04,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.36,1041,LEG,2.823,1.14,1.092,-174.5,-174.5,0.08,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.4,1042,LEG,2.823,1.14,1.092,-174.5,-174.5,0.12,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.44,1043,LEG,2.823,1.14,1.092,-174.5,-174.6,0.0,0.0,0.0,0.0,window above bed,height 1.03 m - a little up
+1794171730.48,1044,LEG,2.823,1.14,1.092,-174.5,-174.6,0.04,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.52,1045,LEG,2.823,1.14,1.092,-174.5,-174.6,0.08,0.0,0.0,0.0,,height 1.03 m - a little up
+1794171730.56,1046,LEG,2.823,1.14,1.092,-174.5,-174.6,0.12,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.6,1047,LEG,2.823,1.14,1.092,-174.5,-174.6,0.0,0.0,-0.03,0.2,window above bed,height 1.03 m - a little up
+1794171730.63,1048,LEG,2.823,1.14,1.092,-174.5,-174.6,0.04,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.67,1049,LEG,2.823,1.14,1.092,-174.5,-174.6,0.08,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.71,1050,LEG,2.823,1.14,1.092,-174.5,-174.6,0.12,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.75,1051,LEG,2.823,1.14,1.092,-174.5,-174.6,0.15,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.79,1052,LEG,2.838,1.19,1.173,-173.6,-173.6,0.0,0.0,-0.03,0.2,window above bed,height 1.03 m - a little up
+1794171730.83,1053,LEG,2.838,1.19,1.173,-173.6,-173.6,0.04,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.86,1054,LEG,2.838,1.19,1.173,-173.6,-173.6,0.08,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.9,1055,LEG,2.838,1.19,1.173,-173.6,-173.6,0.11,0.0,-0.03,0.2,,height 1.03 m - a little up
+1794171730.94,1056,LEG,2.868,1.044,1.401,-176.5,-176.5,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171730.98,1057,LEG,2.868,1.044,1.401,-176.5,-176.5,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.02,1058,LEG,2.868,1.044,1.401,-176.5,-176.5,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.05,1059,LEG,2.868,1.044,1.401,-176.5,-176.5,0.11,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.09,1060,LEG,2.85,0.871,1.5,-179.9,-179.9,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.13,1061,LEG,2.85,0.871,1.5,-179.9,-179.9,0.04,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.17,1062,LEG,2.85,0.871,1.5,-179.9,-179.9,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.21,1063,LEG,2.85,0.871,1.5,-179.9,-179.9,0.11,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.24,1064,LEG,2.868,1.044,1.401,-176.5,-176.5,0.0,0.0,0.01,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.28,1065,LEG,2.868,1.044,1.401,-176.5,-176.5,0.04,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.32,1066,LEG,2.868,1.044,1.401,-176.5,-176.5,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.36,1067,LEG,2.868,1.044,1.401,-176.5,-176.5,0.11,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.4,1068,LEG,2.85,0.871,1.5,-179.9,-179.9,0.0,0.0,0.01,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.44,1069,LEG,2.85,0.871,1.5,-179.9,-179.9,0.04,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.47,1070,LEG,2.85,0.871,1.5,-179.9,-179.9,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.51,1071,LEG,2.85,0.871,1.5,-179.9,-179.9,0.12,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.1"
+1794171731.55,1072,LEG,2.876,0.994,1.574,-177.5,-177.5,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.59,1073,LEG,2.876,0.994,1.574,-177.5,-177.5,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.63,1074,LEG,2.876,0.994,1.574,-177.5,-177.5,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.67,1075,LEG,2.866,1.417,1.787,-169.3,-169.3,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.7,1076,LEG,2.866,1.417,1.787,-169.3,-169.3,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.74,1077,LEG,2.866,1.417,1.787,-169.3,-169.3,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.78,1078,LEG,2.85,0.871,1.5,-179.9,-179.9,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.82,1079,LEG,2.85,0.871,1.5,-179.9,-179.9,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.86,1080,LEG,2.85,0.871,1.5,-179.9,-179.9,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.9,1081,LEG,2.85,0.871,1.5,-179.9,-179.9,0.12,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.94,1082,LEG,2.837,0.857,1.494,179.8,179.8,0.0,0.0,0.01,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171731.98,1083,LEG,2.837,0.857,1.494,179.8,179.8,0.04,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.02,1084,LEG,2.837,0.857,1.494,179.8,179.8,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.05,1085,LEG,2.837,0.857,1.494,179.8,179.8,0.12,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.09,1086,LEG,2.828,1.127,1.275,-174.9,-174.9,0.0,0.0,0.01,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.13,1087,LEG,2.828,1.127,1.275,-174.9,-174.9,0.04,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.17,1088,LEG,2.828,1.127,1.275,-174.9,-174.8,0.08,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.21,1089,LEG,2.828,1.127,1.275,-174.9,-174.8,0.12,0.0,0.01,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.25,1090,LEG,2.784,1.057,1.202,-176.3,-176.2,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.29,1091,LEG,2.784,1.057,1.202,-176.3,-176.2,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.33,1092,LEG,2.784,1.057,1.202,-176.3,-176.2,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.37,1093,LEG,2.784,1.057,1.202,-176.3,-176.2,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.41,1094,LEG,2.75,1.107,1.117,-175.3,-175.2,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.45,1095,LEG,2.75,1.107,1.117,-175.3,-175.2,0.04,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.49,1096,LEG,2.75,1.107,1.117,-175.3,-175.2,0.08,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.52,1097,LEG,2.75,1.107,1.117,-175.3,-175.2,0.12,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.56,1098,LEG,2.75,1.107,1.117,-175.3,-175.2,0.15,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.6,1099,LEG,2.75,1.107,1.117,,-175.2,0.19,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.64,1100,LEG,2.75,1.107,1.117,,-175.2,0.23,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.68,1101,LEG,2.75,1.107,1.117,,-175.1,0.27,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.72,1102,LEG,2.75,1.107,1.117,,-175.1,0.31,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.75,1103,LEG,2.685,1.115,1.086,-175.1,-175.0,0.0,0.0,-0.03,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.79,1104,LEG,2.685,1.115,1.086,-175.1,-175.0,0.04,0.0,-0.03,0.2,,"leg 1 to (1.9, 0.9): 0.95 m [yolo]   fwd +0.20 side +0.01  heading -180  speed 2.6"
+1794171732.83,1105,LEG,2.685,1.115,1.086,-175.1,-175.0,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171732.87,1106,LEG,2.685,1.115,1.086,-175.1,-174.9,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171732.91,1107,LEG,2.685,1.115,1.086,,-174.9,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171732.95,1108,LEG,2.685,1.115,1.086,,-174.9,0.19,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171732.99,1109,LEG,2.685,1.115,1.086,,-174.9,0.23,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.02,1110,LEG,2.685,1.115,1.086,,-174.9,0.27,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.06,1111,LEG,2.653,1.132,1.239,-174.7,-174.6,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.1,1112,LEG,2.653,1.132,1.239,-174.7,-174.6,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.14,1113,LEG,2.653,1.132,1.239,-174.7,-174.6,0.08,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.18,1114,LEG,2.653,1.132,1.239,-174.7,-174.5,0.11,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.21,1115,LEG,2.596,1.105,1.096,-175.2,-175.0,0.0,0.0,-0.04,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.25,1116,LEG,2.596,1.105,1.096,-175.2,-175.0,0.04,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.29,1117,LEG,2.596,1.105,1.096,-175.2,-175.0,0.08,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.33,1118,LEG,2.596,1.105,1.096,-175.2,-174.9,0.11,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.37,1119,LEG,2.496,1.104,1.086,-175.1,-174.9,0.0,0.0,-0.04,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.41,1120,LEG,2.496,1.104,1.086,-175.1,-174.8,0.04,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.45,1121,LEG,2.496,1.104,1.086,-175.1,-174.8,0.08,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.49,1122,LEG,2.496,1.104,1.086,-175.1,-174.8,0.12,0.0,-0.04,0.2,,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.52,1123,LEG,2.456,1.085,1.223,-175.4,-175.2,0.0,0.0,-0.04,0.2,window above bed,"leg 1 to (1.9, 0.9): 0.87 m [yolo]   fwd +0.20 side -0.03  heading -175  speed 2.2"
+1794171733.56,1124,LEG,2.456,1.085,1.223,-175.4,-175.2,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.6,1125,LEG,2.456,1.085,1.223,-175.4,-175.2,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.64,1126,LEG,2.456,1.085,1.223,-175.4,-175.1,0.11,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.68,1127,LEG,2.38,1.187,1.292,-173.0,-172.8,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.72,1128,LEG,2.38,1.187,1.292,-173.0,-172.7,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.76,1129,LEG,2.38,1.187,1.292,-173.0,-172.7,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.8,1130,LEG,2.38,1.187,1.292,-173.0,-172.6,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.84,1131,LEG,2.38,1.187,1.292,-173.0,-172.6,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.88,1132,LEG,2.248,1.091,1.252,-175.0,-174.8,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.91,1133,LEG,2.248,1.091,1.252,-175.0,-174.8,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.95,1134,LEG,2.248,1.091,1.252,-175.0,-174.8,0.08,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171733.99,1135,LEG,2.248,1.091,1.252,-175.0,-174.7,0.12,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.03,1136,LEG,2.106,1.121,1.378,-174.0,-173.9,0.0,0.0,-0.08,0.18,window above bed,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.07,1137,LEG,2.106,1.121,1.378,-174.0,-173.9,0.04,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.11,1138,LEG,2.106,1.121,1.378,-174.0,-173.8,0.08,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.15,1139,LEG,1.981,1.026,1.342,-176.2,-176.1,0.0,0.0,-0.08,0.18,window above bed,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.19,1140,LEG,1.981,1.026,1.342,-176.2,-176.1,0.04,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.23,1141,LEG,1.981,1.026,1.342,-176.2,-176.1,0.08,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.26,1142,LEG,1.877,1.077,1.312,-174.6,-174.5,0.0,0.0,-0.08,0.18,window above bed,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.3,1143,LEG,1.877,1.077,1.312,-174.6,-174.5,0.04,0.0,-0.08,0.18,,"leg 1 to (1.9, 0.9): 0.79 m [yolo]   fwd +0.20 side -0.04  heading -175  speed 1.9"
+1794171734.34,1144,LEG,1.877,1.077,1.312,-174.6,-174.5,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.38,1145,LEG,1.877,1.077,1.312,-174.6,-174.4,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.42,1146,LEG,1.787,1.024,1.385,-175.9,-175.8,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.46,1147,LEG,1.787,1.024,1.385,-175.9,-175.7,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.49,1148,LEG,1.787,1.024,1.385,-175.9,-175.7,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.53,1149,LEG,1.67,1.027,1.37,-175.5,-175.3,0.0,0.0,0.0,0.0,window above bed,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.57,1150,LEG,1.67,1.027,1.37,-175.5,-175.3,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.61,1151,LEG,1.67,1.027,1.37,-175.5,-175.2,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.65,1152,LEG,1.67,1.027,1.37,-175.5,-175.2,0.12,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.69,1153,LEG,1.573,0.856,1.414,178.9,179.2,0.0,0.0,-0.07,-0.11,window above bed,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.73,1154,LEG,1.573,0.856,1.414,178.9,179.2,0.04,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.77,1155,LEG,1.573,0.856,1.414,178.9,179.3,0.08,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.81,1156,LEG,1.505,0.996,1.322,-176.3,-176.0,0.0,0.0,-0.07,-0.11,window above bed,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.85,1157,LEG,1.505,0.996,1.322,-176.3,-176.0,0.04,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.89,1158,LEG,1.505,0.996,1.322,-176.3,-175.9,0.08,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.93,1159,LEG,1.505,0.996,1.322,-176.3,-175.9,0.12,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171734.97,1160,LEG,1.459,0.989,1.369,-176.4,-176.2,0.0,0.0,-0.07,-0.11,window above bed,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171735.01,1161,LEG,1.459,0.989,1.369,-176.4,-176.1,0.04,0.0,-0.07,-0.11,,"leg 1 to (1.9, 0.9): 0.40 m [yolo]   fwd +0.18 side -0.08  heading -175  speed 3.0"
+1794171735.05,1162,LEG,1.459,0.989,1.369,-176.4,-176.1,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.09,1163,LEG,1.459,0.989,1.369,-176.4,-176.1,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.13,1164,LEG,1.424,1.029,1.481,-174.7,-174.6,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.17,1165,LEG,1.424,1.029,1.481,-174.7,-174.6,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.21,1166,LEG,1.424,1.029,1.481,-174.7,-174.6,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.25,1167,LEG,1.424,1.029,1.481,-174.7,-174.6,0.11,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.29,1168,LEG,1.424,1.029,1.481,,-174.6,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.33,1169,LEG,1.424,1.029,1.481,,-174.5,0.2,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.37,1170,LEG,1.424,1.029,1.481,,-174.5,0.24,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.41,1171,LEG,1.401,1.054,1.466,-173.6,-173.6,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.45,1172,LEG,1.401,1.054,1.466,-173.6,-173.6,0.04,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.49,1173,LEG,1.401,1.054,1.466,-173.6,-173.6,0.08,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.53,1174,LEG,1.398,1.045,1.455,-174.0,-173.9,0.0,0.0,-0.08,-0.18,window above bed cut,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.56,1175,LEG,1.398,1.045,1.455,-174.0,-173.9,0.04,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.61,1176,LEG,1.398,1.045,1.455,-174.0,-173.9,0.08,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.64,1177,LEG,1.398,1.045,1.455,-174.0,-173.9,0.12,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.68,1178,LEG,1.398,1.045,1.455,,-173.9,0.16,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.72,1179,LEG,1.398,1.045,1.455,,-173.9,0.2,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.76,1180,LEG,1.398,1.045,1.455,,-173.9,0.24,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.8,1181,LEG,1.398,1.045,1.455,,-173.9,0.28,0.0,-0.08,-0.18,,"leg 1 to (1.9, 0.9): 0.26 m [yolo]   fwd -0.11 side -0.07  heading -175  speed 4.5"
+1794171735.84,1182,LEG,1.401,1.046,1.453,-173.8,-173.8,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171735.88,1183,LEG,1.401,1.046,1.453,-173.8,-173.8,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171735.92,1184,LEG,1.401,1.046,1.453,-173.8,-173.8,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171735.95,1185,LEG,1.401,1.046,1.453,-173.8,-173.8,0.11,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171735.99,1186,LEG,1.401,1.046,1.453,-173.8,-173.8,0.15,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.03,1187,LEG,1.397,1.044,1.452,-173.8,-173.8,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.07,1188,LEG,1.397,1.044,1.452,-173.8,-173.8,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.11,1189,LEG,1.397,1.044,1.452,-173.8,-173.8,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.15,1190,LEG,1.397,1.044,1.452,-173.8,-173.8,0.12,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.19,1191,LEG,1.401,1.046,1.453,-173.8,-173.7,0.0,0.0,-0.08,-0.19,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.23,1192,LEG,1.401,1.046,1.453,-173.8,-173.7,0.04,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.27,1193,LEG,1.401,1.046,1.453,-173.8,-173.7,0.08,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.31,1194,LEG,1.401,1.046,1.453,-173.8,-173.7,0.12,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.35,1195,LEG,1.438,1.047,1.461,-174.2,-174.2,0.0,0.0,-0.08,-0.19,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.39,1196,LEG,1.438,1.047,1.461,-174.2,-174.1,0.04,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.42,1197,LEG,1.438,1.047,1.461,-174.2,-174.1,0.08,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.46,1198,LEG,1.428,1.067,1.454,-173.4,-173.3,0.0,0.0,-0.08,-0.19,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.5,1199,LEG,1.428,1.067,1.454,-173.4,-173.3,0.04,0.0,-0.08,-0.19,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.08  heading -174  speed 4.7"
+1794171736.54,1200,LEG,1.428,1.067,1.454,-173.4,-173.3,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.58,1201,LEG,1.428,1.067,1.454,-173.4,-173.3,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.62,1202,LEG,1.428,1.067,1.454,-173.4,-173.3,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.66,1203,LEG,1.441,1.099,1.451,-172.3,-172.2,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.7,1204,LEG,1.441,1.099,1.451,-172.3,-172.2,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.74,1205,LEG,1.441,1.099,1.451,-172.3,-172.2,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.77,1206,LEG,1.441,1.099,1.451,-172.3,-172.2,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.81,1207,LEG,1.441,1.099,1.451,-172.3,-172.2,0.15,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.85,1208,LEG,1.441,1.099,1.451,-172.3,-172.2,0.19,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.89,1209,LEG,1.408,1.081,1.441,-172.5,-172.5,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.93,1210,LEG,1.408,1.081,1.441,-172.5,-172.5,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171736.97,1211,LEG,1.408,1.081,1.441,-172.5,-172.5,0.08,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.01,1212,LEG,1.408,1.081,1.441,-172.5,-172.5,0.12,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.05,1213,LEG,1.849,1.076,1.453,-175.9,-175.9,0.0,0.0,-0.09,-0.18,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.08,1214,LEG,1.849,1.076,1.453,-175.9,-175.9,0.04,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.12,1215,LEG,1.849,1.076,1.453,-175.9,-176.0,0.08,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.16,1216,LEG,1.849,1.076,1.453,-175.9,-175.9,0.12,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.2,1217,LEG,1.845,1.042,1.393,-176.9,-176.9,0.0,0.0,-0.09,-0.18,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.24,1218,LEG,1.845,1.042,1.393,-176.9,-176.9,0.04,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.28,1219,LEG,1.845,1.042,1.393,-176.9,-176.9,0.08,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.32,1220,LEG,1.845,1.042,1.393,-176.9,-176.9,0.12,0.0,-0.09,-0.18,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.19 side -0.08  heading -174  speed 4.7"
+1794171737.36,1221,LEG,1.849,1.018,1.448,-177.6,-177.6,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.4,1222,LEG,1.849,1.018,1.448,-177.6,-177.6,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.44,1223,LEG,1.849,1.018,1.448,-177.6,-177.6,0.08,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.48,1224,LEG,1.849,1.018,1.448,-177.6,-177.6,0.12,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.52,1225,LEG,1.849,1.018,1.448,-177.6,-177.6,0.16,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.56,1226,LEG,1.84,1.071,1.454,-176.0,-176.0,0.0,0.0,0.0,0.0,window above bed cut,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.6,1227,LEG,1.84,1.071,1.454,-176.0,-175.9,0.04,0.0,0.0,0.0,,"leg 1 to (1.9, 0.9): 0.52 m [yolo]   fwd -0.18 side -0.09  heading -173  speed 3.2"
+1794171737.64,1228,TURN,1.84,1.071,1.454,-176.0,-176.0,0.08,0.0,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.68,1229,TURN,1.84,1.071,1.454,-176.0,-176.0,0.12,0.0,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.72,1230,TURN,1.838,1.076,1.576,-175.7,-175.6,0.0,0.0,0.0,0.0,window above bed cut,reached (yolo) - turning to 90 for corner 2
+1794171737.76,1231,TURN,1.838,1.076,1.576,-175.7,-175.6,0.04,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.8,1232,TURN,1.838,1.076,1.576,-175.7,-175.6,0.08,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.84,1233,TURN,1.838,1.076,1.576,-175.7,-175.6,0.12,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.88,1234,TURN,1.838,1.076,1.576,-175.7,-175.6,0.16,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171737.92,1235,TURN,1.822,1.072,1.477,-175.7,-175.7,0.0,-0.25,0.0,0.0,window above bed cut,reached (yolo) - turning to 90 for corner 2
+1794171737.96,1236,TURN,1.822,1.072,1.477,-175.7,-175.7,0.04,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.0,1237,TURN,1.822,1.072,1.477,-175.7,-175.7,0.08,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.03,1238,TURN,1.822,1.072,1.477,-175.7,-175.7,0.11,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.07,1239,TURN,1.848,1.083,1.553,-175.9,-175.9,0.0,-0.25,0.0,0.0,window above bed cut,reached (yolo) - turning to 90 for corner 2
+1794171738.11,1240,TURN,1.848,1.083,1.553,-175.9,-175.9,0.04,-0.25,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.15,1241,TURN,1.848,1.083,1.553,-175.9,-175.9,0.08,0.0,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.19,1242,TURN,1.848,1.083,1.553,-175.9,-175.9,0.12,0.0,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.23,1243,TURN,1.848,1.083,1.553,-175.9,-175.9,0.15,0.0,0.0,0.0,,reached (yolo) - turning to 90 for corner 2
+1794171738.26,1244,TURN,1.829,1.119,1.652,-174.7,-174.6,0.0,0.0,0.0,0.0,window above bed cut,reached (yolo) - turning to 90 for corner 2
+1794171738.3,1245,TURN,1.829,1.119,1.652,-174.7,-174.7,0.04,0.0,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.34,1246,TURN,1.829,1.119,1.652,-174.7,-174.6,0.08,0.0,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.38,1247,TURN,1.829,1.119,1.652,-174.7,-174.6,0.12,0.0,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.42,1248,TURN,1.829,1.119,1.652,-174.7,-174.7,0.15,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.46,1249,TURN,1.812,1.076,1.585,-176.1,-176.1,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -176 (-94 to go)
+1794171738.5,1250,TURN,1.812,1.076,1.585,-176.1,-176.1,0.04,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.54,1251,TURN,1.812,1.076,1.585,-176.1,-176.1,0.08,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.58,1252,TURN,1.807,1.097,1.632,-175.4,-175.4,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -176 (-94 to go)
+1794171738.62,1253,TURN,1.807,1.097,1.632,-175.4,-175.4,0.04,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.66,1254,TURN,1.807,1.097,1.632,-175.4,-175.4,0.08,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.7,1255,TURN,1.786,1.064,1.567,-176.2,-176.2,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -176 (-94 to go)
+1794171738.74,1256,TURN,1.786,1.064,1.567,-176.2,-176.2,0.04,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.78,1257,TURN,1.786,1.064,1.567,-176.2,-176.2,0.08,-0.25,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.82,1258,TURN,1.774,1.08,1.596,-175.6,-175.6,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -176 (-94 to go)
+1794171738.86,1259,TURN,1.774,1.08,1.596,-175.6,-175.6,0.04,0.0,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.9,1260,TURN,1.774,1.08,1.596,-175.6,-175.6,0.08,0.0,0.0,0.0,,turning to 90: heading -176 (-94 to go)
+1794171738.94,1261,TURN,1.77,1.046,1.443,-176.8,-176.8,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171738.98,1262,TURN,1.77,1.046,1.443,-176.8,-176.8,0.04,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.02,1263,TURN,1.77,1.046,1.443,-176.8,-176.8,0.08,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.06,1264,TURN,1.756,1.076,1.555,-175.7,-175.7,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171739.1,1265,TURN,1.756,1.076,1.555,-175.7,-175.7,0.04,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.14,1266,TURN,1.756,1.076,1.555,-175.7,-175.7,0.08,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.17,1267,TURN,1.738,1.082,1.576,-175.5,-175.5,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171739.21,1268,TURN,1.738,1.082,1.576,-175.5,-175.4,0.04,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.25,1269,TURN,1.738,1.082,1.576,-175.5,-175.4,0.08,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.29,1270,TURN,1.731,1.058,1.507,-176.1,-176.1,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171739.33,1271,TURN,1.731,1.058,1.507,-176.1,-176.1,0.04,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.37,1272,TURN,1.731,1.058,1.507,-176.1,-176.1,0.08,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.41,1273,TURN,1.764,1.118,1.675,-175.0,-175.0,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171739.45,1274,TURN,1.764,1.118,1.675,-175.0,-175.0,0.04,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.49,1275,TURN,1.764,1.118,1.675,-175.0,-175.0,0.08,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.53,1276,TURN,1.764,1.118,1.675,-175.0,-175.0,0.12,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171739.57,1277,TURN,1.74,1.114,1.651,-174.8,-174.8,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171739.61,1278,TURN,1.74,1.114,1.651,-174.8,-174.8,0.04,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.64,1279,TURN,1.74,1.114,1.651,-174.8,-174.8,0.08,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.68,1280,TURN,1.74,1.114,1.651,,-174.8,0.11,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.72,1281,TURN,1.74,1.114,1.651,,-174.8,0.15,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.76,1282,TURN,1.74,1.114,1.651,,-174.8,0.19,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.8,1283,TURN,1.74,1.114,1.651,,-174.8,0.23,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.84,1284,TURN,1.74,1.114,1.651,,-174.8,0.27,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.88,1285,TURN,1.74,1.114,1.651,,-174.8,0.31,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.92,1286,TURN,1.74,1.114,1.651,,-174.8,0.35,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171739.96,1287,TURN,1.74,1.114,1.651,,-174.8,0.39,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.0,1288,TURN,1.74,1.114,1.651,,-174.8,0.43,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.04,1289,TURN,1.74,1.114,1.651,,-174.9,0.47,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.08,1290,TURN,1.74,1.114,1.651,,-174.9,0.51,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.12,1291,TURN,1.74,1.114,1.651,,-174.9,0.55,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.16,1292,TURN,1.74,1.114,1.651,,-174.9,0.59,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.19,1293,TURN,1.74,1.114,1.651,,-174.9,0.63,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.23,1294,TURN,1.74,1.114,1.651,,-174.9,0.67,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171740.27,1295,TURN,1.712,0.999,1.524,-178.3,-178.4,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171740.31,1296,TURN,1.712,0.999,1.524,-178.3,-178.4,0.04,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.35,1297,TURN,1.712,0.999,1.524,-178.3,-178.4,0.08,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.39,1298,TURN,1.712,0.999,1.524,-178.3,-178.4,0.12,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.43,1299,TURN,1.676,0.957,1.366,-179.6,-179.7,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -175 (-95 to go)
+1794171740.47,1300,TURN,1.676,0.957,1.366,-179.6,-179.7,0.04,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.51,1301,TURN,1.676,0.957,1.366,-179.6,-179.7,0.08,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.55,1302,TURN,1.676,0.957,1.366,-179.6,-179.7,0.12,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.59,1303,TURN,1.676,0.957,1.366,,-179.7,0.16,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.62,1304,TURN,1.676,0.957,1.366,,-179.7,0.19,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.66,1305,TURN,1.676,0.957,1.366,,-179.7,0.23,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.7,1306,TURN,1.676,0.957,1.366,,-179.7,0.27,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.74,1307,TURN,1.676,0.957,1.366,,-179.7,0.31,-0.25,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.78,1308,TURN,1.676,0.957,1.366,,-179.7,0.35,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.82,1309,TURN,1.676,0.957,1.366,,-179.7,0.39,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.86,1310,TURN,1.676,0.957,1.366,,-179.8,0.43,0.0,0.0,0.0,,turning to 90: heading -175 (-95 to go)
+1794171740.9,1311,TURN,1.676,0.957,1.366,,-179.8,0.47,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171740.93,1312,TURN,1.676,0.957,1.366,,-179.8,0.51,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171740.97,1313,TURN,1.676,0.957,1.366,,-179.8,0.54,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.01,1314,TURN,1.676,0.957,1.366,,-179.8,0.58,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.05,1315,TURN,1.589,0.876,1.128,177.8,177.7,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171741.09,1316,TURN,1.589,0.876,1.128,177.8,177.7,0.04,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.13,1317,TURN,1.589,0.876,1.128,177.8,177.7,0.08,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.17,1318,TURN,1.589,0.876,1.128,177.8,177.7,0.12,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.21,1319,TURN,1.705,1.035,1.675,-177.4,-177.5,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171741.25,1320,TURN,1.705,1.035,1.675,-177.4,-177.5,0.04,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.29,1321,TURN,1.705,1.035,1.675,-177.4,-177.5,0.08,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.33,1322,TURN,1.705,1.035,1.675,-177.4,-177.5,0.12,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.37,1323,TURN,1.705,1.035,1.675,,-177.6,0.16,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.41,1324,TURN,1.705,1.035,1.675,,-177.6,0.2,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.45,1325,TURN,1.705,1.035,1.675,,-177.6,0.24,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.49,1326,TURN,1.705,1.035,1.675,,-177.6,0.28,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.53,1327,TURN,1.705,1.035,1.675,,-177.6,0.32,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171741.56,1328,TURN,1.705,1.035,1.675,,-177.6,0.36,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.6,1329,TURN,1.705,1.035,1.675,,-177.7,0.4,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.64,1330,TURN,1.705,1.035,1.675,,-177.7,0.43,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.68,1331,TURN,1.705,1.035,1.675,,-177.6,0.47,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.72,1332,TURN,1.705,1.035,1.675,,-177.7,0.51,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.76,1333,TURN,1.705,1.035,1.675,,-177.7,0.55,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.8,1334,TURN,1.705,1.035,1.675,,-177.7,0.59,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.83,1335,TURN,1.705,1.035,1.675,,-177.7,0.63,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.87,1336,TURN,1.705,1.035,1.675,,-177.7,0.67,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.91,1337,TURN,1.705,1.035,1.675,,-177.8,0.71,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.95,1338,TURN,1.705,1.035,1.675,,-177.8,0.75,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171741.99,1339,TURN,1.705,1.035,1.675,,-177.8,0.79,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.03,1340,TURN,1.705,1.035,1.675,,-177.8,0.82,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.07,1341,TURN,1.705,1.035,1.675,,-177.8,0.86,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.11,1342,TURN,1.705,1.035,1.675,,-177.8,0.9,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.15,1343,TURN,1.705,1.035,1.675,,-177.9,0.94,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.19,1344,TURN,1.705,1.035,1.675,,-177.9,0.98,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171742.23,1345,TURN,1.705,1.035,1.675,,-177.9,1.02,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.27,1346,TURN,1.705,1.035,1.675,,-177.9,1.07,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.31,1347,TURN,1.705,1.035,1.675,,-177.9,1.11,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.35,1348,TURN,1.705,1.035,1.675,,-178.0,1.15,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.39,1349,TURN,1.705,1.035,1.675,,-178.1,1.18,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.43,1350,TURN,1.705,1.035,1.675,,-178.1,1.22,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.47,1351,TURN,1.705,1.035,1.675,,-178.1,1.26,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.51,1352,TURN,1.705,1.035,1.675,,-178.2,1.3,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.55,1353,TURN,1.705,1.035,1.675,,-178.2,1.34,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.59,1354,TURN,1.705,1.035,1.675,,-178.3,1.38,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.63,1355,TURN,1.705,1.035,1.675,,-178.3,1.42,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.67,1356,TURN,1.706,0.963,1.408,179.6,179.3,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171742.71,1357,TURN,1.706,0.963,1.408,179.6,179.3,0.04,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.75,1358,TURN,1.706,0.963,1.408,179.6,179.2,0.08,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.79,1359,TURN,1.712,1.083,1.605,-176.8,-177.1,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171742.83,1360,TURN,1.712,1.083,1.605,-176.8,-177.1,0.04,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.87,1361,TURN,1.712,1.083,1.605,-176.8,-177.1,0.08,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.9,1362,TURN,1.712,1.083,1.605,-176.8,-177.3,0.12,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171742.94,1363,TURN,1.691,1.083,1.689,-176.8,-177.2,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171742.98,1364,TURN,1.691,1.083,1.689,-176.8,-177.2,0.04,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.02,1365,TURN,1.691,1.083,1.689,-176.8,-177.3,0.08,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.06,1366,TURN,1.729,0.992,1.427,179.1,178.9,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171743.1,1367,TURN,1.729,0.992,1.427,179.1,178.9,0.04,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.14,1368,TURN,1.729,0.992,1.427,179.1,178.9,0.08,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.18,1369,TURN,1.729,0.992,1.427,179.1,178.7,0.12,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.22,1370,TURN,1.698,1.087,1.523,-177.7,-177.9,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171743.29,1371,TURN,1.698,1.087,1.523,-177.7,-178.9,0.07,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.33,1372,TURN,1.698,1.087,1.523,-177.7,-178.9,0.11,-0.25,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.37,1373,TURN,1.701,1.132,1.61,-176.8,-177.8,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171743.41,1374,TURN,1.701,1.132,1.61,-176.8,-178.0,0.04,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.45,1375,TURN,1.701,1.132,1.61,-176.8,-178.0,0.08,0.0,0.0,0.0,,turning to 90: heading -178 (-92 to go)
+1794171743.49,1376,TURN,1.695,1.265,1.573,-176.8,-177.1,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -178 (-92 to go)
+1794171743.53,1377,TURN,1.695,1.265,1.573,-176.8,-177.1,0.04,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.57,1378,TURN,1.695,1.265,1.573,-176.8,-177.1,0.08,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.61,1379,TURN,1.686,1.28,1.609,-177.7,-177.9,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -177 (-93 to go)
+1794171743.65,1380,TURN,1.686,1.28,1.609,-177.7,-177.9,0.04,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.69,1381,TURN,1.686,1.28,1.609,-177.7,-177.9,0.08,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.73,1382,TURN,1.686,1.28,1.609,-177.7,-177.9,0.12,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.77,1383,TURN,1.722,1.267,1.579,-178.9,-179.1,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -177 (-93 to go)
+1794171743.81,1384,TURN,1.722,1.267,1.579,-178.9,-179.1,0.04,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.85,1385,TURN,1.722,1.267,1.579,-178.9,-179.1,0.08,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.89,1386,TURN,1.722,1.267,1.579,,-179.2,0.12,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.93,1387,TURN,1.722,1.267,1.579,,-179.2,0.16,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171743.97,1388,TURN,1.722,1.267,1.579,,-179.2,0.2,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.01,1389,TURN,1.722,1.267,1.579,,-179.3,0.24,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.05,1390,TURN,1.722,1.267,1.579,,-179.3,0.27,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.09,1391,TURN,1.722,1.267,1.579,,-179.3,0.31,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.13,1392,TURN,1.722,1.267,1.579,,-179.4,0.35,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.16,1393,TURN,1.722,1.267,1.579,,-179.4,0.39,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.2,1394,TURN,1.722,1.267,1.579,,-179.4,0.43,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.24,1395,TURN,1.722,1.267,1.579,,-179.5,0.47,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.28,1396,TURN,1.722,1.267,1.579,,-179.5,0.51,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.32,1397,TURN,1.722,1.267,1.579,,-179.6,0.55,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.36,1398,TURN,1.722,1.267,1.579,,-179.6,0.59,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.4,1399,TURN,1.722,1.267,1.579,,-179.6,0.63,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.44,1400,TURN,1.722,1.267,1.579,,-179.7,0.67,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.48,1401,TURN,1.722,1.267,1.579,,-179.7,0.71,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.52,1402,TURN,1.722,1.267,1.579,,-179.8,0.75,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.56,1403,TURN,1.722,1.267,1.579,,-179.8,0.79,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.6,1404,TURN,1.722,1.267,1.579,,-179.8,0.83,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.64,1405,TURN,1.722,1.267,1.579,,-179.9,0.87,-0.25,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.68,1406,TURN,1.722,1.267,1.579,,-179.9,0.91,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.72,1407,TURN,1.722,1.267,1.579,,-179.9,0.95,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.76,1408,TURN,1.722,1.267,1.579,,179.9,0.99,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.8,1409,TURN,1.722,1.267,1.579,,179.9,1.02,0.0,0.0,0.0,,turning to 90: heading -177 (-93 to go)
+1794171744.84,1410,TURN,1.722,1.267,1.579,,179.9,1.06,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171744.87,1411,TURN,1.74,0.929,1.686,175.0,174.7,0.0,0.0,0.0,0.0,window above bed cut,turning to 90: heading -180 (-90 to go)
+1794171744.91,1412,TURN,1.74,0.929,1.686,175.0,174.7,0.04,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171744.95,1413,TURN,1.74,0.929,1.686,175.0,174.7,0.08,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171744.99,1414,TURN,1.74,0.929,1.686,175.0,174.6,0.12,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.03,1415,TURN,1.746,0.954,1.65,174.3,174.1,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -180 (-90 to go)
+1794171745.07,1416,TURN,1.746,0.954,1.65,174.3,174.1,0.04,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.11,1417,TURN,1.746,0.954,1.65,174.3,174.0,0.08,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.15,1418,TURN,1.746,0.954,1.65,174.3,173.9,0.12,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.19,1419,TURN,1.716,1.03,1.748,172.5,172.4,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading -180 (-90 to go)
+1794171745.23,1420,TURN,1.716,1.03,1.748,172.5,172.2,0.04,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.27,1421,TURN,1.716,1.03,1.748,172.5,172.2,0.08,-0.25,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.31,1422,TURN,1.716,1.03,1.748,172.5,172.2,0.12,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.35,1423,TURN,1.716,1.03,1.748,,172.1,0.15,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.39,1424,TURN,1.716,1.03,1.748,,172.1,0.19,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.43,1425,TURN,1.716,1.03,1.748,,172.1,0.23,0.0,0.0,0.0,,turning to 90: heading -180 (-90 to go)
+1794171745.48,1426,TURN,1.716,1.03,1.748,,168.8,0.28,0.0,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.52,1427,TURN,1.716,1.03,1.748,,168.7,0.32,0.0,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.56,1428,TURN,1.67,1.058,1.87,169.8,166.2,0.0,-0.25,0.0,0.0,window above bed cut,turning to 90: heading 175 (-85 to go)
+1794171745.6,1429,TURN,1.67,1.058,1.87,169.8,166.2,0.04,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.63,1430,TURN,1.67,1.058,1.87,169.8,166.1,0.08,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.67,1431,TURN,1.67,1.058,1.87,169.8,166.1,0.12,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.71,1432,TURN,1.67,1.058,1.87,,166.0,0.15,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.75,1433,TURN,1.67,1.058,1.87,,166.0,0.19,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.79,1434,TURN,1.67,1.058,1.87,,165.9,0.23,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.83,1435,TURN,1.67,1.058,1.87,,165.9,0.27,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.87,1436,TURN,1.67,1.058,1.87,,165.8,0.31,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.91,1437,TURN,1.67,1.058,1.87,,165.8,0.35,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.95,1438,TURN,1.67,1.058,1.87,,165.7,0.39,-0.25,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171745.99,1439,TURN,1.261,1.167,1.457,150.7,150.5,0.0,0.0,0.0,0.0,picture cut,turning to 90: heading 175 (-85 to go)
+1794171746.03,1440,TURN,1.261,1.167,1.457,150.7,150.4,0.04,0.0,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171746.07,1441,TURN,1.261,1.167,1.457,150.7,150.4,0.08,0.0,0.0,0.0,,turning to 90: heading 175 (-85 to go)
+1794171746.11,1442,TURN,1.261,1.167,1.457,150.7,150.3,0.12,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.15,1443,TURN,1.261,1.167,1.457,150.7,150.3,0.16,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.19,1444,TURN,1.261,1.167,1.457,,150.3,0.2,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.23,1445,TURN,1.261,1.167,1.457,,150.2,0.24,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.27,1446,TURN,1.261,1.167,1.457,,150.2,0.28,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.31,1447,TURN,1.261,1.167,1.457,,150.1,0.32,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.35,1448,TURN,1.261,1.167,1.457,,150.1,0.36,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.39,1449,TURN,0.59,0.902,1.302,123.1,123.0,0.0,-0.25,0.0,0.0,picture,turning to 90: heading 169 (-79 to go)
+1794171746.43,1450,TURN,0.59,0.902,1.302,123.1,123.0,0.04,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.47,1451,TURN,0.59,0.902,1.302,123.1,122.9,0.08,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.51,1452,TURN,0.59,0.902,1.302,123.1,122.9,0.12,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.55,1453,TURN,0.431,0.92,1.161,116.9,116.8,0.0,-0.25,0.0,0.0,picture,turning to 90: heading 169 (-79 to go)
+1794171746.59,1454,TURN,0.431,0.92,1.161,116.9,116.8,0.04,-0.25,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.63,1455,TURN,0.431,0.92,1.161,116.9,116.8,0.08,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.67,1456,TURN,0.105,0.906,1.706,105.2,105.0,0.0,0.0,0.0,0.0,picture,turning to 90: heading 169 (-79 to go)
+1794171746.71,1457,TURN,0.105,0.906,1.706,105.2,105.0,0.04,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.75,1458,TURN,0.105,0.906,1.706,105.2,104.9,0.08,0.0,0.0,0.0,,turning to 90: heading 169 (-79 to go)
+1794171746.79,1459,TURN,0.105,0.906,1.706,105.2,104.8,0.12,0.0,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171746.82,1460,TURN,0.34,0.939,1.061,111.3,111.2,0.0,0.0,0.0,0.0,picture,turning to 90: heading 150 (-60 to go)
+1794171746.86,1461,TURN,0.34,0.939,1.061,111.3,111.2,0.04,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171746.9,1462,TURN,0.34,0.939,1.061,111.3,111.1,0.08,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171746.94,1463,TURN,0.34,0.939,1.061,111.3,111.1,0.12,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171746.98,1464,TURN,0.495,0.88,1.374,114.1,113.9,0.0,-0.24,0.0,0.0,picture,turning to 90: heading 150 (-60 to go)
+1794171747.02,1465,TURN,0.495,0.88,1.374,114.1,113.9,0.04,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.06,1466,TURN,0.495,0.88,1.374,114.1,113.9,0.08,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.1,1467,TURN,0.495,0.88,1.374,114.1,113.8,0.12,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.14,1468,TURN,0.495,0.88,1.374,114.1,113.8,0.16,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.19,1469,TURN,0.453,0.925,1.19,111.6,111.4,0.0,-0.24,0.0,0.0,picture,turning to 90: heading 150 (-60 to go)
+1794171747.23,1470,TURN,0.453,0.925,1.19,111.6,111.3,0.04,-0.24,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.27,1471,TURN,0.453,0.925,1.19,111.6,111.3,0.08,0.0,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.31,1472,TURN,0.453,0.925,1.19,111.6,111.4,0.12,0.0,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.35,1473,TURN,0.18,0.919,1.765,100.0,99.8,0.0,0.0,0.0,0.0,picture,turning to 90: heading 150 (-60 to go)
+1794171747.39,1474,TURN,0.18,0.919,1.765,100.0,99.8,0.04,0.0,0.0,0.0,,turning to 90: heading 150 (-60 to go)
+1794171747.43,1475,TURN,0.18,0.919,1.765,100.0,99.8,0.08,0.0,0.0,0.0,,turning to 90: heading 111 (-21 to go)
+1794171747.47,1476,TURN,0.37,0.893,1.205,83.7,83.6,0.0,0.0,0.0,0.0,picture,turning to 90: heading 111 (-21 to go)
+1794171747.5,1477,TURN,0.37,0.893,1.205,83.7,83.6,0.04,0.0,0.0,0.0,,turning to 90: heading 111 (-21 to go)
+1794171747.54,1478,LEG,0.37,0.893,1.205,83.7,83.6,0.08,0.0,0.0,0.0,,"leg 2: facing 84 - flying to (1.9, 1.8)"
+1794171747.58,1479,LEG,0.504,0.879,1.351,87.7,87.6,0.0,0.0,0.0,0.0,picture,"leg 2: facing 84 - flying to (1.9, 1.8)"
+1794171747.62,1480,IDLE,0.504,0.879,1.351,87.7,87.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.66,1481,IDLE,0.504,0.879,1.351,87.7,87.5,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.7,1482,IDLE,0.504,0.879,1.351,87.7,87.5,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.74,1483,IDLE,0.507,0.879,1.355,87.7,87.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.78,1484,IDLE,0.507,0.879,1.355,87.7,87.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.82,1485,IDLE,0.507,0.879,1.355,87.7,87.5,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.86,1486,IDLE,0.597,0.885,1.514,90.4,90.3,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.9,1487,IDLE,0.597,0.885,1.514,90.4,90.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.93,1488,IDLE,0.597,0.885,1.514,90.4,90.3,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171747.97,1489,IDLE,0.406,0.873,1.345,84.4,84.4,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.01,1490,IDLE,0.406,0.873,1.345,84.4,84.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.05,1491,IDLE,0.406,0.873,1.345,84.4,84.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.09,1492,IDLE,0.518,0.878,1.36,87.7,87.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.13,1493,IDLE,0.518,0.878,1.36,87.7,87.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.17,1494,IDLE,0.518,0.878,1.36,87.7,87.6,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.2,1495,IDLE,0.518,0.878,1.36,87.7,87.6,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.24,1496,IDLE,0.22,0.885,1.749,78.4,78.3,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.28,1497,IDLE,0.22,0.885,1.749,78.4,78.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.32,1498,IDLE,0.22,0.885,1.749,78.4,78.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.36,1499,IDLE,0.74,0.918,1.474,94.5,94.4,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.4,1500,IDLE,0.74,0.918,1.474,94.5,94.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.44,1501,IDLE,0.74,0.918,1.474,94.5,94.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.48,1502,IDLE,0.74,0.918,1.474,94.5,94.4,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.52,1503,IDLE,0.74,0.918,1.474,94.5,94.4,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.56,1504,IDLE,0.74,0.918,1.474,94.5,94.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.6,1505,IDLE,0.74,0.918,1.474,94.5,94.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.64,1506,IDLE,0.561,0.871,1.45,88.7,88.7,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.68,1507,IDLE,0.561,0.871,1.45,88.7,88.7,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.72,1508,IDLE,0.561,0.871,1.45,88.7,88.7,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.75,1509,IDLE,0.561,0.871,1.45,88.7,88.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.79,1510,IDLE,0.561,0.871,1.45,88.7,88.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.83,1511,IDLE,0.561,0.871,1.45,88.7,88.6,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.88,1512,IDLE,0.532,0.876,1.365,87.7,87.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.92,1513,IDLE,0.532,0.876,1.365,87.7,87.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171748.96,1514,IDLE,0.532,0.876,1.365,87.7,87.6,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.0,1515,IDLE,0.717,0.905,1.436,93.4,93.3,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.04,1516,IDLE,0.717,0.905,1.436,93.4,91.1,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.07,1517,IDLE,0.717,0.905,1.436,93.4,91.1,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.11,1518,IDLE,0.717,0.905,1.436,93.4,91.1,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.15,1519,IDLE,0.717,0.905,1.436,93.4,91.1,0.15,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.19,1520,IDLE,0.639,0.884,1.415,90.8,88.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.23,1521,IDLE,0.639,0.884,1.415,90.8,88.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.27,1522,IDLE,0.639,0.884,1.415,90.8,88.6,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.31,1523,IDLE,0.639,0.884,1.415,90.8,88.6,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.35,1524,IDLE,0.66,0.875,1.417,90.7,90.7,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.39,1525,IDLE,0.66,0.875,1.417,90.7,90.8,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.42,1526,IDLE,0.66,0.875,1.417,90.7,90.7,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.46,1527,IDLE,0.66,0.875,1.417,90.7,90.7,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.5,1528,IDLE,0.66,0.875,1.417,90.7,90.7,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.54,1529,IDLE,0.66,0.875,1.417,90.7,90.7,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.58,1530,IDLE,0.66,0.875,1.417,90.7,90.7,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.62,1531,IDLE,0.66,0.875,1.417,90.7,90.7,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.66,1532,IDLE,0.695,0.878,1.465,91.8,91.7,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.7,1533,IDLE,0.695,0.878,1.465,91.8,91.8,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.74,1534,IDLE,0.695,0.878,1.465,91.8,91.7,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.78,1535,IDLE,0.636,0.877,1.359,89.9,89.8,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.82,1536,IDLE,0.636,0.877,1.359,89.9,89.8,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.86,1537,IDLE,0.636,0.877,1.359,89.9,89.8,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.89,1538,IDLE,0.636,0.877,1.359,89.9,89.8,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.93,1539,IDLE,0.636,0.877,1.359,89.9,89.8,0.15,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171749.98,1540,IDLE,0.636,0.877,1.359,89.9,89.8,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.02,1541,IDLE,0.636,0.877,1.359,89.9,89.8,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.06,1542,IDLE,0.636,0.877,1.359,89.9,89.8,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.1,1543,IDLE,0.636,0.877,1.359,89.9,89.8,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.14,1544,IDLE,0.637,0.879,1.355,90.0,89.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.18,1545,IDLE,0.637,0.879,1.355,90.0,90.0,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.22,1546,IDLE,0.637,0.879,1.355,90.0,90.0,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.26,1547,IDLE,0.637,0.879,1.355,90.0,90.0,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.3,1548,IDLE,0.619,0.888,1.294,89.4,89.4,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.34,1549,IDLE,0.619,0.888,1.294,89.4,89.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.38,1550,IDLE,0.619,0.888,1.294,89.4,89.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.41,1551,IDLE,0.619,0.888,1.294,89.4,89.4,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.45,1552,IDLE,0.689,0.899,1.338,91.6,91.6,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.49,1553,IDLE,0.689,0.899,1.338,91.6,91.6,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.53,1554,IDLE,0.689,0.899,1.338,91.6,91.6,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.57,1555,IDLE,0.689,0.899,1.338,91.6,91.6,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.61,1556,IDLE,0.689,0.899,1.338,91.6,91.6,0.16,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.65,1557,IDLE,0.689,0.899,1.338,91.6,91.6,0.2,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.69,1558,IDLE,0.476,0.861,1.301,84.9,84.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.73,1559,IDLE,0.476,0.861,1.301,84.9,84.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.77,1560,IDLE,0.476,0.861,1.301,84.9,84.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.81,1561,IDLE,0.476,0.861,1.301,84.9,84.9,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.85,1562,IDLE,0.608,0.862,1.454,88.9,88.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.89,1563,IDLE,0.608,0.862,1.454,88.9,88.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.93,1564,IDLE,0.608,0.862,1.454,88.9,88.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171750.97,1565,IDLE,0.608,0.862,1.454,88.9,88.9,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.0,1566,IDLE,0.555,0.862,1.293,87.4,87.4,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.04,1567,IDLE,0.555,0.862,1.293,87.4,87.4,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.08,1568,IDLE,0.555,0.862,1.293,87.4,87.4,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.12,1569,IDLE,0.555,0.862,1.293,87.4,87.4,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.16,1570,IDLE,0.64,0.878,1.358,89.9,89.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.2,1571,IDLE,0.64,0.878,1.358,89.9,89.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.24,1572,IDLE,0.64,0.878,1.358,89.9,89.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.28,1573,IDLE,0.64,0.878,1.358,89.9,89.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.32,1574,IDLE,0.64,0.878,1.358,89.9,89.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.36,1575,IDLE,0.64,0.878,1.358,89.9,89.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.39,1576,IDLE,0.64,0.878,1.358,89.9,89.9,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.43,1577,IDLE,0.639,0.878,1.36,89.9,89.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.47,1578,IDLE,0.639,0.878,1.36,89.9,89.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.51,1579,IDLE,0.639,0.878,1.36,89.9,89.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.55,1580,IDLE,0.639,0.878,1.36,89.9,89.9,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.59,1581,IDLE,0.714,0.896,1.388,92.3,92.3,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.64,1582,IDLE,0.714,0.896,1.388,92.3,90.9,0.05,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.68,1583,IDLE,0.714,0.896,1.388,92.3,90.9,0.09,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.72,1584,IDLE,0.557,0.869,1.304,87.4,86.0,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.76,1585,IDLE,0.557,0.869,1.304,87.4,86.0,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.8,1586,IDLE,0.557,0.869,1.304,87.4,86.0,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.84,1587,IDLE,0.557,0.869,1.304,87.4,86.0,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.88,1588,IDLE,0.557,0.869,1.304,87.4,86.0,0.16,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.92,1589,IDLE,0.473,0.854,1.392,84.9,84.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.96,1590,IDLE,0.473,0.854,1.392,84.9,84.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171751.99,1591,IDLE,0.473,0.854,1.392,84.9,84.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.03,1592,IDLE,0.599,0.872,1.442,88.9,88.9,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.07,1593,IDLE,0.599,0.872,1.442,88.9,88.9,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.11,1594,IDLE,0.599,0.872,1.442,88.9,88.9,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.15,1595,IDLE,0.599,0.872,1.442,88.9,88.9,0.12,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.19,1596,IDLE,0.521,0.86,1.501,86.5,86.5,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.23,1597,IDLE,0.521,0.86,1.501,86.5,86.5,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.27,1598,IDLE,0.521,0.86,1.501,86.5,86.5,0.08,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.31,1599,IDLE,0.521,0.86,1.501,86.5,86.5,0.0,0.0,0.0,0.0,picture,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.35,1600,IDLE,0.521,0.86,1.501,86.5,86.5,0.04,0.0,0.0,0.0,,"OUTSIDE the safe box at (0.50, 0.88) [yolo] - hovering, mission stopped"
+1794171752.39,1601,IDLE,0.521,0.86,1.501,86.5,86.5,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.43,1602,IDLE,0.521,0.86,1.501,86.5,86.5,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171752.46,1603,IDLE,0.521,0.86,1.501,86.5,86.5,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.5,1604,IDLE,0.521,0.86,1.501,86.5,86.5,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.54,1605,IDLE,0.521,0.86,1.501,86.5,86.5,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.58,1606,IDLE,0.521,0.86,1.501,86.5,86.5,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171752.62,1607,IDLE,0.521,0.86,1.501,86.5,86.5,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.66,1608,IDLE,0.521,0.86,1.501,86.5,86.5,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.7,1609,IDLE,0.197,0.864,1.623,76.6,76.6,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171752.74,1610,IDLE,0.197,0.864,1.623,76.6,76.6,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.78,1611,IDLE,0.197,0.864,1.623,76.6,76.6,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.82,1612,IDLE,0.563,0.883,1.368,87.9,87.9,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171752.87,1613,IDLE,0.563,0.883,1.368,87.9,88.6,0.05,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.91,1614,IDLE,0.563,0.883,1.368,87.9,88.6,0.09,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171752.95,1615,IDLE,0.591,0.879,1.444,88.9,89.6,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171752.99,1616,IDLE,0.591,0.879,1.444,88.9,89.6,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.03,1617,IDLE,0.591,0.879,1.444,88.9,89.6,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.07,1618,IDLE,0.559,0.926,1.445,88.7,88.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.11,1619,IDLE,0.559,0.926,1.445,88.7,88.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.15,1620,IDLE,0.559,0.926,1.445,88.7,88.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.2,1621,IDLE,0.558,0.927,1.442,88.8,88.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.23,1622,IDLE,0.558,0.927,1.442,88.8,88.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.27,1623,IDLE,0.558,0.927,1.442,88.8,88.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.31,1624,IDLE,0.331,0.925,1.703,81.6,81.6,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.35,1625,IDLE,0.331,0.925,1.703,81.6,81.7,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.39,1626,IDLE,0.331,0.925,1.703,81.6,81.7,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.43,1627,IDLE,0.331,0.925,1.703,81.6,81.7,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.47,1628,IDLE,0.236,0.918,1.647,78.6,78.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.51,1629,IDLE,0.236,0.918,1.647,78.6,78.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.55,1630,IDLE,0.236,0.918,1.647,78.6,78.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.6,1631,IDLE,0.457,0.923,1.511,85.8,85.9,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.64,1632,IDLE,0.457,0.923,1.511,85.8,85.9,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.68,1633,IDLE,0.457,0.923,1.511,85.8,85.9,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.72,1634,IDLE,0.457,0.923,1.511,85.8,85.9,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.76,1635,IDLE,0.543,0.943,1.581,88.7,88.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.79,1636,IDLE,0.543,0.943,1.581,88.7,88.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.83,1637,IDLE,0.543,0.943,1.581,88.7,88.9,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.88,1638,IDLE,0.543,0.943,1.581,88.7,88.9,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.91,1639,IDLE,0.436,0.923,1.514,85.4,85.5,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171753.95,1640,IDLE,0.436,0.923,1.514,85.4,85.5,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171753.99,1641,IDLE,0.436,0.923,1.514,85.4,85.5,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.03,1642,IDLE,0.436,0.923,1.514,85.4,85.5,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.07,1643,IDLE,0.539,0.936,1.581,88.7,88.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.11,1644,IDLE,0.539,0.936,1.581,88.7,88.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.15,1645,IDLE,0.539,0.936,1.581,88.7,88.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.19,1646,IDLE,0.539,0.936,1.581,88.7,88.8,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.23,1647,IDLE,0.389,0.952,1.788,84.0,84.1,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.27,1648,IDLE,0.389,0.952,1.788,84.0,84.1,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.31,1649,IDLE,0.389,0.952,1.788,84.0,84.1,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.35,1650,IDLE,0.389,0.952,1.788,84.0,84.1,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.39,1651,IDLE,0.585,0.947,1.515,90.3,90.3,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.43,1652,IDLE,0.585,0.947,1.515,90.3,90.3,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.47,1653,IDLE,0.585,0.947,1.515,90.3,90.3,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.51,1654,IDLE,0.585,0.947,1.515,90.3,90.3,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.55,1655,IDLE,0.585,0.947,1.515,90.3,90.3,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.6,1656,IDLE,0.585,0.947,1.515,90.3,90.3,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.64,1657,IDLE,0.585,0.947,1.515,90.3,90.3,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.69,1658,IDLE,0.585,0.947,1.515,90.3,90.3,0.13,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.73,1659,IDLE,0.538,0.937,1.583,88.8,88.8,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.77,1660,IDLE,0.538,0.937,1.583,88.8,88.8,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.81,1661,IDLE,0.538,0.937,1.583,88.8,88.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.85,1662,IDLE,0.43,0.932,1.671,85.3,85.3,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171754.89,1663,IDLE,0.43,0.932,1.671,85.3,85.3,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.93,1664,IDLE,0.43,0.932,1.671,85.3,85.3,0.09,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171754.97,1665,IDLE,0.43,0.932,1.671,85.3,85.3,0.13,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.02,1666,IDLE,0.43,0.932,1.671,85.3,85.3,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.06,1667,IDLE,0.43,0.932,1.671,85.3,85.3,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.1,1668,IDLE,0.43,0.932,1.671,85.3,85.3,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.14,1669,IDLE,0.432,0.917,1.535,85.4,85.4,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.18,1670,IDLE,0.432,0.917,1.535,85.4,85.4,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.22,1671,IDLE,0.432,0.917,1.535,85.4,85.4,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.26,1672,IDLE,0.638,0.956,1.471,92.0,91.9,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.31,1673,IDLE,0.638,0.956,1.471,92.0,91.7,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.35,1674,IDLE,0.638,0.956,1.471,92.0,91.4,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.39,1675,IDLE,0.638,0.956,1.471,92.0,91.4,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.43,1676,IDLE,0.638,0.956,1.471,92.0,91.1,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.47,1677,IDLE,0.638,0.956,1.471,92.0,90.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.51,1678,IDLE,0.638,0.956,1.471,92.0,90.4,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.55,1679,IDLE,0.464,0.917,1.517,85.9,84.4,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.6,1680,IDLE,0.464,0.917,1.517,85.9,83.9,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.64,1681,IDLE,0.464,0.917,1.517,85.9,83.9,0.09,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.68,1682,IDLE,0.273,0.937,1.734,78.8,77.0,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.72,1683,IDLE,0.273,0.937,1.734,78.8,76.0,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.76,1684,IDLE,0.273,0.937,1.734,78.8,74.9,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.8,1685,IDLE,0.273,0.937,1.734,78.8,73.6,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.84,1686,IDLE,0.273,0.937,1.734,78.8,72.1,0.16,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.88,1687,IDLE,0.373,0.945,1.787,80.8,73.5,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171755.92,1688,IDLE,0.373,0.945,1.787,80.8,71.7,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171755.96,1689,IDLE,0.373,0.945,1.787,80.8,69.9,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.0,1690,IDLE,0.286,0.939,1.255,72.8,65.7,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171756.04,1691,IDLE,0.286,0.939,1.255,72.8,65.6,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.08,1692,IDLE,0.286,0.939,1.255,72.8,63.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.12,1693,IDLE,0.286,0.939,1.255,72.8,61.9,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.17,1694,IDLE,0.334,1.007,1.045,68.9,61.3,0.0,0.0,0.0,0.0,picture,"STOP (h): hovering, sticks released"
+1794171756.2,1695,IDLE,0.334,1.007,1.045,68.9,59.5,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.24,1696,IDLE,0.334,1.007,1.045,68.9,57.8,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.28,1697,IDLE,0.198,0.928,1.492,59.9,54.6,0.0,0.0,0.0,0.0,picture cut,"STOP (h): hovering, sticks released"
+1794171756.32,1698,IDLE,0.198,0.928,1.492,59.9,54.7,0.04,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.36,1699,IDLE,0.198,0.928,1.492,59.9,53.0,0.08,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"
+1794171756.4,1700,IDLE,0.198,0.928,1.492,,53.0,0.12,0.0,0.0,0.0,,"STOP (h): hovering, sticks released"

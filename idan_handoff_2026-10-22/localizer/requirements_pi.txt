@@ -1,0 +1,6 @@
+# Raspberry Pi (64-bit Raspberry Pi OS): the same, plus the NCNN runtime
+numpy
+opencv-python-headless   # no window on the Pi (--no-show)
+av
+ultralytics
+ncnn                     # for the exported model (yolo_export.py)
