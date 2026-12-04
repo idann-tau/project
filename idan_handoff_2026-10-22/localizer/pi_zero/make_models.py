@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""
+make_models.py - (on the PC) build the ONNX files the Pi tests read.
+
+    python pi_zero/make_models.py            # writes pi_zero/models/*.onnx
+
+1. yoloe_room_{256,320,416}.onnx  - our trained room model, for pi_bench.py
+2. tiny designs (untrained), for tiny_bench.py - speed only:
+   femto / pico / pico_pose / nano, at 160x96 and 224x128
+Needs ultralytics (PC only). ONNX opset 12 so OpenCV's dnn can read it.
+"""
+import os, shutil, yaml
+from ultralytics import YOLO, YOLOE
+import ultralytics
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "models"); os.makedirs(OUT, exist_ok=True)
+CFG = os.path.join(os.path.dirname(ultralytics.__file__), "cfg", "models", "11")
+WORK = os.path.join(HERE, "_work"); os.makedirs(WORK, exist_ok=True)
+
+def room():
+    src = os.path.join(HERE, "..", "code", "yoloe_room.pt")
+    for sz in (256, 320, 416):
+        tmp = os.path.join(WORK, f"room{sz}.pt"); shutil.copy(src, tmp)
+        out = YOLOE(tmp).export(format="onnx", imgsz=sz, opset=12, simplify=True, dynamic=False)
+        shutil.move(out, os.path.join(OUT, f"yoloe_room_{sz}.onnx"))
+
+TINY = {  # name: (base yaml, [depth, width, max_channels], kpt_shape)
+    "nano_det": ("yolo11.yaml", [0.50, 0.25, 1024], None),
+    "pico_det": ("yolo11.yaml", [0.33, 0.125, 256], None),
+    "pico_pose": ("yolo11-pose.yaml", [0.33, 0.125, 256], [4, 3]),  # 4 corners per object
+    "femto_det": ("yolo11.yaml", [0.33, 0.0625, 128], None),
+}
+
+def tiny():
+    for name, (base, scale, kpt) in TINY.items():
+        d = yaml.safe_load(open(os.path.join(CFG, base)))
+        d["nc"] = 8; d["scales"] = {"x": scale}
+        if kpt:
+            d["kpt_shape"] = kpt
+        cfg = os.path.join(WORK, f"{name}-x.yaml"); yaml.safe_dump(d, open(cfg, "w"))
+        for h, w in ((96, 160), (128, 224)):
+            out = YOLO(cfg).export(format="onnx", imgsz=[h, w], opset=12, simplify=True, dynamic=False)
+            shutil.move(out, os.path.join(OUT, f"{name}_{w}x{h}.onnx"))
+
+if __name__ == "__main__":
+    room(); tiny(); shutil.rmtree(WORK, ignore_errors=True)
+    print("done:", sorted(os.listdir(OUT)))

@@ -130,3 +130,7 @@ idan_handoff_2026-10-14/
 **/code/yoloe_room_*.onnx
 **/code/yoloe_room_*_openvino_model/
 **/code/_export_*/
+
+# Pi Zero test models are rebuilt with pi_zero/make_models.py
+**/pi_zero/models/
+**/pi_zero/_work/
