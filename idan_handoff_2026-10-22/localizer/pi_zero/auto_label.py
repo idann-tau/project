@@ -156,7 +156,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sources", nargs="+", required=True,
-                    help="globs of recordings, e.g. \"results/live/*.mp4\"")
+                    help="globs of RAW recordings, e.g. \"results/live/*.mp4\". "
+                         "Name the files - do not sweep a folder: see the warning below")
     ap.add_argument("--out", default=os.path.join(HERE, "dataset"))
     ap.add_argument("--model", default=os.path.join(ROOT, "code", "yoloe_room.pt"))
     ap.add_argument("--imgsz", type=int, default=416, help="the LABELLER's size; be generous, it runs once")
@@ -169,6 +170,12 @@ def main():
                     help="fraction of RECORDINGS (not frames) held out")
     ap.add_argument("--max-per-clip", type=int, default=400)
     ap.add_argument("--limit", type=int, default=0, help="stop after N kept frames (a dry run)")
+    ap.add_argument("--allow-suspect", action="store_true",
+                    help="label anyway, even files that look like annotated renders")
+    ap.add_argument("--count-only", action="store_true",
+                    help="no model, no files: just say how many frames each recording "
+                         "would contribute. Useful before installing anything, and the "
+                         "only part of this that runs without ultralytics")
     a = ap.parse_args()
 
     files = []
@@ -177,6 +184,26 @@ def main():
     files = [f for f in files if os.path.isfile(f)]
     if not files:
         sys.exit(f"no recordings matched {a.sources}")
+
+    # ONLY raw camera footage belongs here. An annotated render - anything
+    # this project wrote with the model drawn over it - would teach the net
+    # to find OUR GREEN LINES. It would then score brilliantly, because the
+    # validation clips carry the same overlay, and be worthless in the air.
+    # Same for an outside view OF the drone, and for calibration footage.
+    SUSPECT = ("_run", "tracked", "_side_by_side", "demo_", "vid_", "chess",
+               "img_", "fly_ewa", "sift_", "replay", "_annotated", "out.mp4")
+    flagged = [f for f in files
+               if any(k in os.path.basename(f).lower() for k in SUSPECT)]
+    if flagged:
+        print("\n  WARNING - these look like renders, composites or calibration clips,")
+        print("  not raw camera footage. Training on an overlay teaches the net to")
+        print("  find the overlay:")
+        for f in flagged:
+            print(f"    {os.path.basename(f)}")
+        if not a.count_only:
+            print("\n  Remove them from --sources, or re-run with --allow-suspect.")
+            if not a.allow_suspect:
+                sys.exit(1)
 
     # Split by RECORDING. Hashing the name makes the split reproducible and
     # independent of the order the files happen to come back in.
@@ -190,6 +217,41 @@ def main():
     print(f"{len(files)} recordings: {len(files) - len(val_files)} train, {len(val_files)} val")
     for f in files:
         print(f"   {'val  ' if f in val_files else 'train'}  {os.path.relpath(f, ROOT)}")
+
+    if a.count_only:
+        total = 0
+        print(f"\n{'recording':44s} {'split':6s} {'read':>7s} {'sampled':>8s} {'kept':>6s}")
+        for path in files:
+            cap = cv2.VideoCapture(path)
+            if not cap.isOpened():
+                print(f"  cannot open {path}")
+                continue
+            n = sampled = kept = 0
+            prev = None
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                n += 1
+                if (n - 1) % a.every:
+                    continue
+                sampled += 1
+                if kept >= a.max_per_clip:
+                    continue
+                sig = frame_signature(frame)
+                if a.dedup > 0 and too_similar(sig, prev, a.dedup):
+                    continue
+                prev = sig
+                kept += 1
+            cap.release()
+            total += kept
+            print(f"  {os.path.basename(path):42s} {'val' if path in val_files else 'train':6s}"
+                  f" {n:7d} {sampled:8d} {kept:6d}")
+        print(f"\n  {total} frames would be offered to the labeller "
+              f"(every {a.every}th, dedup {a.dedup}, cap {a.max_per_clip}/clip)")
+        print( "  How many SURVIVE depends on the model: a frame where nothing is")
+        print( "  recognised is dropped, so the dataset will be smaller than this.")
+        return
 
     model = YR.load_model(a.model, YR.WORDS, a.imgsz, custom_words=False)
 
