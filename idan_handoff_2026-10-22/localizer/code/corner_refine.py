@@ -16,8 +16,10 @@ from __future__ import annotations
 import numpy as np, cv2
 
 
-def _fit_side(gray_blur, gx, gy, mag, p, q, band, thr):
-    """Line near segment p->q: edge pixels within +-band of it, gradient across it."""
+def _fit_side(gray_blur, gx, gy, mag, p, q, band, thr, dark_inside=False):
+    """Line near segment p->q: edge pixels within +-band of it, gradient across it.
+    dark_inside: keep only edges that get BRIGHTER going outwards - the outer
+    edge of a dark window frame / TV against a light wall, not the blinds."""
     H, W = gray_blur.shape
     d = q - p
     L = float(np.hypot(*d))
@@ -35,8 +37,9 @@ def _fit_side(gray_blur, gx, gy, mag, p, q, band, thr):
         return None                                   # mostly off the frame: keep the network's side
     xi, yi = np.clip(xi, 0, W - 1), np.clip(yi, 0, H - 1)
     m = mag[yi, xi] * inside
-    across = np.abs(gx[yi, xi] * nrm[0] + gy[yi, xi] * nrm[1]) / (m + 1e-6)
-    m = m * (across > 0.8)                            # gradient must point across the side
+    d_in = gx[yi, xi] * nrm[0] + gy[yi, xi] * nrm[1]      # nrm points INTO the quad
+    across = (-d_in if dark_inside else np.abs(d_in)) / (m + 1e-6)
+    m = m * (across > 0.8)                            # gradient across the side (and the right way)
     # per sample position along the side: the strongest edge in the band
     k = m.argmax(1)
     best = m[np.arange(len(s)), k]
@@ -57,7 +60,7 @@ def _meet(a, b):
     return p1 + t[0] * d1
 
 
-def refine(frame, quad, band_frac=0.06, min_band=6, max_shift=0.12):
+def refine(frame, quad, band_frac=0.15, min_band=6, max_shift=0.12, dark_inside=False):
     """quad: 4x2 corners in screen order (TL, TR, BR, BL). Returns 4x2 (refined where possible)."""
     q = np.asarray(quad, float).reshape(4, 2)
     g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
@@ -73,7 +76,7 @@ def refine(frame, quad, band_frac=0.06, min_band=6, max_shift=0.12):
     qq = q - [x0, y0]
     size = float(np.mean([np.linalg.norm(qq[i] - qq[(i + 1) % 4]) for i in range(4)]))
     band = max(min_band, int(band_frac * size))
-    sides = [_fit_side(roi, gx, gy, mag, qq[i], qq[(i + 1) % 4], band, thr) for i in range(4)]
+    sides = [_fit_side(roi, gx, gy, mag, qq[i], qq[(i + 1) % 4], band, thr, dark_inside) for i in range(4)]
     out = q.copy()
     for i in range(4):                                # corner i is between side i-1 and side i
         a, b = sides[(i - 1) % 4], sides[i]

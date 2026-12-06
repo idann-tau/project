@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "pi_zero"))
 import pi_infer as PI  # noqa: E402
+import corner_refine as CR  # noqa: E402
 
 NAMES = ["window", "wardrobe", "door", "television"]   # the trained model's classes, in order
 
@@ -38,10 +39,14 @@ NAMES = ["window", "wardrobe", "door", "television"]   # the trained model's cla
 class TinyModel:
     """The tiny pose model with the interface the live code needs."""
 
-    def __init__(self, path, conf=0.5, drop=()):
+    DARK_INSIDE = set()   # {"window", "television"} keeps only outer-frame edges: more poses, but
+                          # median 27 vs 20 cm on two recordings (band 0.15), so off by default
+
+    def __init__(self, path, conf=0.5, drop=(), refine=False):
         self.net, self.wh = PI.load(path)
         self.conf, self.drop = conf, set(drop)
         self.path = path
+        self.refine = refine
         self.names = {i: n for i, n in enumerate(NAMES)}
         self.ms = []
 
@@ -53,7 +58,10 @@ class TinyModel:
             if w in self.drop:
                 continue
             x1, y1, x2, y2 = (float(v) for v in d["box"])
-            out.append((w, float(d["score"]), x1, y1, x2, y2, np.asarray(d["corners"], float)))
+            q = np.asarray(d["corners"], float)
+            if self.refine:
+                q = CR.refine(frame, q, dark_inside=w in self.DARK_INSIDE)
+            out.append((w, float(d["score"]), x1, y1, x2, y2, q))
         self.ms.append((time.time() - t) * 1000)
         return out
 
@@ -65,13 +73,14 @@ def main():
     ap.add_argument("--every", type=int, default=10, help="every Nth frame (yolo_room.py uses 10)")
     ap.add_argument("--conf", type=float, default=0.5, help="0.5+: an invented object is a FALSE match for PnP")
     ap.add_argument("--drop", default="", help="words to ignore, e.g. door")
-    ap.add_argument("--out", help="default: results/yolo/tiny_<recording>.csv")
+    ap.add_argument("--refine", action="store_true", help="sharpen the corners on image edges (corner_refine.py)")
+    ap.add_argument("--out", help="default: results/yolo/tiny_<recording>.csv (tinyref_ with --refine)")
     a = ap.parse_args()
 
-    m = TinyModel(a.model, a.conf, [w for w in a.drop.split(",") if w])
+    m = TinyModel(a.model, a.conf, [w for w in a.drop.split(",") if w], refine=a.refine)
     cap = cv2.VideoCapture(a.source)
     name = os.path.splitext(os.path.basename(a.source))[0]
-    out = a.out or os.path.join(ROOT, "results", "yolo", f"tiny_{name}.csv")
+    out = a.out or os.path.join(ROOT, "results", "yolo", f"{'tinyref' if a.refine else 'tiny'}_{name}.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     n = seen = rows = 0
     with open(out, "w", newline="") as fh:
