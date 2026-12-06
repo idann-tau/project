@@ -18,9 +18,19 @@ accuracy, is the binding constraint: 98% of frames get a fix on `drone_test`,
 The supervisor now requires everything to run on a **Raspberry Pi Zero W**
 carried by the drone. Elhar measured YOLOE at **59 s/frame** there and a rate
 of **~11 s per GFLOP**. So we trained a tiny model of our own, labelled
-automatically by YOLOE. That model exists and is committed. Its speed on the
-Zero has **never been measured** — Idan has no Pi — and that measurement blocks
-everything downstream.
+automatically by YOLOE.
+
+**Measured on the Zero, 6.12 (Elhar):** trained `pico_pose` 160×96 =
+**0.83 s/frame** including decode, over the 0.5 s budget. Untrained
+`femto_pose` at the same size = **0.46 s**, inside it. Video decode: 720p
+5.4 fps, 640×360 26.8 fps — the phone stream will be requested at 640×360.
+Detections on the Zero match the PC exactly (window above the bed, conf
+0.80/0.84, same corners), so the numpy decoder is correct on ARMv6 too.
+
+That settles the design: **femto_pose is the one to train.** It also corrects
+my own arithmetic — I extrapolated 1.1 s/frame from 0.1 GFLOPs × 11 s/GFLOP
+and the real figure was 0.83, so the linear rule overstates by ~30% at this
+size. Treat it as an upper bound, not an estimate.
 
 ## What is in the repo now
 
@@ -100,6 +110,76 @@ a mismatched pairing yields a confident, wrong PnP. Start any PnP work from
 class of bug that already cost us on aspect-ratio rectangle naming: 26 of 26
 face pairs were ambiguous, and `poster` vs `poster2` differ by 0.0057.
 
+## The femto run: what is prepared, and the one command left
+
+Everything except the training itself is in the repo. The training is **not**
+done, for a boring reason worth stating so nobody re-litigates it: the
+environment Idan's assistant runs in has no network route to PyPI or to
+download.pytorch.org, so torch cannot be installed there. It has to run on
+Idan's Windows machine, which already has ultralytics 8.4.228.
+
+```
+python3 pi_zero/train_tiny.py --design femto_pose --size 160x96 \
+    --keep-classes "window,wardrobe,door,television" --box-classes "bed" \
+    --epochs 300 --patience 60
+```
+
+`--epochs 300 --patience 60` because pico stopped at 86 of 120 with patience
+30, and a smaller network plateaus later — raising only `--epochs` would have
+changed nothing.
+
+**`--box-classes bed` is new and is the interesting part.** YOLOE sees the bed
+in 1,357 training instances, but its mask is never a quadrilateral, so
+`auto_label.py` writes it to the detect set and the pose set never had it.
+Rather than invent corners, the box is carried across with all four keypoints
+at **v=0**. That is not padding: ultralytics masks v=0 keypoints out of the
+keypoint regression loss and uses the mask as the target for the
+keypoint-confidence channel, so the model learns "bed, and its corners are not
+worth reading" — true, and `pi_infer.py` surfaces it as a near-zero `kconf`.
+**The bed must never reach PnP.**
+
+The second-order effect may matter more than the bed itself: 1,173 of those
+frames contained no corner-word at all and were therefore absent from the pose
+set entirely. They are frames whose correct answer is "no window here" — which
+is exactly what a model with precision 0.52 and recall 0.90 is short of.
+
+| | pico (4 words) | femto + bed (5 words) |
+|---|---|---|
+| train frames | 750 | 1,923 |
+| val frames | 415 | 800 |
+| bed instances | — | 1,357 / 429 |
+
+**Class ids did not move.** bed is appended as 4; `0 window, 1 wardrobe,
+2 door, 3 television` are unchanged, so swapping the ONNX really is the only
+change — `pi_infer.py` derives the class count from the tensor.
+
+### What was deliberately not added
+
+`picture frame` has 39 train / 9 val instances in the whole set. That is not a
+class. It is also not a fact of nature: at the conf 0.40 YOLOE was run at, it
+barely fires on the posters, which are the landmark the line pipeline locks
+onto most reliably. `auto_label.py` now takes `--conf-word "picture frame=0.25"`
+to lower the bar for one word without lowering it for all (the model is queried
+at the lowest threshold in play, then filtered per word — tested). **Look at
+the output before training on it:** if 0.25 starts labelling half a wall as a
+picture, that is worse than not labelling it. If it holds, it is a bigger win
+than the bed, because a poster is a quadrilateral and therefore does feed PnP.
+
+### A correctness fix worth knowing about
+
+`manifest.json` claimed 196 window instances in val where the files held 254.
+`auto_label.py` rewrites the manifest whole on each run, so a second pass over
+extra clips left counts describing only that pass. The manifest has been
+recounted from the files, and `check_dataset` now compares the two and reports
+a mismatch as a structural problem. The files are the truth.
+
+Also: building a filtered subset used to fall back to `shutil.copy` whenever
+`os.link` returned EXDEV, which is every mounted or network drive — 400 MB of
+JPEG copying per run. It now tries hardlink → symlink → copy, and a finished
+subset records its word list in `.build.json` and is reused. A subset with no
+marker is **deleted and rebuilt, never continued**, because continuing is what
+would append a second copy of every bed.
+
 ## The measurement that unblocks everything
 
 ```bash
@@ -109,16 +189,16 @@ python3 pi_infer.py --model models/pico_pose_trained_160x96.onnx \
                     --image frames/<any>.jpg --out /tmp/check.jpg
 ```
 
-Expectation: 0.1 GFLOPs × 11 s/GFLOP ≈ **1.1 s/frame**, about 2× over the 0.5 s
-budget. Treat that as a guess, not a result — the extrapolation is linear in
-GFLOPs, and at this size memory traffic and the decode are a large share of the
-time, so it could land either side. **The measurement decides.**
+This has now been run for pico (0.83 s, over budget) and for untrained femto
+(0.46 s, inside it). Repeat it for the **trained** femto once it exists: a
+trained net is the same graph as its untrained twin, so 0.46 s should hold,
+but "should" is how the 1.1 s estimate happened.
 
-If it is over budget, in the order I would try: input 128×80 (−36% compute, and
-pay for it in corner error); add a `femto_pose` design to `make_models.py`
-(the existing `femto_det` gives boxes only, which cannot feed PnP); or ask
-whether a **Pi Zero 2 W** is acceptable — quad-core A53, 4–5× faster, and
-PyTorch installs on it. Worth asking before shrinking the network.
+If trained femto lands over budget: input 128×80 (−36% compute, paid for in
+corner error, and the corners are already at the resolution limit — see below);
+or ask whether a **Pi Zero 2 W** is acceptable — quad-core A53, 4–5× faster,
+and PyTorch installs on it. `femto_det` is not a fallback: a box has no corners
+and cannot feed PnP.
 
 ## Conventions in this repo that are not negotiable
 

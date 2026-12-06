@@ -153,18 +153,45 @@ def too_similar(sig, prev, thresh):
 
 # ──────────────────────────── the pass ─────────────────────────────────────
 
-def detect_one(model, frame, imgsz, conf):
-    """Same shape as yolo_room.Detector: (word, conf, x1,y1,x2,y2, corners)."""
-    r = model.predict(frame, imgsz=imgsz, conf=conf, verbose=False)[0]
+def detect_one(model, frame, imgsz, conf, per_word=None):
+    """Same shape as yolo_room.Detector: (word, conf, x1,y1,x2,y2, corners).
+
+    `per_word` lowers (or raises) the threshold for named words only. One
+    global threshold has to be set for the worst word, and that is what cost
+    us the posters: at conf 0.40 YOLOE wrote only 39 "picture frame"
+    instances across the whole set, while the posters are the landmark the
+    line pipeline locks onto most reliably. A word that is nearly always
+    right at 0.25 should not be held to the threshold a word that lies at
+    0.39 needs.
+    """
+    floor = min([conf] + list((per_word or {}).values()))
+    r = model.predict(frame, imgsz=imgsz, conf=floor, verbose=False)[0]
     names = r.names
     polys = r.masks.xy if getattr(r, "masks", None) is not None else None
     dets = []
     for i, b in enumerate(r.boxes):
-        w = names[int(b.cls[0])]
+        w = str(names[int(b.cls[0])])
+        c = float(b.conf[0])
+        if c < (per_word or {}).get(w, conf):
+            continue
         x1, y1, x2, y2 = (float(v) for v in b.xyxy[0])
         q = YR.corners_of(polys[i]) if polys is not None and w in YR.FLAT else None
-        dets.append((str(w), float(b.conf[0]), x1, y1, x2, y2, q))
+        dets.append((w, c, x1, y1, x2, y2, q))
     return dets
+
+
+def parse_conf_words(items):
+    """--conf-word "picture frame=0.25" --conf-word "door=0.55" -> dict"""
+    out = {}
+    for s in items or []:
+        if "=" not in s:
+            sys.exit(f"--conf-word wants WORD=VALUE, got {s!r}")
+        w, v = s.rsplit("=", 1)
+        w = w.strip()
+        if w not in YR.WORDS:
+            sys.exit(f"not a room word: {w!r}\n  have: {', '.join(YR.WORDS)}")
+        out[w] = float(v)
+    return out
 
 
 def main():
@@ -178,6 +205,9 @@ def main():
     ap.add_argument("--imgsz", type=int, default=416, help="the LABELLER's size; be generous, it runs once")
     ap.add_argument("--conf", type=float, default=0.40,
                     help="a wrong label is worse than a missing one, so keep this high")
+    ap.add_argument("--conf-word", action="append", default=[], metavar="WORD=VALUE",
+                    help="override --conf for one word, e.g. --conf-word \"picture frame=0.25\". "
+                         "Repeatable")
     ap.add_argument("--every", type=int, default=10, help="look at every Nth frame")
     ap.add_argument("--dedup", type=float, default=2.0,
                     help="drop a frame this close to the last kept one (0 = keep all)")
@@ -199,6 +229,12 @@ def main():
     if a.keep_classes:
         set_classes([w.strip() for w in a.keep_classes.split(",") if w.strip()])
         print(f"labelling {len(CLASSES)} of {len(YR.WORDS)} words: {', '.join(CLASSES)}")
+
+    conf_word = parse_conf_words(a.conf_word)
+    if conf_word:
+        print("  per-word confidence: "
+              + ", ".join(f"{w} {v}" for w, v in sorted(conf_word.items()))
+              + f"   (everything else {a.conf})")
 
     files = []
     for g in a.sources:
@@ -311,7 +347,7 @@ def main():
             sig = frame_signature(frame)
             if a.dedup > 0 and too_similar(sig, prev, a.dedup):
                 continue
-            dets = detect_one(model, frame, a.imgsz, a.conf)
+            dets = detect_one(model, frame, a.imgsz, a.conf, conf_word)
             pose_lines = label_lines(dets, frame.shape[1], frame.shape[0], True)
             det_lines = label_lines(dets, frame.shape[1], frame.shape[0], False)
             if not det_lines:
@@ -356,6 +392,7 @@ def main():
         "labelled_by": os.path.basename(a.model),
         "settings": {k: getattr(a, k) for k in
                      ("imgsz", "conf", "every", "dedup", "val_frac", "max_per_clip")},
+        "conf_word": conf_word,
         "classes": CLASSES,
         "frames": frames_kept,
         "instances": counts,

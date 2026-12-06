@@ -90,7 +90,7 @@ def check_dataset(ds, subdir, kind=None):
         if stem_l - stem_i:
             problems.append(f"{split}: {len(stem_l - stem_i)} labels with no image")
         inst = bad = 0
-        per_class = {}
+        per_class, boxonly = {}, {}
         for f in lbls:
             for ln in open(os.path.join(lbd, f), encoding="utf-8"):
                 p = ln.split()
@@ -105,9 +105,15 @@ def check_dataset(ds, subdir, kind=None):
                        [float(v) for i, v in enumerate(p[5:]) if i % 3 != 2]
                 if any(v < -1e-6 or v > 1 + 1e-6 for v in nums):
                     bad += 1
-                per_class[int(p[0])] = per_class.get(int(p[0]), 0) + 1
+                cid = int(p[0])
+                per_class[cid] = per_class.get(cid, 0) + 1
+                # all four corners v=0 means the object was carried in as a box
+                # on purpose (--box-classes). Counting these separately keeps
+                # anyone from reading a legitimate bed as a corrupt window.
+                if kpt and not any(float(v) > 0 for v in p[7::3]):
+                    boxonly[cid] = boxonly.get(cid, 0) + 1
         totals[split] = {"images": len(imgs), "instances": inst, "malformed": bad,
-                         "per_class": per_class}
+                         "per_class": per_class, "boxonly": boxonly}
         if bad:
             problems.append(f"{split}: {bad} malformed label lines")
         if not imgs:
@@ -129,14 +135,37 @@ def check_dataset(ds, subdir, kind=None):
     for i, n in enumerate(names):
         tr = totals["train"]["per_class"].get(i, 0)
         va = totals["val"]["per_class"].get(i, 0)
+        bo = totals["train"]["boxonly"].get(i, 0) + totals["val"]["boxonly"].get(i, 0)
         flag = ""
         if tr + va == 0:
             flag = "   <- absent; drop it or record it"
+        elif bo == tr + va:
+            flag = "   <- box only, no corners (--box-classes). Will not feed PnP"
         elif tr < 40:
             flag = "   <- too few to learn"
         elif va == 0:
             flag = "   <- never appears in val; its score will be meaningless"
+        elif bo:
+            flag = f"   <- {bo} of these have no corners"
         print(f"    {i} {n:16s} train {tr:5d}   val {va:5d}{flag}")
+
+    # The manifest is rewritten whole on every auto_label run, so a second run
+    # over extra clips once left counts describing only that run - it said 196
+    # windows in val where the files held 254. The files are the truth; this
+    # says so out loud rather than letting the two drift again.
+    if man and subdir in ("pose", "detect"):
+        claimed = man.get("instances", {}).get(subdir, {})
+        off = []
+        for split in ("train", "val"):
+            for i, n in enumerate(man["classes"]):
+                c = claimed.get(split, {}).get(n)
+                real = totals[split]["per_class"].get(i, 0)
+                if c is not None and c != real:
+                    off.append(f"{n} {split}: manifest {c}, files {real}")
+        if off:
+            problems.append("manifest.json disagrees with the labels on disk - "
+                            "trust the files: " + "; ".join(off[:4])
+                            + (f" (+{len(off) - 4} more)" if len(off) > 4 else ""))
 
     if man:
         print(f"\n  labelled by {man['labelled_by']} at conf {man['settings']['conf']}, "
@@ -194,13 +223,7 @@ def filter_classes(ds, task, keep):
                 continue
             kept_img += 1
             kept_inst += len(out)
-            # hard-link rather than copy: the same bytes, one directory entry
-            # more. 800 small copies is slow and doubles the disk for nothing.
-            link = os.path.join(dst, "images", split, stem + ".jpg")
-            try:
-                os.link(img, link)
-            except (OSError, AttributeError):
-                shutil.copy(img, link)        # different volume, or no link support
+            place(img, os.path.join(dst, "images", split, stem + ".jpg"))
             with open(os.path.join(dst, "labels", split, f), "w", encoding="utf-8") as fh:
                 fh.write("\n".join(out) + "\n")
 
@@ -217,6 +240,166 @@ def filter_classes(ds, task, keep):
     print(f"  {kept_img} images kept, {dropped_img} dropped (nothing left on them), "
           f"{kept_inst} instances -> {dst}")
     return dst
+
+
+MARK = ".build.json"
+
+
+def build_marker(d):
+    p = os.path.join(d, MARK)
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def reuse_or_clear(ds, kind, keep, box):
+    """Return a finished subset to reuse, or clear the way to rebuild one.
+
+    Building the subset means one filesystem operation per image, and on a
+    network or VM-mounted drive that is ~60 ms each - minutes, repeated on
+    every run, for a result that never changes. So a finished subset records
+    what it is and is reused when it matches.
+
+    A subset that does NOT match - different words, or a run interrupted
+    half-way, which leaves no marker - is deleted rather than continued.
+    Continuing is what would silently append a second copy of every bed.
+    """
+    import shutil
+    want = {"keep": list(keep), "box": list(box or []), "kind": kind}
+    n = len(want["keep"]) + len(want["box"])
+    final = os.path.join(ds, f"{kind}_{n}cls")
+    if build_marker(final) == want:
+        print(f"\n  reusing {final} (same words as last time; delete it to force a rebuild)")
+        return final, True
+    for stale in (final, os.path.join(ds, f"{kind}_{len(want['keep'])}cls")):
+        if os.path.isdir(stale):
+            print(f"  clearing {stale}")
+            shutil.rmtree(stale, ignore_errors=True)
+    return final, False
+
+
+def place(src_img, dst_img):
+    """Get the image into the filtered copy without copying its bytes.
+
+    Hard link first: same bytes, one more directory entry. It fails with
+    EXDEV whenever the dataset sits on a mount (a VM share, a network drive),
+    and the old fallback was shutil.copy - which turned building a 1,282-image
+    subset into copying 400 MB of JPEG and took longer than the training. A
+    symlink costs nothing and ultralytics follows it, so it goes in between,
+    and the copy stays only for Windows without symlink privileges.
+    """
+    import shutil
+    for attempt in (os.link, os.symlink):
+        try:
+            attempt(os.path.abspath(src_img) if attempt is os.symlink else src_img, dst_img)
+            return
+        except (OSError, AttributeError, NotImplementedError):
+            continue
+    shutil.copy(src_img, dst_img)
+
+
+def add_box_classes(ds, dst, box_words, kind="pose"):
+    """Bring words that have NO corners into a pose set, as boxes only.
+
+    The bed is the case this exists for. YOLOE sees it in 1319 training
+    frames, but its mask is never a quadrilateral, so auto_label.py writes it
+    to the detect set and leaves it out of the pose set entirely - and a pose
+    model can only be trained on one set. The fix is not to invent corners.
+    It is to carry the box across with all four keypoints marked v=0.
+
+    v=0 is not padding: ultralytics masks keypoints with v=0 out of the
+    keypoint regression loss, and uses the mask as the target for the
+    keypoint-confidence channel. So the model learns "this is a bed, and it
+    has no corners worth reading" - which is exactly true, and which
+    pi_infer.py surfaces as a near-zero kconf. The bed then helps the way we
+    want it to: it is a large, unmistakable landmark that tells the net what
+    the rest of the room is not, without ever feeding PnP a corner.
+
+    New words are APPENDED, so ids 0..n-1 keep their meaning and an ONNX
+    swap stays a drop-in for code already written against the old ids.
+
+    Call this straight after filter_classes, on the copy it made - never on
+    the dataset auto_label.py wrote, which this would mutate in place.
+    """
+    import shutil
+    man = read_manifest(ds)
+    if not man:
+        sys.exit("no manifest.json - cannot tell which class id is which word")
+    all_names = man["classes"]
+    have = read_yaml_names(dst) or []
+    unknown = [w for w in box_words if w not in all_names]
+    if unknown:
+        sys.exit(f"not in this dataset: {', '.join(unknown)}\n  have: {', '.join(all_names)}")
+    dup = [w for w in box_words if w in have]
+    if dup:
+        sys.exit(f"already a class with corners: {', '.join(dup)} - do not also add it as a box")
+
+    src = os.path.join(ds, "detect")
+    if not os.path.isdir(src):
+        sys.exit(f"{src} does not exist - the boxes come from the detect set")
+    new_ids = {all_names.index(w): len(have) + i for i, w in enumerate(box_words)}
+    blank = " ".join(["0.000000 0.000000 0"] * 4)      # four corners, none of them read
+
+    added_inst = added_img = appended = 0
+    for split in ("train", "val"):
+        lbd_dst = os.path.join(dst, "labels", split)
+        imd_dst = os.path.join(dst, "images", split)
+        lbd_src = os.path.join(src, "labels", split)
+        if not os.path.isdir(lbd_src):
+            continue
+        os.makedirs(lbd_dst, exist_ok=True)
+        os.makedirs(imd_dst, exist_ok=True)
+        for f in sorted(os.listdir(lbd_src)):
+            lines = []
+            for ln in open(os.path.join(lbd_src, f), encoding="utf-8"):
+                p_ = ln.split()
+                if len(p_) == 5 and int(p_[0]) in new_ids:
+                    lines.append(f"{new_ids[int(p_[0])]} " + " ".join(p_[1:5]) + " " + blank)
+            if not lines:
+                continue
+            stem = os.path.splitext(f)[0]
+            out_lbl = os.path.join(lbd_dst, f)
+            if os.path.isfile(out_lbl):
+                appended += 1
+                with open(out_lbl, "a", encoding="utf-8") as fh:
+                    fh.write("\n".join(lines) + "\n")
+            else:
+                # a frame with a bed and nothing else: worth having, both for
+                # the bed and as a frame where the other words are absent
+                img = os.path.join(src, "images", split, stem + ".jpg")
+                if not os.path.isfile(img):
+                    continue
+                place(img, os.path.join(imd_dst, stem + ".jpg"))
+                with open(out_lbl, "w", encoding="utf-8") as fh:
+                    fh.write("\n".join(lines) + "\n")
+                added_img += 1
+            added_inst += len(lines)
+
+    names = have + list(box_words)
+    y = {"path": "", "train": "images/train", "val": "images/val",
+         "nc": len(names), "names": {i: n for i, n in enumerate(names)}}
+    if kind == "pose":
+        y["kpt_shape"] = [4, 3]
+        y["flip_idx"] = [1, 0, 3, 2]
+
+    # the folder is named after the class count, so it has to follow
+    final = os.path.join(ds, f"{kind}_{len(names)}cls")
+    if os.path.abspath(final) != os.path.abspath(dst):
+        if os.path.isdir(final):
+            shutil.rmtree(final)
+        os.rename(dst, final)
+    y["path"] = os.path.abspath(final)
+    with open(os.path.join(final, "data.yaml"), "w", encoding="utf-8") as fh:
+        fh.write("# written by train_tiny.py --keep-classes/--box-classes\n")
+        for k, v in y.items():
+            fh.write(f"{k}: {json.dumps(v) if isinstance(v, (dict, list)) else v}\n")
+
+    print(f"  + box-only: {', '.join(box_words)} as id "
+          f"{', '.join(str(i) for i in range(len(have), len(names)))}, "
+          f"{added_inst} instances ({appended} frames extended, {added_img} frames added)")
+    print(f"  {len(names)} classes: {', '.join(names)} -> {final}")
+    return final
 
 
 # ───────────────────────────── training ────────────────────────────────────
@@ -254,6 +437,14 @@ def main():
     ap.add_argument("--keep-classes", default=None,
                     help="train on a subset, e.g. \"window,television,door,wardrobe\". "
                          "Filters the labels already on disk - no re-labelling")
+    ap.add_argument("--box-classes", default=None,
+                    help="words to add to a pose set as boxes with no corners, e.g. "
+                         "\"bed\". Appended after --keep-classes, so existing ids do "
+                         "not move. Needs --keep-classes")
+    ap.add_argument("--patience", type=int, default=30,
+                    help="epochs without improvement before stopping. pico stopped at "
+                         "86 of 120 with 30; a smaller net plateaus later, so raise it "
+                         "rather than only raising --epochs")
     ap.add_argument("--check", action="store_true", help="inspect the dataset and stop")
     ap.add_argument("--out", default=os.path.join(HERE, "models"))
     a = ap.parse_args()
@@ -264,9 +455,24 @@ def main():
     # to things like pose_4cls. Never pass subdir to ultralytics.
     kind = "pose" if a.design.endswith("_pose") else "detect"
     subdir = kind
+    if a.box_classes and not a.keep_classes:
+        sys.exit("--box-classes needs --keep-classes: without it there is no filtered "
+                 "copy to add to, and adding in place would corrupt the dataset "
+                 "auto_label.py wrote.")
     if a.keep_classes:
         keep = [w.strip() for w in a.keep_classes.split(",") if w.strip()]
-        subdir = os.path.basename(filter_classes(a.dataset, kind, keep))
+        box = [w.strip() for w in (a.box_classes or "").split(",") if w.strip()]
+        if box and kind != "pose":
+            sys.exit("--box-classes only means anything for a pose design; a detect "
+                     "set already has every word as a box.")
+        dst, done = reuse_or_clear(a.dataset, kind, keep, box)
+        if not done:
+            dst = filter_classes(a.dataset, kind, keep)
+            if box:
+                dst = add_box_classes(a.dataset, dst, box, kind)
+            json.dump({"keep": keep, "box": box, "kind": kind},
+                      open(os.path.join(dst, MARK), "w", encoding="utf-8"))
+        subdir = os.path.basename(dst)
     if a.check:
         sys.exit(0 if check_dataset(a.dataset, subdir, kind) else 1)
     check_dataset(a.dataset, subdir, kind)
@@ -287,7 +493,7 @@ def main():
         # and rotation is not - a drone keeps the horizon roughly level.
         fliplr=0.5, flipud=0.0, degrees=0.0, mosaic=0.5, scale=0.3, translate=0.1,
         hsv_v=0.4,          # the room is sometimes dim, sometimes lit
-        patience=30, verbose=True,
+        patience=a.patience, verbose=True,
     )
 
     os.makedirs(a.out, exist_ok=True)

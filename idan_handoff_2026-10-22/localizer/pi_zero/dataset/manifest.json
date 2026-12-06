@@ -1,195 +1,202 @@
 {
-  "written": "2026-12-06 14:32:27",
-  "labelled_by": "yoloe_room.pt",
-  "settings": {
-    "imgsz": 416,
-    "conf": 0.4,
-    "every": 5,
-    "dedup": 2.0,
-    "val_frac": 0.15,
-    "max_per_clip": 800
+ "written": "2026-12-06 14:32:27",
+ "labelled_by": "yoloe_room.pt",
+ "settings": {
+  "imgsz": 416,
+  "conf": 0.4,
+  "every": 5,
+  "dedup": 2.0,
+  "val_frac": 0.15,
+  "max_per_clip": 800
+ },
+ "classes": [
+  "window",
+  "picture frame",
+  "wardrobe",
+  "door",
+  "bed",
+  "headboard",
+  "television",
+  "nightstand"
+ ],
+ "frames": {
+  "pose": {
+   "train": 788,
+   "val": 424
   },
-  "classes": [
-    "window",
-    "picture frame",
-    "wardrobe",
-    "door",
-    "bed",
-    "headboard",
-    "television",
-    "nightstand"
-  ],
-  "frames": {
-    "train": 1977,
-    "val": 406
+  "detect": {
+   "train": 2040,
+   "val": 844
+  }
+ },
+ "instances": {
+  "pose": {
+   "train": {
+    "window": 473,
+    "picture frame": 39,
+    "wardrobe": 61,
+    "door": 106,
+    "bed": 0,
+    "headboard": 0,
+    "television": 132,
+    "nightstand": 0
+   },
+   "val": {
+    "window": 254,
+    "picture frame": 9,
+    "wardrobe": 29,
+    "door": 13,
+    "bed": 0,
+    "headboard": 0,
+    "television": 127,
+    "nightstand": 0
+   }
   },
-  "instances": {
-    "pose": {
-      "train": {
-        "window": 467,
-        "picture frame": 34,
-        "wardrobe": 56,
-        "door": 98,
-        "bed": 0,
-        "headboard": 0,
-        "television": 129,
-        "nightstand": 0
-      },
-      "val": {
-        "window": 196,
-        "picture frame": 0,
-        "wardrobe": 22,
-        "door": 8,
-        "bed": 0,
-        "headboard": 0,
-        "television": 97,
-        "nightstand": 0
-      }
-    },
-    "detect": {
-      "train": {
-        "window": 471,
-        "picture frame": 34,
-        "wardrobe": 56,
-        "door": 98,
-        "bed": 1319,
-        "headboard": 16,
-        "television": 209,
-        "nightstand": 218
-      },
-      "val": {
-        "window": 197,
-        "picture frame": 0,
-        "wardrobe": 22,
-        "door": 8,
-        "bed": 110,
-        "headboard": 0,
-        "television": 108,
-        "nightstand": 2
-      }
-    }
+  "detect": {
+   "train": {
+    "window": 477,
+    "picture frame": 39,
+    "wardrobe": 61,
+    "door": 106,
+    "bed": 1357,
+    "headboard": 16,
+    "television": 214,
+    "nightstand": 222
+   },
+   "val": {
+    "window": 256,
+    "picture frame": 9,
+    "wardrobe": 29,
+    "door": 13,
+    "bed": 429,
+    "headboard": 7,
+    "television": 162,
+    "nightstand": 74
+   }
+  }
+ },
+ "clips": {
+  "neo_20261020_232842.mp4": {
+   "split": "train",
+   "frames_read": 5816,
+   "frames_kept": 199
   },
-  "clips": {
-    "neo_20261020_232842.mp4": {
-      "split": "train",
-      "frames_read": 5816,
-      "frames_kept": 199
-    },
-    "neo_20261020_235228.mp4": {
-      "split": "train",
-      "frames_read": 3925,
-      "frames_kept": 93
-    },
-    "neo_20261020_235939.mp4": {
-      "split": "train",
-      "frames_read": 3182,
-      "frames_kept": 212
-    },
-    "neo_20261025_120136.mp4": {
-      "split": "val",
-      "frames_read": 8517,
-      "frames_kept": 195
-    },
-    "neo_20261025_120551.mp4": {
-      "split": "train",
-      "frames_read": 286,
-      "frames_kept": 0
-    },
-    "neo_20261025_122127.mp4": {
-      "split": "val",
-      "frames_read": 5479,
-      "frames_kept": 10
-    },
-    "neo_20261025_122344.mp4": {
-      "split": "train",
-      "frames_read": 1397,
-      "frames_kept": 3
-    },
-    "neo_20261025_122446.mp4": {
-      "split": "val",
-      "frames_read": 1887,
-      "frames_kept": 13
-    },
-    "neo_20261025_122625.mp4": {
-      "split": "train",
-      "frames_read": 9357,
-      "frames_kept": 353
-    },
-    "neo_20261025_124433.mp4": {
-      "split": "train",
-      "frames_read": 4126,
-      "frames_kept": 140
-    },
-    "neo_20261025_124556.mp4": {
-      "split": "train",
-      "frames_read": 2634,
-      "frames_kept": 79
-    },
-    "neo_20261025_125026.mp4": {
-      "split": "train",
-      "frames_read": 1480,
-      "frames_kept": 2
-    },
-    "neo_20261025_125224.mp4": {
-      "split": "train",
-      "frames_read": 3367,
-      "frames_kept": 163
-    },
-    "neo_20261025_131605.mp4": {
-      "split": "train",
-      "frames_read": 5867,
-      "frames_kept": 70
-    },
-    "neo_20261025_132852.mp4": {
-      "split": "train",
-      "frames_read": 4720,
-      "frames_kept": 18
-    },
-    "neo_20261025_133103.mp4": {
-      "split": "train",
-      "frames_read": 2562,
-      "frames_kept": 12
-    },
-    "neo_20261025_133608.mp4": {
-      "split": "train",
-      "frames_read": 4171,
-      "frames_kept": 49
-    },
-    "neo_20261025_142420.mp4": {
-      "split": "train",
-      "frames_read": 3112,
-      "frames_kept": 5
-    },
-    "check1.MP4": {
-      "split": "train",
-      "frames_read": 109,
-      "frames_kept": 6
-    },
-    "check2.MP4": {
-      "split": "train",
-      "frames_read": 109,
-      "frames_kept": 12
-    },
-    "check3.MP4": {
-      "split": "val",
-      "frames_read": 104,
-      "frames_kept": 14
-    },
-    "drone_test.MP4": {
-      "split": "train",
-      "frames_read": 1434,
-      "frames_kept": 253
-    },
-    "full_room_test.MP4": {
-      "split": "val",
-      "frames_read": 1985,
-      "frames_kept": 174
-    },
-    "real_flight.MP4": {
-      "split": "train",
-      "frames_read": 3127,
-      "frames_kept": 308
-    }
+  "neo_20261020_235228.mp4": {
+   "split": "train",
+   "frames_read": 3925,
+   "frames_kept": 93
   },
-  "note": "labels are machine-generated by YOLOE; they are not ground truth. The split is by recording, so val frames come from clips the model never trained on."
+  "neo_20261020_235939.mp4": {
+   "split": "train",
+   "frames_read": 3182,
+   "frames_kept": 212
+  },
+  "neo_20261025_120136.mp4": {
+   "split": "val",
+   "frames_read": 8517,
+   "frames_kept": 195
+  },
+  "neo_20261025_120551.mp4": {
+   "split": "train",
+   "frames_read": 286,
+   "frames_kept": 0
+  },
+  "neo_20261025_122127.mp4": {
+   "split": "val",
+   "frames_read": 5479,
+   "frames_kept": 10
+  },
+  "neo_20261025_122344.mp4": {
+   "split": "train",
+   "frames_read": 1397,
+   "frames_kept": 3
+  },
+  "neo_20261025_122446.mp4": {
+   "split": "val",
+   "frames_read": 1887,
+   "frames_kept": 13
+  },
+  "neo_20261025_122625.mp4": {
+   "split": "train",
+   "frames_read": 9357,
+   "frames_kept": 353
+  },
+  "neo_20261025_124433.mp4": {
+   "split": "train",
+   "frames_read": 4126,
+   "frames_kept": 140
+  },
+  "neo_20261025_124556.mp4": {
+   "split": "train",
+   "frames_read": 2634,
+   "frames_kept": 79
+  },
+  "neo_20261025_125026.mp4": {
+   "split": "train",
+   "frames_read": 1480,
+   "frames_kept": 2
+  },
+  "neo_20261025_125224.mp4": {
+   "split": "train",
+   "frames_read": 3367,
+   "frames_kept": 163
+  },
+  "neo_20261025_131605.mp4": {
+   "split": "train",
+   "frames_read": 5867,
+   "frames_kept": 70
+  },
+  "neo_20261025_132852.mp4": {
+   "split": "train",
+   "frames_read": 4720,
+   "frames_kept": 18
+  },
+  "neo_20261025_133103.mp4": {
+   "split": "train",
+   "frames_read": 2562,
+   "frames_kept": 12
+  },
+  "neo_20261025_133608.mp4": {
+   "split": "train",
+   "frames_read": 4171,
+   "frames_kept": 49
+  },
+  "neo_20261025_142420.mp4": {
+   "split": "train",
+   "frames_read": 3112,
+   "frames_kept": 5
+  },
+  "check1.MP4": {
+   "split": "train",
+   "frames_read": 109,
+   "frames_kept": 6
+  },
+  "check2.MP4": {
+   "split": "train",
+   "frames_read": 109,
+   "frames_kept": 12
+  },
+  "check3.MP4": {
+   "split": "val",
+   "frames_read": 104,
+   "frames_kept": 14
+  },
+  "drone_test.MP4": {
+   "split": "train",
+   "frames_read": 1434,
+   "frames_kept": 253
+  },
+  "full_room_test.MP4": {
+   "split": "val",
+   "frames_read": 1985,
+   "frames_kept": 174
+  },
+  "real_flight.MP4": {
+   "split": "train",
+   "frames_read": 3127,
+   "frames_kept": 308
+  }
+ },
+ "note": "labels are machine-generated by YOLOE; they are not ground truth. The split is by recording, so val frames come from clips the model never trained on.",
+ "counts_note": "instances and frames are counted from the label files on disk, not accumulated during labelling: auto_label.py rewrites this file each run, so a second run over extra clips used to leave counts that described only that run. recounted 2026-12-06."
 }

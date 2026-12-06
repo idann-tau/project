@@ -283,7 +283,10 @@ def main():
     ap.add_argument("--stretch", action="store_true", help="resize without keeping aspect (worse; see --check)")
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--out", help="write the annotated image/video here")
-    ap.add_argument("--names", default="window,wardrobe,door,television")
+    # ids 0-3 are the same in the 4-class pico and the 5-class femto, which is
+    # why bed was appended rather than inserted: naming a 4-class model with
+    # this list is harmless, and an ONNX swap needs no other change.
+    ap.add_argument("--names", default="window,wardrobe,door,television,bed")
     a = ap.parse_args()
 
     net, wh = load(a.model)

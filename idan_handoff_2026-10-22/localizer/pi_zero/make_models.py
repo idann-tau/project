@@ -30,6 +30,12 @@ TINY = {  # name: (base yaml, [depth, width, max_channels], kpt_shape)
     "pico_det": ("yolo11.yaml", [0.33, 0.125, 256], None),
     "pico_pose": ("yolo11-pose.yaml", [0.33, 0.125, 256], [4, 3]),  # 4 corners per object
     "femto_det": ("yolo11.yaml", [0.33, 0.0625, 128], None),
+    # femto with corners. Added 6.12 after Elhar measured the real Zero W:
+    # trained pico_pose 160x96 = 0.83 s/frame, over the 0.5 s budget, while
+    # femto at the same size = 0.46 s. femto_det was already fast enough and
+    # was never usable - a box has no corners and cannot feed PnP - so this
+    # is the smallest design that can actually fly.
+    "femto_pose": ("yolo11-pose.yaml", [0.33, 0.0625, 128], [4, 3]),
 }
 
 def tiny():
