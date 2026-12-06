@@ -195,8 +195,14 @@ try:
                     "\n".join(lines) + "\n")
                 open(os.path.join(tmp, task, "images", split, stem + ".jpg"), "wb").write(b"x")
 
-    dst = TT.filter_classes(tmp, "pose", ["window", "wardrobe"])
-    final = TT.add_box_classes(tmp, dst, ["bed"], "pose")
+    # mirror what main() does: settle the final name first, build into it
+    final, done = TT.reuse_or_clear(tmp, "pose", ["window", "wardrobe"], ["bed"])
+    check("a dataset that was never built is not reported as reusable", not done)
+    TT.filter_classes(tmp, "pose", ["window", "wardrobe"], final)
+    final = TT.add_box_classes(tmp, final, ["bed"], "pose")
+    check("it is built under its final name, with no rename",
+          os.path.isdir(final) and not os.path.isdir(os.path.join(tmp, "pose_2cls")),
+          os.listdir(tmp))
 
     names = TT.read_yaml_names(final)
     check("the kept words keep their original ids", names[:2] == ["window", "wardrobe"], str(names))

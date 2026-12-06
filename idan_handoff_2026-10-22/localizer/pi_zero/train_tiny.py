@@ -181,7 +181,7 @@ def check_dataset(ds, subdir, kind=None):
     return not problems
 
 
-def filter_classes(ds, task, keep):
+def filter_classes(ds, task, keep, dst=None):
     """Write a copy of the dataset with only `keep`, renumbered from 0.
 
     Re-labelling to drop a class would mean another pass of YOLOE over every
@@ -202,7 +202,12 @@ def filter_classes(ds, task, keep):
     remap = {names.index(w): i for i, w in enumerate(new_names)}
 
     src = os.path.join(ds, task)
-    dst = os.path.join(ds, f"{task}_{len(new_names)}cls")
+    # The caller passes the FINAL directory name, including any box-only words
+    # still to be added. Building under one name and renaming afterwards is
+    # what WinError 5 is: Windows refuses to rename a directory while an
+    # indexer or a virus scanner still holds a handle on what was just written
+    # into it. Nothing needs the intermediate name, so there is no rename.
+    dst = dst or os.path.join(ds, f"{task}_{len(new_names)}cls")
     if os.path.isdir(dst):
         shutil.rmtree(dst)
     kept_img = dropped_img = kept_inst = 0
@@ -322,7 +327,6 @@ def add_box_classes(ds, dst, box_words, kind="pose"):
     Call this straight after filter_classes, on the copy it made - never on
     the dataset auto_label.py wrote, which this would mutate in place.
     """
-    import shutil
     man = read_manifest(ds)
     if not man:
         sys.exit("no manifest.json - cannot tell which class id is which word")
@@ -383,12 +387,7 @@ def add_box_classes(ds, dst, box_words, kind="pose"):
         y["kpt_shape"] = [4, 3]
         y["flip_idx"] = [1, 0, 3, 2]
 
-    # the folder is named after the class count, so it has to follow
-    final = os.path.join(ds, f"{kind}_{len(names)}cls")
-    if os.path.abspath(final) != os.path.abspath(dst):
-        if os.path.isdir(final):
-            shutil.rmtree(final)
-        os.rename(dst, final)
+    final = dst                      # already built under its final name
     y["path"] = os.path.abspath(final)
     with open(os.path.join(final, "data.yaml"), "w", encoding="utf-8") as fh:
         fh.write("# written by train_tiny.py --keep-classes/--box-classes\n")
@@ -467,9 +466,9 @@ def main():
                      "set already has every word as a box.")
         dst, done = reuse_or_clear(a.dataset, kind, keep, box)
         if not done:
-            dst = filter_classes(a.dataset, kind, keep)
+            filter_classes(a.dataset, kind, keep, dst)
             if box:
-                dst = add_box_classes(a.dataset, dst, box, kind)
+                add_box_classes(a.dataset, dst, box, kind)
             json.dump({"keep": keep, "box": box, "kind": kind},
                       open(os.path.join(dst, MARK), "w", encoding="utf-8"))
         subdir = os.path.basename(dst)
