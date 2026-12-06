@@ -74,6 +74,19 @@ python pi_zero/train_tiny.py --design pico_pose --epochs 120
 PnP שכבר אומת. `femto_det` מהיר יותר אבל נותן תיבה בלבד, ותיבה לא מספיקה
 לתנוחה.
 
+## 4א. להריץ את המודל המאומן — בלי ultralytics
+
+```
+python3 pi_zero/pi_infer.py --model pi_zero/models/pico_pose_trained_160x96.onnx --image f.jpg --out out.jpg
+python3 pi_zero/pi_infer.py --model pi_zero/models/pico_pose_trained_160x96.onnx --check pi_zero/dataset/pose_4cls
+```
+
+`pi_infer.py` מפענח את ה-ONNX עם numpy ו-OpenCV בלבד, כי ultralytics לא
+מתקין על Zero W — **זה הקובץ שרץ על ה-Pi.** ה-`--check` לא מודד את המודל, הוא
+מודד שהפענוח כאן קורא אותו נכון, על ידי השוואת הפינות לתוויות. באג פענוח נראה
+שם כשגיאת פינות של עשרות פיקסלים בזמן שכל תיבה על המסך נראית סבירה — בדיוק
+התקלה שאחרת מגיעה ל-PnP כתנוחה שגויה בשקט.
+
 ## 5. ואז — ורק אז — שתי המדידות שבאמת קובעות
 
 ```

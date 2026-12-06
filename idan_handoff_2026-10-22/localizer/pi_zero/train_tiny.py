@@ -49,13 +49,35 @@ def read_manifest(ds):
     return json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else None
 
 
-def check_dataset(ds, task):
-    """Read the dataset and say what is in it. No model, no ultralytics."""
-    root = os.path.join(ds, task)
+def read_yaml_names(root):
+    """names: {0: window, ...} out of a data.yaml, without needing pyyaml."""
+    p = os.path.join(root, "data.yaml")
+    if not os.path.isfile(p):
+        return None
+    for ln in open(p, encoding="utf-8"):
+        if ln.startswith("names:"):
+            try:
+                d = json.loads(ln.split(":", 1)[1].strip())
+                return [d[k] for k in sorted(d, key=lambda x: int(x))]
+            except Exception:
+                return None
+    return None
+
+
+def check_dataset(ds, subdir, kind=None):
+    """Read the dataset and say what is in it. No model, no ultralytics.
+
+    `subdir` is the folder (pose, detect, pose_4cls...), `kind` is what it
+    IS (pose or detect). They are not the same once --keep-classes has
+    written a filtered copy, and conflating them made this report call every
+    perfectly good keypoint line malformed.
+    """
+    root = os.path.join(ds, subdir)
+    kind = kind or ("pose" if "pose" in subdir else "detect")
     if not os.path.isdir(root):
         sys.exit(f"{root} does not exist - run auto_label.py first")
     problems, totals = [], {}
-    kpt = 4 if task == "pose" else 0
+    kpt = 4 if kind == "pose" else 0
     for split in ("train", "val"):
         imd = os.path.join(root, "images", split)
         lbd = os.path.join(root, "labels", split)
@@ -91,9 +113,14 @@ def check_dataset(ds, task):
         if not imgs:
             problems.append(f"{split}: no images at all")
 
+    # the FILTERED copy's own data.yaml is the truth about its classes;
+    # the manifest still describes the full 8-word set it came from, and is
+    # read unconditionally because the provenance lines below want it either way
     man = read_manifest(ds)
-    names = man["classes"] if man else [str(i) for i in range(8)]
-    print(f"\ndataset: {root}   task={task}")
+    names = read_yaml_names(root)
+    if names is None:
+        names = man["classes"] if man else [str(i) for i in range(8)]
+    print(f"\ndataset: {root}   kind={kind}   {len(names)} classes")
     for split in ("train", "val"):
         t = totals[split]
         print(f"  {split:5s}  {t['images']:5d} images  {t['instances']:6d} instances"
@@ -123,6 +150,73 @@ def check_dataset(ds, task):
     else:
         print("\n  no structural problems found")
     return not problems
+
+
+def filter_classes(ds, task, keep):
+    """Write a copy of the dataset with only `keep`, renumbered from 0.
+
+    Re-labelling to drop a class would mean another pass of YOLOE over every
+    recording. The labels are already on disk, so the subset is a text edit:
+    read, drop, renumber, and drop any image left with nothing on it. Fewer
+    classes means a smaller head and a faster net, which is the whole point
+    of the exercise.
+    """
+    import shutil
+    man = read_manifest(ds)
+    names = man["classes"] if man else None
+    if names is None:
+        sys.exit("no manifest.json - cannot tell which class id is which word")
+    unknown = [w for w in keep if w not in names]
+    if unknown:
+        sys.exit(f"not in this dataset: {', '.join(unknown)}\n  have: {', '.join(names)}")
+    new_names = [w for w in names if w in keep]          # keep the original order
+    remap = {names.index(w): i for i, w in enumerate(new_names)}
+
+    src = os.path.join(ds, task)
+    dst = os.path.join(ds, f"{task}_{len(new_names)}cls")
+    if os.path.isdir(dst):
+        shutil.rmtree(dst)
+    kept_img = dropped_img = kept_inst = 0
+    for split in ("train", "val"):
+        os.makedirs(os.path.join(dst, "images", split), exist_ok=True)
+        os.makedirs(os.path.join(dst, "labels", split), exist_ok=True)
+        lbd = os.path.join(src, "labels", split)
+        for f in sorted(os.listdir(lbd)):
+            out = []
+            for ln in open(os.path.join(lbd, f), encoding="utf-8"):
+                p_ = ln.split()
+                if p_ and int(p_[0]) in remap:
+                    out.append(" ".join([str(remap[int(p_[0])])] + p_[1:]))
+            stem = os.path.splitext(f)[0]
+            img = os.path.join(src, "images", split, stem + ".jpg")
+            if not out:
+                dropped_img += 1
+                continue
+            kept_img += 1
+            kept_inst += len(out)
+            # hard-link rather than copy: the same bytes, one directory entry
+            # more. 800 small copies is slow and doubles the disk for nothing.
+            link = os.path.join(dst, "images", split, stem + ".jpg")
+            try:
+                os.link(img, link)
+            except (OSError, AttributeError):
+                shutil.copy(img, link)        # different volume, or no link support
+            with open(os.path.join(dst, "labels", split, f), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(out) + "\n")
+
+    y = {"path": os.path.abspath(dst), "train": "images/train", "val": "images/val",
+         "nc": len(new_names), "names": {i: n for i, n in enumerate(new_names)}}
+    if task == "pose":
+        y["kpt_shape"] = [4, 3]
+        y["flip_idx"] = [1, 0, 3, 2]
+    with open(os.path.join(dst, "data.yaml"), "w", encoding="utf-8") as fh:
+        fh.write("# written by train_tiny.py --keep-classes\n")
+        for k, v in y.items():
+            fh.write(f"{k}: {json.dumps(v) if isinstance(v, (dict, list)) else v}\n")
+    print(f"\n  {len(new_names)} classes: {', '.join(new_names)}")
+    print(f"  {kept_img} images kept, {dropped_img} dropped (nothing left on them), "
+          f"{kept_inst} instances -> {dst}")
+    return dst
 
 
 # ───────────────────────────── training ────────────────────────────────────
@@ -157,23 +251,34 @@ def main():
     ap.add_argument("--size", default="160x96", help="WxH, as in make_models.py")
     ap.add_argument("--epochs", type=int, default=120)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--keep-classes", default=None,
+                    help="train on a subset, e.g. \"window,television,door,wardrobe\". "
+                         "Filters the labels already on disk - no re-labelling")
     ap.add_argument("--check", action="store_true", help="inspect the dataset and stop")
     ap.add_argument("--out", default=os.path.join(HERE, "models"))
     a = ap.parse_args()
 
-    task = "pose" if a.design.endswith("_pose") else "detect"
+    # TWO different things, and mixing them up has now broken this three
+    # times: `kind` is what ultralytics calls the task (pose / detect), and
+    # `subdir` is the folder the data sits in, which --keep-classes renames
+    # to things like pose_4cls. Never pass subdir to ultralytics.
+    kind = "pose" if a.design.endswith("_pose") else "detect"
+    subdir = kind
+    if a.keep_classes:
+        keep = [w.strip() for w in a.keep_classes.split(",") if w.strip()]
+        subdir = os.path.basename(filter_classes(a.dataset, kind, keep))
     if a.check:
-        sys.exit(0 if check_dataset(a.dataset, task) else 1)
-    check_dataset(a.dataset, task)
+        sys.exit(0 if check_dataset(a.dataset, subdir, kind) else 1)
+    check_dataset(a.dataset, subdir, kind)
 
     w, h = (int(v) for v in a.size.lower().split("x"))
     work = os.path.join(HERE, "_work")
     cfg, is_pose = build_cfg(a.design, work)
 
     from ultralytics import YOLO
-    model = YOLO(cfg, task=task)
-    data = os.path.join(a.dataset, task, "data.yaml")
-    print(f"\ntraining {a.design} ({task}) at {w}x{h} for {a.epochs} epochs on {data}")
+    model = YOLO(cfg, task=kind)
+    data = os.path.join(a.dataset, subdir, "data.yaml")
+    print(f"\ntraining {a.design} ({kind}) at {w}x{h} for {a.epochs} epochs on {data}")
     model.train(
         data=data, epochs=a.epochs, imgsz=max(w, h), rect=True, batch=a.batch,
         project=os.path.join(HERE, "runs"), name=f"{a.design}_{w}x{h}", exist_ok=True,

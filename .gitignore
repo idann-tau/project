@@ -132,9 +132,25 @@ idan_handoff_2026-10-14/
 **/code/_export_*/
 
 # Pi Zero test models are rebuilt with pi_zero/make_models.py
-**/pi_zero/models/
+**/pi_zero/models/*
 **/pi_zero/_work/
 
 # git bundles exchanged by hand - the commits inside them are what matters,
 # and they are already in the history once merged
 *.bundle
+
+# ── the tiny-model work (pi_zero/) ─────────────────────────────────────────
+# The auto-labelled dataset is ~10,500 images and is REBUILDABLE in one
+# command from the recordings, so it stays out. Its manifest does not: that
+# is the record of which model labelled what, at which settings.
+**/pi_zero/dataset/*
+!**/pi_zero/dataset/manifest.json
+# Training scratch.
+**/pi_zero/runs/*/weights/last.pt
+**/pi_zero/_work/
+# ...but a TRAINED model is a deliverable, not a build artefact. The rule
+# further up ignores pi_zero/models/ because make_models.py regenerates
+# those; ours cannot be regenerated without the dataset, so it travels with
+# the code. Note both rules end in /* - git does not descend into an
+# excluded directory, so a "!" rule inside one would never fire.
+!**/pi_zero/models/*_trained_*.onnx

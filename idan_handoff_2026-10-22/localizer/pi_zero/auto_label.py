@@ -64,6 +64,21 @@ CLASSES = list(YR.WORDS)                      # the 8 words, in a fixed order
 CLASS_ID = {w: i for i, w in enumerate(CLASSES)}
 
 
+def set_classes(keep):
+    """Narrow the label set, and renumber from 0.
+
+    Fewer classes is not only a cleaner dataset: it is fewer output channels,
+    a smaller head and a faster net on the Pi, which is the whole point. A
+    word with no examples cannot be learnt and only makes the metrics worse.
+    """
+    global CLASSES, CLASS_ID
+    unknown = [w for w in keep if w not in YR.WORDS]
+    if unknown:
+        sys.exit(f"not room words: {', '.join(unknown)}\n  have: {', '.join(YR.WORDS)}")
+    CLASSES = [w for w in YR.WORDS if w in keep]     # keep the canonical order
+    CLASS_ID = {w: i for i, w in enumerate(CLASSES)}
+
+
 # ───────────────────────────── labels ──────────────────────────────────────
 
 def order_corners(q):
@@ -170,6 +185,9 @@ def main():
                     help="fraction of RECORDINGS (not frames) held out")
     ap.add_argument("--max-per-clip", type=int, default=400)
     ap.add_argument("--limit", type=int, default=0, help="stop after N kept frames (a dry run)")
+    ap.add_argument("--keep-classes", default=None,
+                    help="comma-separated words to keep, e.g. "
+                         "\"window,door,television,wardrobe\". Default: all 8")
     ap.add_argument("--allow-suspect", action="store_true",
                     help="label anyway, even files that look like annotated renders")
     ap.add_argument("--count-only", action="store_true",
@@ -177,6 +195,10 @@ def main():
                          "would contribute. Useful before installing anything, and the "
                          "only part of this that runs without ultralytics")
     a = ap.parse_args()
+
+    if a.keep_classes:
+        set_classes([w.strip() for w in a.keep_classes.split(",") if w.strip()])
+        print(f"labelling {len(CLASSES)} of {len(YR.WORDS)} words: {', '.join(CLASSES)}")
 
     files = []
     for g in a.sources:
