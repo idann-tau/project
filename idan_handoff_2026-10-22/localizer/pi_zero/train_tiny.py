@@ -403,10 +403,40 @@ def add_box_classes(ds, dst, box_words, kind="pose"):
 
 # ───────────────────────────── training ────────────────────────────────────
 
+def require_ultralytics():
+    """Fail loudly on the wrong interpreter, before an hour of training.
+
+    This machine has more than one Python, and `python3` is not the one with
+    the current ultralytics - it resolves to a 3.7 carrying 8.0.x, which
+    predates YOLOE and the pose training path we rely on. An old version does
+    not always refuse: it can train something, slightly differently, and the
+    only sign is a worse number nobody can explain. So the version is checked
+    here, and the message names the interpreter that is actually running.
+    """
+    try:
+        import ultralytics
+    except ImportError:
+        sys.exit(f"no ultralytics for {sys.executable}\n"
+                 f"  install it there:  \"{sys.executable}\" -m pip install -U ultralytics")
+    v = getattr(ultralytics, "__version__", "0")
+    parts = []
+    for p in str(v).split(".")[:2]:
+        parts.append(int("".join(c for c in p if c.isdigit()) or 0))
+    if parts < [8, 3]:
+        sys.exit(
+            f"ultralytics {v} is too old for this (need >= 8.3)\n"
+            f"  interpreter: {sys.executable}  (python {sys.version.split()[0]})\n"
+            f"  on this machine `python3` is an older install than `python` - try:\n"
+            f"      python pi_zero/train_tiny.py ...   (the same arguments)\n"
+            f"  or upgrade this one: \"{sys.executable}\" -m pip install -U ultralytics")
+    print(f"  ultralytics {v} on python {sys.version.split()[0]}")
+    return ultralytics
+
+
 def build_cfg(design, work):
     """The same design table make_models.py uses - imported, not copied."""
     import yaml
-    import ultralytics
+    ultralytics = require_ultralytics()
     sys.path.insert(0, HERE)
     from make_models import TINY
     if design not in TINY:

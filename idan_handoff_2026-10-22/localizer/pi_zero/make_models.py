@@ -9,16 +9,28 @@ make_models.py - (on the PC) build the ONNX files the Pi tests read.
    femto / pico / pico_pose / nano, at 160x96 and 224x128
 Needs ultralytics (PC only). ONNX opset 12 so OpenCV's dnn can read it.
 """
-import os, shutil, yaml
-from ultralytics import YOLO, YOLOE
-import ultralytics
+import os, shutil
 
+# ultralytics is imported INSIDE the functions that need it, not here. The
+# TINY table below is the one definition of what "femto" means and train_tiny.py
+# imports this module purely to read it - so importing it must not require
+# ultralytics at all, let alone a version new enough to have YOLOE. It did,
+# and on a machine where `python3` is an older interpreter with an older
+# ultralytics the training run died on `from ultralytics import YOLOE` while
+# building a dictionary.
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "models"); os.makedirs(OUT, exist_ok=True)
-CFG = os.path.join(os.path.dirname(ultralytics.__file__), "cfg", "models", "11")
-WORK = os.path.join(HERE, "_work"); os.makedirs(WORK, exist_ok=True)
+OUT = os.path.join(HERE, "models")
+WORK = os.path.join(HERE, "_work")
+
+
+def cfg_dir():
+    import ultralytics
+    return os.path.join(os.path.dirname(ultralytics.__file__), "cfg", "models", "11")
+
 
 def room():
+    from ultralytics import YOLOE
+    os.makedirs(OUT, exist_ok=True); os.makedirs(WORK, exist_ok=True)
     src = os.path.join(HERE, "..", "code", "yoloe_room.pt")
     for sz in (256, 320, 416):
         tmp = os.path.join(WORK, f"room{sz}.pt"); shutil.copy(src, tmp)
@@ -39,8 +51,12 @@ TINY = {  # name: (base yaml, [depth, width, max_channels], kpt_shape)
 }
 
 def tiny():
+    import yaml
+    from ultralytics import YOLO
+    os.makedirs(OUT, exist_ok=True); os.makedirs(WORK, exist_ok=True)
+    cfg_root = cfg_dir()
     for name, (base, scale, kpt) in TINY.items():
-        d = yaml.safe_load(open(os.path.join(CFG, base)))
+        d = yaml.safe_load(open(os.path.join(cfg_root, base)))
         d["nc"] = 8; d["scales"] = {"x": scale}
         if kpt:
             d["kpt_shape"] = kpt
