@@ -1,5 +1,11 @@
 # Raspberry Pi Zero W - what we measured (03-04.12.2026)
 
+> **Update 7.12 — this page is the original speed survey; its tiny-model table
+> is an ESTIMATE and has since been measured.** A trained model now exists:
+> `models/femto_pose_trained_160x96.onnx`. Start from **`README_FOR_ELHAR.md`**
+> (results, what to run, what not to trust), or **`CLAUDE_HANDOUT.md`** for an
+> assistant. `pi_infer.py` is what runs the model without ultralytics.
+
 The supervisor's requirement: everything runs on a **Raspberry Pi Zero W**
 (1 GHz single-core ARM11, ARMv6 32-bit, 512 MB). PyTorch/Ultralytics do not
 install on it, so models run through OpenCV's dnn (apt `python3-opencv`).

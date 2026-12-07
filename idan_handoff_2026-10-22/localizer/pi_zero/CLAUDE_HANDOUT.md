@@ -40,18 +40,25 @@ size. Treat it as an upper bound, not an estimate.
   ultralytics installed.
 - `pi_infer.py` — **decodes the trained ONNX with numpy + cv2 only.** This is
   the only way to use the model on the Zero; ultralytics does not install there.
+- `models/femto_pose_trained_160x96.onnx` — 763 KB, 152,335 params. **The one
+  to use**: it is the only trained model inside the Pi's time budget.
 - `models/pico_pose_trained_160x96.onnx` — 1.3 MB, 297,608 params, 0.1 GFLOPs.
-- `dataset/manifest.json`, `runs/pico_pose_160x96/results.csv`.
+  More accurate, but 0.83 s/frame on the Zero against a 0.5 s budget. Kept as
+  the accuracy reference, not as a candidate to fly.
+- `dataset/manifest.json`, `runs/*/results.csv`.
 - `dataset/` images are **deliberately not in git** (10,528 files, rebuildable
   in one command).
 
-## The trained model, precisely
+## The class list, and why it is short
 
-Input 160×96. Classes, in this order and no others:
-`0 window, 1 wardrobe, 2 door, 3 television`.
+Both models take 160×96. pico has four classes, femto five:
+`0 window, 1 wardrobe, 2 door, 3 television`, and in femto `4 bed`. The first
+four ids mean the same thing in both, which is what makes an ONNX swap a
+drop-in. (Scroll down for femto's measured results; this section is about
+where the class list came from.)
 
-It knows nothing about bed, nightstand, headboard or picture frame. Not a
-choice: YOLOE returns masks, `auto_label` converts a mask to a quadrilateral
+Neither knows anything about nightstand, headboard or picture frame, and pico
+does not know the bed either. Not a choice: YOLOE returns masks, `auto_label` converts a mask to a quadrilateral
 only when it really is one, and those four produced **zero** usable
 quadrilaterals. They exist in `dataset/detect/` as boxes only, and a box cannot
 give a pose.
