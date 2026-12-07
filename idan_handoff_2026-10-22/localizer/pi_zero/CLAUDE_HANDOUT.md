@@ -110,13 +110,57 @@ a mismatched pairing yields a confident, wrong PnP. Start any PnP work from
 class of bug that already cost us on aspect-ratio rectangle naming: 26 of 26
 face pairs were ambiguous, and `poster` vs `poster2` differ by 0.0057.
 
-## The femto run: what is prepared, and the one command left
+## femto_pose is trained (7.12) — what it is worth
 
-Everything except the training itself is in the repo. The training is **not**
-done, for a boring reason worth stating so nobody re-litigates it: the
-environment Idan's assistant runs in has no network route to PyPI or to
-download.pytorch.org, so torch cannot be installed there. It has to run on
-Idan's Windows machine, which already has ultralytics 8.4.228.
+`models/femto_pose_trained_160x96.onnx`, 763 KB, opset 12, 152,335 params,
+output `(1, 21, 315)` — 5 classes. **ids 0–3 are unchanged**, bed is 4, so an
+ONNX swap is a drop-in; `pi_infer.py` reads the class count off the tensor.
+179 epochs, best at 119, 2.18 h.
+
+| class | val inst | P | R | mAP50 | pose mAP50 | pose mAP50-95 |
+|---|---|---|---|---|---|---|
+| window | 254 | 0.685 | 0.839 | 0.856 | 0.858 | 0.777 |
+| television | 127 | 0.640 | 0.671 | 0.547 | 0.581 | 0.367 |
+| bed | 429 | 0.652 | 0.786 | 0.800 | 0 (by design) | 0 |
+| wardrobe | 29 | 1.000 | 0.000 | 0.055 | 0.120 | 0.067 |
+| door | 13 | 0.080 | 0.077 | 0.037 | 0.037 | 0.029 |
+| all | 852 | 0.611 | 0.474 | 0.459 | 0.319 | 0.248 |
+
+**Ignore class ids 1 and 2.** wardrobe at precision 1.0 / recall 0.0 means it
+is essentially never predicted; door is noise on 13 instances. Idan was told
+door could be dropped if it did not improve, and it did not — but dropping a
+class at inference is free, so the model ships as trained rather than costing
+another 2.2 h. Retraining on window + television + bed alone would free
+capacity and probably help window; it is the obvious next training run.
+
+**The bed behaved exactly as the v=0 design intends:** box mAP50 0.800, pose
+mAP50 exactly zero. It is a landmark, never a PnP correspondence.
+
+Against pico on the identical 254 windows, through the same decoder:
+
+| model | conf | windows found | median corner error |
+|---|---|---|---|
+| pico | 0.50 | 72% | 29.9 px (2.5 px of the 160 input) |
+| femto | 0.50 | 52% | 36.2 px (3.0) |
+| femto | 0.25 | 72% | 39.5 px (3.3) |
+
+Neither invented a window. At conf 0.25 femto matches pico's recall and pays
+32% in corner precision — the operating point to start from.
+
+**Two cautions that matter more than the table.** First, nobody has yet
+measured what a 30 px corner error is worth in centimetres against the 6.2 cm
+laser figure; the estimate is 7–10 cm and it is an estimate, not a result.
+Second, every number here comes from clips of **Idan's** room. Elhar's room,
+and Elhar's window, are different. These say the small net imitates YOLOE on
+one room — not that it will fire in another. A model that finds nothing in a
+new room is a training-set problem, not necessarily a bug.
+
+## What was prepared before training, and the command that ran
+
+It ran on Idan's Windows machine (ultralytics 8.4.228, python 3.11, CPU).
+Note for anyone re-running it there: that machine's `python3` is a 3.7 with
+ultralytics 8.0.x, and the current one is under `python`. train_tiny.py now
+checks the version before building anything rather than failing an hour in.
 
 ```
 python3 pi_zero/train_tiny.py --design femto_pose --size 160x96 \
@@ -126,7 +170,8 @@ python3 pi_zero/train_tiny.py --design femto_pose --size 160x96 \
 
 `--epochs 300 --patience 60` because pico stopped at 86 of 120 with patience
 30, and a smaller network plateaus later — raising only `--epochs` would have
-changed nothing.
+changed nothing. It stopped at 179, best at 119, so the larger patience was
+the part that mattered.
 
 **`--box-classes bed` is new and is the interesting part.** YOLOE sees the bed
 in 1,357 training instances, but its mask is never a quadrilateral, so
