@@ -448,7 +448,9 @@ def main():
             # Raspberry Pi: the phone sends a scaled-down picture; the camera's
             # place on the screen (--video-rect, full-screen pixels) scales with it
             import pi_phone as PP
-            phone = PP.PiPhone(find_repo(a.repo), a.device, max_size=a.max_size, max_fps=a.max_fps)
+            # only the scrcpy server jar is needed from that folder (not the library)
+            repo = a.repo if os.path.isdir(a.repo) else os.path.join(ROOT, a.repo)
+            phone = PP.PiPhone(repo, a.device, max_size=a.max_size, max_fps=a.max_fps)
             phone.wait_first()
             rect = tuple(int(round(v * phone.scale)) for v in a.video_rect)
         K, use, _s = derive_K(base, rect, (0.0, 0.12, 0.10, 0.02))
