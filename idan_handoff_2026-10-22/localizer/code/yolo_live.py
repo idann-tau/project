@@ -65,9 +65,29 @@ class Runner:
         self.box = None                  # blackbox.BlackBox: every answer kept for afterwards
         self.mode = ""
         self.n_net = self.n_follow = self.n_pred = 0
+        self.level = None                # gimbal pitch (deg): fit x, y, z, heading only (level_pose.py)
+        self.prefer_position = False     # name a window by the last position before the gyro heading
+        self.max_follow_turn = 8.0       # deg: turned more than this since the last fix -> do not follow
         threading.Thread(target=self._run, daemon=True).start()
 
+    def _level(self, s):
+        """Re-fit an answer with the camera level (pitch = self.level, roll 0)."""
+        if s is None or self.level is None or "qi" not in s or "Pw" not in s:
+            return s
+        import level_pose as LV
+        out = LV.solve_level(s["qi"], s["Pw"], self.K, self.dist, s["C"], s["yaw"], pitch=self.level)
+        if out is None or out[3] > 8.0:
+            return s
+        C, R, yaw, rms = out
+        if not YP.plausible(R, C, self.room):
+            return s
+        return dict(s, C=C, R=R, yaw=yaw, pitch=float(self.level), px=rms, level=True)
+
     def _tiny(self, f):
+        dets, s = self._tiny_raw(f)
+        return dets, self._level(s)
+
+    def _tiny_raw(self, f):
         """tiny_track.py's rule, live: sharpen the last corners on this frame;
         only if that gives no position, run the network. Windows cut by the
         frame edge are not used (40-110 cm with the tiny model, 9 cm whole)."""
@@ -77,7 +97,15 @@ class Runner:
             return [(w, cf, x1, y1, x2, y2, CR.refine(f, YP.order_image(q)) if q is not None else None)
                     for (w, cf, x1, y1, x2, y2, q) in dets]
         s = None
-        if self.follow is not None and self.last_C is not None and self.followed < self.max_follow:
+        turning = False
+        if callable(self.rot) and self.last_R is not None:
+            Rn = self.rot()
+            if Rn is not None:
+                ang = math.degrees(math.acos(max(-1.0, min(1.0, (np.trace(Rn @ self.last_R.T) - 1) / 2))))
+                turning = ang > self.max_follow_turn
+        # 09.12 18:25: while turning, followed corners slid off the window onto the bare
+        # wall (a false position at 40 s that then misled the gyro naming)
+        if self.follow is not None and self.last_C is not None and self.followed < self.max_follow and not turning:
             dets = sharpen(self.follow)
             s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H, self.last_C, self.last_R)
             if s is not None and (s.get("partial") or np.linalg.norm(s["C"] - self.last_C) > 0.4):
@@ -105,6 +133,8 @@ class Runner:
         self.mode = "network"
         dets = sharpen(self.m.detect(f))
         h = self.hint() if callable(self.hint) else None
+        if self.prefer_position and self.last_C is not None:
+            h = None        # turning in place: the place is known; the heading may have drifted
         if h is None and self.last_C is None:
             h = self.start_yaw
         s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H,

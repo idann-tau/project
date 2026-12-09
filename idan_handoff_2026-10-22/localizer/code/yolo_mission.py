@@ -102,6 +102,7 @@ class Mission:
         self.wab_n = 0                       # positions taken from the window above the bed so far
         self.n_pos = 0                       # positions accepted so far
         self.pulse_s = 0.6                   # tiny model: one forward push, then wait for fresh positions
+        self.land_x = 1.35                   # set from the room model's bed in main()
         self.latency = 1.8                   # s from a picture to its position, plus margin (Pi Zero)
         self.scan = []
         self.cmd = (0.0, 0.0, 0.0)
@@ -316,16 +317,18 @@ class Mission:
         if C0 is None:
             print("  [fly] no position before going forward - turning instead")
             return True
-        goal = max(1.0, min(BED_X, C0[0] - self.dist))
-        print(f"  [fly] forward toward the window in pushes of {self.pulse_s:.1f} s: x {C0[0]:.2f} -> {goal:.2f}")
-        pushes, last_x, stuck = 0, C0[0], 0
+        # the goal comes from the ROOM MODEL: a point well on the bed (09.12 18:25 it
+        # stopped at x 2.3 - the bed's edge - when the window went out of the picture)
+        goal = self.land_x
+        print(f"  [fly] forward to x {goal:.2f} (on the bed, from the room model) in pushes of "
+              f"{self.pulse_s:.1f} s: from x {C0[0]:.2f}")
+        pushes, last_x, stuck, blind, meas = 0, C0[0], 0, 0, (C0[0], 0)
         C = C0
         while self.alive("GO"):
             if C[0] <= goal + 0.05:
-                print(f"  [fly] over the bed: x {C[0]:.2f}")
+                print(f"  [fly] over the bed: x {C[0]:.2f}" + (" (by push length)" if blind else ""))
                 return True
-            # never more than the planned metre (+10 cm), measured from the start
-            if C0[0] - C[0] >= self.dist + 0.1 or pushes >= int(math.ceil(self.dist / 0.15)) + 2:
+            if C0[0] - C[0] >= (C0[0] - goal) + 0.3 or pushes >= 14:
                 print(f"  [fly] {C0[0] - C[0]:.2f} m in {pushes} pushes - enough, stopping at x {C[0]:.2f}")
                 return True
             self.msg = f"forward push {pushes + 1}: x {C[0]:.2f} -> {goal:.2f} (stick {self.speed:.2f})"
@@ -337,7 +340,7 @@ class Mission:
             with self.lock:
                 n0 = self.n_pos
             t0 = time.time()
-            while self.alive("GO") and time.time() - t0 < 4.0:
+            while self.alive("GO") and time.time() - t0 < (4.0 if blind == 0 else 2.0):
                 with self.lock:
                     fresh = self.n_pos - n0
                 # a position arrives ~1.2 s after its picture was taken: only answers
@@ -348,12 +351,25 @@ class Mission:
             if not self.alive("GO"):
                 break
             if fresh < 2:
-                print(f"  [fly] no fresh position after push {pushes} - stopping here")
-                return True
+                # the window left the picture (too close / too low): go on by what one push
+                # MEASURED so far, a few pushes at most - not by a guess
+                # metres per push = all measured travel / all measured pushes (a single
+                # push's reading lags: one reads 0, the next two pushes' worth)
+                step = (C0[0] - meas[0]) / meas[1] if meas[1] > 0 and C0[0] - meas[0] > 0.05 else None
+                if blind >= 6 or step is None:
+                    print(f"  [fly] no position after push {pushes} - stopping at about x {C[0]:.2f}")
+                    return True
+                blind += 1
+                C = C.copy(); C[0] -= step
+                print(f"  [fly] no position after push {pushes}: by the measured {step:.2f} m per push, x ~{C[0]:.2f}")
+                last_x = C[0]
+                continue
             C = self.pos(self.age)
             if C is None:
                 return True
             moved = last_x - C[0]
+            if blind == 0:
+                meas = (C[0], pushes)
             print(f"  [fly] push {pushes}: x {last_x:.2f} -> {C[0]:.2f} ({moved:+.2f} m)")
             if moved < 0.03:
                 stuck += 1
@@ -531,6 +547,8 @@ def main():
                     help="live view in a browser on the PC: http://<pi-address>:PORT (one picture a second)")
     ap.add_argument("--speed", type=float, default=0.3, help="forward stick (grows to 0.5 if not moving)")
     ap.add_argument("--vmax", type=float, default=0.45, help="tiny model: brake above this speed (m/s)")
+    ap.add_argument("--gimbal-pitch", type=float, default=0.0,
+                    help="--pi-phone: the camera's pitch (deg) - positions are fitted with it fixed")
     ap.add_argument("--turn-stick", type=float, default=0.4, help="tiny model: turn stick in each turning step")
     ap.add_argument("--up-to", type=float, default=1.25, help="climb until the YOLO height is this (m)")
     ap.add_argument("--up-s", type=float, default=3.0, help="... or this many seconds of pressing up in all")
@@ -611,6 +629,15 @@ def main():
         # moves are firmer (09.12: "more decisive sticks")
         pilot.age, pilot.vmax = 2.0, a.vmax
         pilot.turn_stick, pilot.turn_push, pilot.turn_pause = a.turn_stick, 0.4, 0.4
+        if a.pi_phone:
+            run.level = a.gimbal_pitch          # the Neo's gimbal holds the camera level (level_pose.py)
+        run.prefer_position = True              # turning in place: name the window by the place
+        run.forget_s = 30.0
+        bed = next((o for o in room_json.get("objects", []) if o.get("name") == "bed" and "at_m" in o), None)
+        if bed is not None:
+            x0, sx = float(bed["at_m"][0]), float(bed["size_m"][0])
+            pilot.land_x = round(x0 + 0.65 * sx, 2)      # well on the bed, away from the headboard end
+        print(f"  landing target from the room model: x {pilot.land_x:.2f} (bed)")
     run.hint = head.yaw                             # the gyro tells the two windows apart
     run.rot = head.R                                # tiny model: where the window must be after a turn
     LZ.HOOKS["key"] = pilot.on_key                  # keys typed in the terminal (Windows)
