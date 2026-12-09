@@ -60,8 +60,9 @@ def _meet(a, b):
     return p1 + t[0] * d1
 
 
-def refine(frame, quad, band_frac=0.15, min_band=6, max_shift=0.12, dark_inside=False):
-    """quad: 4x2 corners in screen order (TL, TR, BR, BL). Returns 4x2 (refined where possible)."""
+def refine(frame, quad, band_frac=0.15, min_band=6, max_shift=0.12, dark_inside=False, report=False):
+    """quad: 4x2 corners in screen order (TL, TR, BR, BL). Returns 4x2 (refined where possible).
+    report=True: also how many of the 4 corners were actually found on image edges."""
     q = np.asarray(quad, float).reshape(4, 2)
     g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
     x0, y0 = np.floor(q.min(0)).astype(int) - 40
@@ -78,6 +79,7 @@ def refine(frame, quad, band_frac=0.15, min_band=6, max_shift=0.12, dark_inside=
     band = max(min_band, int(band_frac * size))
     sides = [_fit_side(roi, gx, gy, mag, qq[i], qq[(i + 1) % 4], band, thr, dark_inside) for i in range(4)]
     out = q.copy()
+    found = 0
     for i in range(4):                                # corner i is between side i-1 and side i
         a, b = sides[(i - 1) % 4], sides[i]
         if a is None or b is None:
@@ -88,4 +90,5 @@ def refine(frame, quad, band_frac=0.15, min_band=6, max_shift=0.12, dark_inside=
         c = c + [x0, y0]
         if np.linalg.norm(c - q[i]) < max_shift * size + band:   # do not wander off to another object
             out[i] = c
-    return out
+            found += 1
+    return (out, found) if report else out

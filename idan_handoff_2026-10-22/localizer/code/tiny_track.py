@@ -48,7 +48,7 @@ def predict_quads(R, C, K, dist, cat, room, W, H, margin=15):
 
 
 def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_yaw=180.0, gyro=None,
-        whole_only=False, video_out=None, use_gyro_predict=False, hold_s=3.0):
+        whole_only=False, video_out=None, use_gyro_predict=False, hold_s=3.0, use_context=False):
     """gyro: {frame: yaw} standing in for the mission's visual gyro (e.g. the line
     tracker's yaw). Without it, the last known yaw is used - a gyro that never turns."""
     z = np.load(calib)
@@ -61,7 +61,9 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
     import localize as LZ, detect_rects as D
     Ks = D.scale_K(K, (W, H), (W // 4, H // 4))
     small_prev, acc, acc_fix, R_fix = None, np.eye(3), None, None
-    n_pred = 0
+    n_pred = n_ctx = 0
+    ctx_rows = []
+    import context_loc as CTX
     held = []          # (frame, seconds since the fix, C held, gyro yaw) - what the mission could fly on
     rows, n, n_nn, n_track, n_seen = [], 0, 0, 0, 0
     last_C = last_R = None; last_dets = None; last_yaw = start_yaw; tracked = 0; last_n = -10 ** 9
@@ -107,6 +109,15 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
                     s, last_dets, tracked = s2, d, 1
                     n_pred += 1
                     break
+        # 1c. the room says what must be in view: picture, wardrobe, door, TV, windows
+        if s is None and use_context and last_C is not None and R_fix is not None:
+            R_pred = acc @ acc_fix.T @ R_fix
+            s2 = CTX.relocalize(f, R_pred, last_C, K, dist, cat, room, W, H)
+            if s2 is not None:
+                s, tracked, n_ctx = s2, 1, n_ctx + 1
+                last_dets = [("window", 1.0, *q.min(0), *q.max(0), q) for q, nm in
+                             zip(s2["quads"], s2["obj"].split("+")) if nm.startswith("window")] or None
+                ctx_rows.append(n)
         # 2. the network
         if s is None:
             n_nn += 1; tracked = 0
@@ -126,12 +137,15 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
             if vw is None:
                 vw = cv2.VideoWriter(video_out, cv2.VideoWriter_fourcc(*"mp4v"), 30 / every, (f.shape[1], f.shape[0]))
             followed = s is not None and tracked > 0
+            if s is not None and s.get("context"):
+                for q in s["quads"]:
+                    cv2.polylines(f, [q.astype(np.int32)], True, (255, 0, 255), 3)
             vis = f.copy()
             for d in (last_dets or []):
                 if d[6] is not None:
                     cv2.polylines(vis, [YP.order_image(d[6]).astype(np.int32)], True,
                                   (0, 255, 255) if followed else (0, 255, 0), 3)
-            txt = (f"{'FOLLOW ' if followed else 'NETWORK'}  x {s['C'][0]:.2f}  y {s['C'][1]:.2f}  z {s['C'][2]:.2f}"
+            txt = (f"{'CONTEXT' if s is not None and s.get('context') else 'FOLLOW ' if followed else 'NETWORK'}  x {s['C'][0]:.2f}  y {s['C'][1]:.2f}  z {s['C'][2]:.2f}"
                    f"  yaw {s['yaw']:.0f}  ({s['obj']})" if s is not None else "no position")
             if s is None and use_gyro_predict and last_C is not None and R_fix is not None:
                 yg = YP.pitch_yaw(acc @ acc_fix.T @ R_fix)[0]
@@ -140,7 +154,7 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
             H_ = vis.shape[0]
             cv2.rectangle(vis, (0, H_ - 40), (vis.shape[1], H_), (0, 0, 0), -1)
             cv2.putText(vis, txt, (10, H_ - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2)
-            cv2.putText(vis, "green: network   yellow: followed, no network", (10, 25),
+            cv2.putText(vis, "green: network  yellow: followed  magenta: found from room context + gyro", (10, 25),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
             vw.write(vis)
         if s is None and use_gyro_predict and last_C is not None and R_fix is not None:
@@ -153,6 +167,7 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
     if vw is not None:
         vw.release()
     run.n_pred = n_pred
+    run.n_ctx, run.ctx_rows = n_ctx, ctx_rows
     run.held = held
     return rows, n_seen, n_nn, n_track
 
@@ -169,6 +184,8 @@ def main():
     ap.add_argument("--gyro-predict", action="store_true",
                     help="when nothing to follow, project the windows with the visual gyro's rotation and sharpen there")
     ap.add_argument("--hold-s", type=float, default=3.0, help="keep the last position this long (the gyro turns it)")
+    ap.add_argument("--context", action="store_true",
+                    help="project ALL flat room objects with the held position + gyro and solve on their edges")
     a = ap.parse_args()
     gyro = None
     if a.gyro_from:
@@ -176,9 +193,10 @@ def main():
         gyro = {int(r["frame"]): float(r["yaw"]) for r in csv.DictReader(open(a.gyro_from)) if r.get("yaw")}
     rows, seen, n_nn, n_tr = run(a.source, a.detections, a.calib, a.model, a.every, a.max_track, gyro=gyro,
                                  whole_only=a.whole_only, video_out=a.video_out,
-                                 use_gyro_predict=a.gyro_predict, hold_s=a.hold_s)
+                                 use_gyro_predict=a.gyro_predict, hold_s=a.hold_s, use_context=a.context)
     print(f"  {seen} frames: network ran on {n_nn} ({100 * n_nn / seen:.0f}%), followed {n_tr}, "
-          f"{len(rows)} positions" + (f", {run.n_pred} re-found by the gyro" if a.gyro_predict else ""))
+          f"{len(rows)} positions" + (f", {run.n_pred} re-found by the gyro" if a.gyro_predict else "")
+          + (f", {run.n_ctx} from room context" if a.context else ""))
     YP.compare(rows, a.compare)
     if a.gyro_predict and run.held:
         import csv as _csv
