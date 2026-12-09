@@ -55,6 +55,7 @@ class Runner:
         self.ms = []
         self.stop = False
         self.busy = False
+        self.cpu = 0.0
         # tiny model only (Pi Zero): follow the last corners instead of running
         # the network every frame; the gyro names the window (no 'bed' in pico)
         self.hint = None                 # callable -> gyro yaw or None (set by the mission)
@@ -117,7 +118,9 @@ class Runner:
             return self.out
 
     def _run(self):
+        c0 = time.thread_time()
         while not self.stop:
+            self.cpu = time.thread_time() - c0
             with self.lock:
                 job, self.job = self.job, None
             if job is None:

@@ -411,8 +411,9 @@ def main():
                     help="no window (Raspberry Pi over SSH): the keys are typed in the terminal")
     ap.add_argument("--pi-phone", action="store_true",
                     help="Raspberry Pi: a scaled-down phone stream (code/pi_phone.py) instead of the full screen")
-    ap.add_argument("--max-size", type=int, default=1024, help="--pi-phone: longest side of the streamed screen")
-    ap.add_argument("--max-fps", type=int, default=6, help="--pi-phone: frames per second the phone sends")
+    ap.add_argument("--max-size", type=int, default=864, help="--pi-phone: longest side of the streamed screen")
+    ap.add_argument("--max-fps", type=int, default=3, help="--pi-phone: frames per second the phone sends")
+    ap.add_argument("--bit-rate", type=int, default=600_000, help="--pi-phone: video bits per second (less = less USB work)")
     ap.add_argument("--no-record", action="store_true", help="do not record the flight video (saves CPU on a Pi)")
     ap.add_argument("--web", type=int, default=0, metavar="PORT",
                     help="live view in a browser on the PC: http://<pi-address>:PORT (one picture a second)")
@@ -452,7 +453,7 @@ def main():
             import pi_phone as PP
             # only the scrcpy server jar is needed from that folder (not the library)
             repo = a.repo if os.path.isdir(a.repo) else os.path.join(ROOT, a.repo)
-            phone = PP.PiPhone(repo, a.device, max_size=a.max_size, max_fps=a.max_fps)
+            phone = PP.PiPhone(repo, a.device, max_size=a.max_size, max_fps=a.max_fps, bit_rate=a.bit_rate)
             phone.wait_first()
             rect = tuple(int(round(v * phone.scale)) for v in a.video_rect)
         K, use, _s = derive_K(base, rect, (0.0, 0.12, 0.10, 0.02))
@@ -479,7 +480,8 @@ def main():
             cap = PP.PiCapture(phone, use)       # gyro from the brightness plane, colour only on demand
         else:
             cap = NeoCapture(phone, use, None if a.no_record else out + ".mp4")
-        cap.gyro_K = D.scale_K(K, (W, H), (W // 4, H // 4))
+        dv = getattr(cap, "gyro_div", 4)
+        cap.gyro_K = D.scale_K(K, (W, H), (W // dv, H // dv))
 
     model = YR.load_model(a.yolo, YR.WORDS, a.imgsz, custom_words=False)
     keys = TerminalKeys(pilot_holder := {}) if (os.name != "nt" and sys.stdin.isatty()) else None
@@ -499,6 +501,7 @@ def main():
     WIN = "YOLO MISSION  (h = STOP)"
     trail, last_out, n = [], None, 0
     last_f, t_web = None, 0.0
+    t_start, c_main0 = time.time(), time.thread_time()
     web = None
     if a.web:
         import web_view
@@ -628,6 +631,13 @@ def main():
         if keys is not None:
             keys.close()
         print(f"\n  sticks released. saved {out}_log.csv" + ("" if a.source else f", {out}.mp4"))
+        if a.pi_phone and cap is not None:
+            wall = max(1e-6, time.time() - t_start)
+            parts = [("phone stream (USB+ADB+decode)", getattr(phone, "cpu", 0.0)),
+                     ("gyro", getattr(cap, "cpu", 0.0)), ("detector + PnP", getattr(run, "cpu", 0.0)),
+                     ("main loop + view", time.thread_time() - c_main0)]
+            print(f"  CPU over {wall:.0f} s: " + ", ".join(f"{k} {100 * v / wall:.0f}%" for k, v in parts)
+                  + f"  (frames decoded {phone.decoded / wall:.1f}/s)")
         if hasattr(model, "detect"):
             print(f"  tiny model: network {run.n_net} times, followed {run.n_follow}, re-found by the gyro {run.n_pred}; "
                   f"median {np.median(run.ms):.0f} ms per answer"

@@ -171,7 +171,7 @@ class _Dev:
 
 
 class PiPhone:
-    def __init__(self, repo, device=None, max_size=1024, max_fps=8, bit_rate=1_500_000):
+    def __init__(self, repo, device=None, max_size=1024, max_fps=8, bit_rate=800_000):
         import av
         self.serial = device
         jars = sorted(glob.glob(os.path.join(repo, "scrcpy-server-v*.jar")))
@@ -222,12 +222,15 @@ class PiPhone:
         self._lock = threading.Lock()
         self._live = True
         self.decoded = 0
+        self.cpu = 0.0
         threading.Thread(target=self._read, daemon=True).start()
         print(f"  phone {self.screen[0]}x{self.screen[1]} streamed at x{self.scale:.2f}, "
               f"<= {max_fps} frames/s ({os.path.basename(jar)})")
 
     def _read(self):
+        t0 = time.thread_time()
         while self._live:
+            self.cpu = time.thread_time() - t0      # this thread's CPU seconds (USB + ADB + decode)
             try:
                 data = self._vs.recv(1 << 18)
             except Exception:
@@ -303,8 +306,10 @@ class PiCapture:
     conversion); a frame is converted to colour only when the mission asks for
     one (read(convert=True)) - i.e. when the detector is free to look at it."""
 
-    def __init__(self, phone, use):
+    def __init__(self, phone, use, gyro_div=8):
         import localize as LZ
+        self.gyro_div = gyro_div                 # the gyro works on 1/gyro_div of the picture
+        self.cpu = 0.0
         self.LZ, self.phone, self.use = LZ, phone, use
         self.lock = threading.Lock()
         self.raw, self.seq, self.read_seq = None, 0, 0
@@ -324,12 +329,15 @@ class PiCapture:
         LZ = self.LZ
         ux, uy, uw, uh = self.use
         prev, last = None, 0
+        c0 = time.thread_time()
+        dv = self.gyro_div
         while not self.stop:
+            self.cpu = time.thread_time() - c0
             last, raw = self.phone.wait_raw(last, 1.0)
             if raw is None:
                 continue
             t0 = time.time()
-            g = cv2.resize(self._gray(raw), (uw // 4, uh // 4), interpolation=cv2.INTER_AREA)
+            g = cv2.resize(self._gray(raw), (uw // dv, uh // dv), interpolation=cv2.INTER_AREA)
             bh = LZ.banner_height(g)
             if bh:
                 g = LZ.hide_banner(g, bh)
