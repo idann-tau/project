@@ -30,9 +30,85 @@ def _adb(serial, *args, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=kw.get("timeout", 15))
 
 
-def screen_size(serial=None):
+def adb_program_works():
+    """Raspberry Pi OS's adb dies with 'Illegal instruction' on the Zero's
+    ARMv6 CPU (09.12.2026). Then we speak ADB ourselves (PyAdb)."""
+    try:
+        r = subprocess.run(["adb", "version"], capture_output=True, text=True, timeout=10)
+        return r.returncode == 0
+    except Exception:
+        return False
+
+
+class PyAdb:
+    """ADB over USB in pure Python (adb-shell + libusb1): shell, push, and raw
+    streams to a localabstract socket - all the scrcpy server needs.
+    The phone asks 'Allow USB debugging?' the first time - accept it."""
+
+    def __init__(self, serial=None, key_path=os.path.expanduser("~/.android/adbkey")):
+        from adb_shell.adb_device import AdbDeviceUsb
+        from adb_shell.auth.keygen import keygen
+        from adb_shell.auth.sign_pythonrsa import PythonRSASigner
+        if not os.path.exists(key_path):
+            os.makedirs(os.path.dirname(key_path), exist_ok=True)
+            keygen(key_path)
+        signer = PythonRSASigner(open(key_path + ".pub").read(), open(key_path).read())
+        self.dev = AdbDeviceUsb(serial=serial, default_transport_timeout_s=9.0)
+        print("  connecting to the phone over USB (accept 'Allow USB debugging' on the phone)...")
+        self.dev.connect(rsa_keys=[signer], auth_timeout_s=60.0)
+
+    def shell(self, cmd, timeout=15):
+        return self.dev.shell(cmd, timeout_s=timeout, read_timeout_s=timeout)
+
+    def push(self, local, remote):
+        self.dev.push(local, remote)
+
+    def shell_forever(self, cmd):
+        """A command that runs until the end (the scrcpy server); output discarded."""
+        def run():
+            try:
+                for _ in self.dev.streaming_shell(cmd, read_timeout_s=1e9):
+                    pass
+            except Exception:
+                pass
+        threading.Thread(target=run, daemon=True).start()
+
+    def open(self, dest):
+        return _AdbStream(self.dev, dest)
+
+
+class _AdbStream:
+    """Looks enough like a socket for this file: recv() and sendall()."""
+
+    def __init__(self, dev, dest):
+        import adb_shell.constants as C
+        from adb_shell.adb_message import AdbMessage
+        self.C, self.M, self.dev = C, AdbMessage, dev
+        self.info = dev._open(dest.encode(), None, 1e9, None)
+        self.lock = threading.Lock()
+
+    def recv(self, n=0):
+        cmd, data = self.dev._read_until([self.C.WRTE, self.C.CLSE], self.info)
+        return b"" if cmd == self.C.CLSE else data
+
+    def sendall(self, data):
+        with self.lock:
+            self.dev._io_manager.send(self.M(self.C.WRTE, self.info.local_id, self.info.remote_id, data), self.info)
+            self.dev._io_manager.read([self.C.OKAY], self.info)
+
+    def settimeout(self, t):
+        pass
+
+    def close(self):
+        try:
+            self.dev._clse(self.info)
+        except Exception:
+            pass
+
+
+def screen_size(serial=None, pyadb=None):
     """Full screen size in the orientation the phone is held (DJI Fly: portrait here)."""
-    out = _adb(serial, "shell", "wm", "size").stdout
+    out = pyadb.shell("wm size") if pyadb is not None else _adb(serial, "shell", "wm", "size").stdout
     sizes = [l.split(":")[1].strip() for l in out.splitlines() if "size" in l.lower()]
     w, h = (int(v) for v in sizes[-1].split("x"))
     return w, h
@@ -78,27 +154,43 @@ class PiPhone:
             sys.exit(f"no scrcpy-server-v*.jar in {repo} - copy the DJI-Neo-to-PC folder to the Pi")
         jar = jars[-1]
         ver = os.path.basename(jar)[len("scrcpy-server-v"):-len(".jar")]
-        self.screen = screen_size(device)
+        remote = f"/data/local/tmp/{os.path.basename(jar)}"
+        self.pyadb = None if adb_program_works() else PyAdb(device)
+        if self.pyadb is not None:
+            print("  (the adb program cannot run here - talking ADB from Python)")
+        self.screen = screen_size(device, self.pyadb)
         self.scale = min(1.0, max_size / max(self.screen))
         self.size = (0, 0)                      # streamed size, known from the first frame
         scid = f"{random.getrandbits(31):08x}"
-        for cmd in (["shell", "pkill", "-f", "com.genymobile.scrcpy.Server"], ["forward", "--remove-all"]):
+        server = (f"CLASSPATH={remote} app_process / com.genymobile.scrcpy.Server {ver} scid={scid} "
+                  f"tunnel_forward=true video=true audio=false control=true cleanup=false raw_stream=true "
+                  f"stay_awake=true max_size={max_size} max_fps={max_fps} video_bit_rate={bit_rate}")
+        self._proc = None
+        if self.pyadb is not None:
+            A = self.pyadb
             try:
-                _adb(device, *cmd, timeout=8)
+                A.shell("pkill -f com.genymobile.scrcpy.Server", timeout=8)
             except Exception:
                 pass
-        _adb(device, "forward", f"tcp:{PORT}", f"localabstract:scrcpy_{scid}")
-        _adb(device, "push", jar, f"/data/local/tmp/{os.path.basename(jar)}", timeout=60)
-        cmd = ["adb"] + (["-s", device] if device else []) + [
-            "shell", f"CLASSPATH=/data/local/tmp/{os.path.basename(jar)}", "app_process", "/",
-            "com.genymobile.scrcpy.Server", ver, f"scid={scid}", "tunnel_forward=true",
-            "video=true", "audio=false", "control=true", "cleanup=false", "raw_stream=true",
-            "stay_awake=true", f"max_size={max_size}", f"max_fps={max_fps}", f"video_bit_rate={bit_rate}"]
-        self._proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(1.0)
-        self._vs = socket.create_connection(("127.0.0.1", PORT), timeout=10)
-        self._cs = socket.create_connection(("127.0.0.1", PORT), timeout=10)
-        self._vs.settimeout(None)
+            A.push(jar, remote)
+            A.shell_forever(server)
+            time.sleep(1.5)
+            self._vs = A.open(f"localabstract:scrcpy_{scid}")
+            self._cs = A.open(f"localabstract:scrcpy_{scid}")
+        else:
+            for cmd in (["shell", "pkill", "-f", "com.genymobile.scrcpy.Server"], ["forward", "--remove-all"]):
+                try:
+                    _adb(device, *cmd, timeout=8)
+                except Exception:
+                    pass
+            _adb(device, "forward", f"tcp:{PORT}", f"localabstract:scrcpy_{scid}")
+            _adb(device, "push", jar, remote, timeout=60)
+            cmd = ["adb"] + (["-s", device] if device else []) + ["shell"] + server.split()
+            self._proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(1.0)
+            self._vs = socket.create_connection(("127.0.0.1", PORT), timeout=10)
+            self._cs = socket.create_connection(("127.0.0.1", PORT), timeout=10)
+            self._vs.settimeout(None)
         self.dev = _Dev(self._cs, self)
         self._codec = av.codec.context.CodecContext.create("h264", "r")
         self._raw, self._bgr, self._seq, self._bgr_seq, self._last = None, None, 0, -1, None
@@ -113,7 +205,7 @@ class PiPhone:
         while self._live:
             try:
                 data = self._vs.recv(1 << 18)
-            except OSError:
+            except Exception:
                 break
             if not data:
                 break
@@ -162,13 +254,22 @@ class PiPhone:
             except Exception:
                 pass
         try:
-            self._proc.terminate()
+            if self._proc is not None:
+                self._proc.terminate()
         except Exception:
             pass
 
 
 if __name__ == "__main__":
-    # bench on the Pi:  python3 code/pi_phone.py ../DJI-Neo-to-PC-main [max_size] [max_fps]
+    # python3 code/pi_phone.py --ping                                 is the phone there? (ADB only)
+    # python3 code/pi_phone.py ../DJI-Neo-to-PC-main [max_size] [max_fps]   stream speed
+    if len(sys.argv) > 1 and sys.argv[1] == "--ping":
+        if adb_program_works():
+            print(_adb(None, "devices").stdout)
+        else:
+            A = PyAdb()
+            print("  phone:", A.shell("getprop ro.product.model").strip(), "| screen:", screen_size(pyadb=A))
+        sys.exit(0)
     repo = sys.argv[1] if len(sys.argv) > 1 else "../DJI-Neo-to-PC-main"
     ms = int(sys.argv[2]) if len(sys.argv) > 2 else 1024
     fps = int(sys.argv[3]) if len(sys.argv) > 3 else 8
