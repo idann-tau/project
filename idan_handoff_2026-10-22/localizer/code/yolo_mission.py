@@ -94,6 +94,8 @@ class Mission:
         self.state, self.msg = "IDLE", "on the ground. t = take off + up to 1.1 m"
         self.buf, self.C, self.t_C, self.odd = [], None, 0.0, None
         self.dets, self.t_dets, self.W = [], 0.0, 950
+        self.last_obj, self.t_obj = "", 0.0
+        self.tiny = False                    # set by main(): the detector is the tiny model
         self.scan = []
         self.cmd = (0.0, 0.0, 0.0)
         self.stop = False
@@ -125,6 +127,12 @@ class Mission:
             return None
         return float(np.median(zs))
 
+    def on_fix(self, obj):
+        """Which object the newest position came from (the tiny model has no
+        'bed': the window above the bed is then known from the position)."""
+        with self.lock:
+            self.last_obj, self.t_obj = obj, time.time()
+
     def on_dets(self, dets, W):
         with self.lock:
             self.dets, self.t_dets, self.W = list(dets), time.time(), W
@@ -145,6 +153,12 @@ class Mission:
             w, cf, x1, y1, x2, y2 = d[:6]
             if w == "window" and cf >= 0.18 and YP.bed_under((x1, y1, x2, y2), dets):
                 return d
+        if self.tiny:
+            # no bed class: the window that just gave a position, named by the gyro
+            with self.lock:
+                obj, t_o = self.last_obj, self.t_obj
+            if obj.startswith("window above bed") and time.time() - t_o < 0.8:
+                return next((d for d in dets if d[0] == "window"), ("window", 1.0, 0, 0, 0, 0, None))
         return None
 
     def pos(self, age=1.0):
@@ -278,6 +292,9 @@ class Mission:
         - faster than 0.3 m/s between two positions: let go for 0.5 s (brake)"""
         used, stuck = 0.0, 0
         best_x, prev = None, None
+        C0 = self.pos(1.5)
+        goal = BED_X if C0 is None else max(1.0, min(BED_X, C0[0] - self.dist))
+        print(f"  [fly] forward toward the window: x {'?' if C0 is None else f'{C0[0]:.2f}'} -> {goal:.2f}")
         while self.alive("GO"):
             C = self.pos(0.7)
             if C is None:
@@ -291,7 +308,7 @@ class Mission:
                         print("  [fly] position lost - landing here")
                     return True
                 continue
-            if C[0] <= BED_X:
+            if C[0] <= goal:
                 print(f"  [fly] over the bed: x {C[0]:.2f}")
                 return True
             now = time.time()
@@ -315,7 +332,7 @@ class Mission:
             if used >= 25.0:
                 self.set("IDLE", f"25 s forward and still at x {C[0]:.2f} - hovering")
                 return False
-            self.msg = f"forward to the bed: x {C[0]:.2f} -> {BED_X}  (stick {self.speed:.2f}, {used:.1f} s)"
+            self.msg = f"forward to the bed: x {C[0]:.2f} -> {goal:.2f}  (stick {self.speed:.2f}, {used:.1f} s)"
             self.cmd = (0.0, 0.0, self.speed)
             self.s.move(bf=self.speed)
             time.sleep(0.25)
@@ -488,6 +505,7 @@ def main():
     run = YL.Runner(model, K, dist, cat, room, W, H, 5.0, a.imgsz)
     pilot = Mission(sticks, head, speed=a.speed, up_stick=a.up_stick, up_s=a.up_s, dist=a.dist, up_to=a.up_to,
                     min_turn=a.min_turn)
+    pilot.tiny = hasattr(model, "detect")
     run.hint = head.yaw                             # the gyro tells the two windows apart
     run.rot = head.R                                # tiny model: where the window must be after a turn
     LZ.HOOKS["key"] = pilot.on_key                  # keys typed in the terminal (Windows)
@@ -550,6 +568,7 @@ def main():
                     if s is not None:
                         head.fix(rn, s["R"])
                         pilot.on_position(s["C"])
+                        pilot.on_fix(s.get("obj", ""))
                         trail = (trail + [s["C"]])[-300:]
                         obj = s["obj"] + (" cut" if s.get("partial") else "")
             with pilot.lock:
