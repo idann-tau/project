@@ -286,8 +286,9 @@ class PiPhone:
 
     def close(self):
         self._live = False
-        if getattr(self, "pyadb", None) is not None:
-            threading.Timer(0.5, self.pyadb.close).start()
+        # the USB link is NOT closed here: libusb closed while the reader thread is
+        # still inside a read crashed Python at exit (09.12, segfault after q).
+        # The process ending releases the device.
         for s in (self._vs, self._cs):
             try:
                 s.close()
@@ -399,6 +400,25 @@ if __name__ == "__main__":
             print("  phone:", A.shell("getprop ro.product.model").strip(), "| screen (as streamed):", screen_size(pyadb=A))
             A.close()
         sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "--touch-test":
+        # SAFE touch test: open a drawing app on the phone (e.g. Samsung Notes, new note,
+        # pen) - NOT DJI Fly. Draws a square in the middle of the screen, in full-screen
+        # coordinates, through the same path the sticks use.
+        repo = sys.argv[2] if len(sys.argv) > 2 else "../DJI-Neo-to-PC-main"
+        p = PiPhone(repo, max_size=864, max_fps=3)
+        p.wait_first()
+        W_, H_ = p.screen
+        cx, cy, r = W_ // 2, H_ // 2, W_ // 5
+        pts = [(cx - r, cy - r), (cx + r, cy - r), (cx + r, cy + r), (cx - r, cy + r), (cx - r, cy - r)]
+        p.dev.touchDown(1, *pts[0])
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            for k in range(1, 11):
+                p.dev.touchMove(1, int(x0 + (x1 - x0) * k / 10), int(y0 + (y1 - y0) * k / 10))
+                time.sleep(0.03)
+        p.dev.touchUp(1, *pts[-1])
+        print(f"  drew a square around the middle of the {W_}x{H_} screen - is it on the phone?")
+        time.sleep(0.5)
+        os._exit(0)
     repo = sys.argv[1] if len(sys.argv) > 1 else "../DJI-Neo-to-PC-main"
     ms = int(sys.argv[2]) if len(sys.argv) > 2 else 1024
     fps = int(sys.argv[3]) if len(sys.argv) > 3 else 8
@@ -413,3 +433,4 @@ if __name__ == "__main__":
     print(f"  streamed {p.size[0]}x{p.size[1]}: decoded {(p.decoded - n0) / dt:.1f}/s, "
           f"converted to BGR {got / dt:.1f}/s over {dt:.0f} s")
     p.close()
+    os._exit(0)

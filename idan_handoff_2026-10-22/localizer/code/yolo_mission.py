@@ -502,6 +502,7 @@ def main():
     trail, last_out, n = [], None, 0
     last_f, t_web = None, 0.0
     t_start, c_main0 = time.time(), time.thread_time()
+    t_print = 0.0
     web = None
     if a.web:
         import web_view
@@ -576,7 +577,8 @@ def main():
                     web.update(jb.tobytes())
             if a.no_show:                            # no drawing at all: the Pi's CPU is for YOLO
                 line = f"  [{st}] {msg[:90]}"
-                if line != last_line or n % 150 == 0:       # on a change, or every ~5 s
+                if line != last_line or time.time() - t_print > 2.0:   # on a change, or every 2 s
+                    t_print = time.time()
                     print(line + ("" if C is None else f"   pos ({C[0]:.2f}, {C[1]:.2f}, {C[2]:.2f})"))
                     last_line = line
                 continue
@@ -630,7 +632,7 @@ def main():
             cv2.destroyAllWindows()
         if keys is not None:
             keys.close()
-        print(f"\n  sticks released. saved {out}_log.csv" + ("" if a.source else f", {out}.mp4"))
+        print(f"\n  sticks released. saved {out}_log.csv" + ("" if (a.source or a.no_record or a.pi_phone) else f", {out}.mp4"))
         if a.pi_phone and cap is not None:
             wall = max(1e-6, time.time() - t_start)
             parts = [("phone stream (USB+ADB+decode)", getattr(phone, "cpu", 0.0)),
@@ -642,6 +644,11 @@ def main():
             print(f"  tiny model: network {run.n_net} times, followed {run.n_follow}, re-found by the gyro {run.n_pred}; "
                   f"median {np.median(run.ms):.0f} ms per answer"
                   + (f"; gyro {np.median(cap.gyro_ms):.0f} ms per frame" if getattr(cap, "gyro_ms", None) else ""))
+        if a.pi_phone:
+            # sticks are already released (pilot.close). Leave without tearing down
+            # libusb under a running reader thread - that segfaulted (09.12).
+            sys.stdout.flush()
+            os._exit(0)
 
 
 if __name__ == "__main__":
