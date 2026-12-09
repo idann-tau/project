@@ -66,15 +66,29 @@ DEFAULT_RECT = (0, 229, 1080, 608)   # the camera picture on Elhar's phone, upri
 
 
 def load_model(name, words, imgsz, custom_words):
-    try:
-        from ultralytics import YOLOE
-    except ImportError:
-        sys.exit("ultralytics is not installed.  Run:  pip install ultralytics")
+    tiny = str(name).endswith(".onnx") and "_pose_" in os.path.basename(str(name))
+    if not tiny:
+        try:
+            from ultralytics import YOLOE
+        except ImportError:
+            sys.exit("ultralytics is not installed.  Run:  pip install ultralytics")
     path = name if os.path.isabs(name) or os.path.exists(name) else os.path.join(HERE, name)
+    if not os.path.exists(path) and os.path.exists(os.path.join(ROOT, "pi_zero", "models", name)):
+        path = os.path.join(ROOT, "pi_zero", "models", name)
     if not os.path.exists(path):
         if name == "yoloe_room.pt":
             sys.exit(f"{path} is missing - copy yoloe_room.pt into the code folder")
         path = name                     # ultralytics downloads its own models by name
+    if str(path).endswith(".onnx") and "_pose_" in os.path.basename(str(path)):
+        # the TINY model (pi_zero/, pico/femto): numpy + OpenCV only - no
+        # ultralytics, so it runs on the Pi Zero. Corners come from its 4
+        # keypoints, sharpened on image edges in yolo_live.Runner.
+        import tiny_detect as TD
+        m = TD.TinyModel(path, conf=0.5, drop=("wardrobe", "door"))   # Idan 7.12: unreliable
+        m.detect(np.zeros((360, 640, 3), np.uint8))
+        print(f"  model {os.path.basename(str(path))} (tiny): words {', '.join(TD.NAMES)} "
+              f"(ignored: {', '.join(sorted(m.drop)) or '-'})")
+        return m
     if str(path).endswith((".onnx", "_ncnn_model", "_ncnn_model/", "_openvino_model", "_openvino_model/")):
         # an EXPORTED model (yolo_export.py) - faster on a Raspberry Pi / plain
         # CPU. The words are baked in; it cannot learn new ones.

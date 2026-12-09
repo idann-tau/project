@@ -465,6 +465,7 @@ def main():
     pilot = Mission(sticks, head, speed=a.speed, up_stick=a.up_stick, up_s=a.up_s, dist=a.dist, up_to=a.up_to,
                     min_turn=a.min_turn)
     run.hint = head.yaw                             # the gyro tells the two windows apart
+    run.rot = head.R                                # tiny model: where the window must be after a turn
     LZ.HOOKS["key"] = pilot.on_key                  # keys typed in the terminal (Windows)
     if keys is not None:
         pilot_holder["on_key"] = pilot.on_key       # keys typed in the terminal (Linux / Raspberry Pi)
@@ -577,6 +578,9 @@ def main():
         if keys is not None:
             keys.close()
         print(f"\n  sticks released. saved {out}_log.csv" + ("" if a.source else f", {out}.mp4"))
+        if hasattr(model, "detect"):
+            print(f"  tiny model: network {run.n_net} times, followed {run.n_follow}, re-found by the gyro {run.n_pred}; "
+                  f"median {np.median(run.ms):.0f} ms per answer")
 
 
 if __name__ == "__main__":

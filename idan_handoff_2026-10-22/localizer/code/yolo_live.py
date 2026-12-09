@@ -54,7 +54,58 @@ class Runner:
         self.pending = None
         self.ms = []
         self.stop = False
+        # tiny model only (Pi Zero): follow the last corners instead of running
+        # the network every frame; the gyro names the window (no 'bed' in pico)
+        self.hint = None                 # callable -> gyro yaw or None (set by the mission)
+        self.start_yaw = 180.0           # the mission starts facing the window above the bed
+        self.follow, self.followed, self.max_follow = None, 0, 15
+        self.rot = None                  # callable -> the gyro's camera rotation now, or None
+        self.n_net = self.n_follow = self.n_pred = 0
         threading.Thread(target=self._run, daemon=True).start()
+
+    def _tiny(self, f):
+        """tiny_track.py's rule, live: sharpen the last corners on this frame;
+        only if that gives no position, run the network. Windows cut by the
+        frame edge are not used (40-110 cm with the tiny model, 9 cm whole)."""
+        import corner_refine as CR
+
+        def sharpen(dets):
+            return [(w, cf, x1, y1, x2, y2, CR.refine(f, YP.order_image(q)) if q is not None else None)
+                    for (w, cf, x1, y1, x2, y2, q) in dets]
+        s = None
+        if self.follow is not None and self.last_C is not None and self.followed < self.max_follow:
+            dets = sharpen(self.follow)
+            s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H, self.last_C, self.last_R)
+            if s is not None and (s.get("partial") or np.linalg.norm(s["C"] - self.last_C) > 0.4):
+                s = None
+            if s is not None:
+                self.followed += 1; self.n_follow += 1; self.follow = dets
+                return dets, s
+        # nothing to follow: the gyro says where the window must be now (camera
+        # held at the last position, turned by the visual gyro) - sharpen there
+        R_now = self.rot() if callable(self.rot) else None
+        if self.last_C is not None and R_now is not None:
+            import tiny_track as TT
+            for name, qp in TT.predict_quads(R_now, self.last_C, self.K, self.dist, self.cat, self.room, self.W, self.H):
+                q = CR.refine(f, qp)
+                d = [("window", 1.0, *q.min(0), *q.max(0), q)]
+                s = YP.frame_pose(d, self.K, self.dist, self.cat, self.room, self.W, self.H, self.last_C, R_now,
+                                  yaw_hint=YP.pitch_yaw(R_now)[0])
+                if s is not None and not s.get("partial") and np.linalg.norm(s["C"] - self.last_C) < 0.4:
+                    self.follow, self.followed = d, 1
+                    self.n_pred += 1
+                    return d, s
+        self.followed = 0; self.n_net += 1
+        dets = sharpen(self.m.detect(f))
+        h = self.hint() if callable(self.hint) else None
+        if h is None and self.last_C is None:
+            h = self.start_yaw
+        s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H,
+                          self.last_C, self.last_R, yaw_hint=h)
+        if s is not None and s.get("partial"):
+            s = None
+        self.follow = dets if s is not None else None
+        return dets, s
 
     def give(self, n, f):
         with self.lock:
@@ -73,18 +124,22 @@ class Runner:
                 continue
             n, f = job
             t0 = time.time()
-            r = self.m.predict(f, imgsz=self.imgsz, conf=0.15, verbose=False)[0]
-            polys = r.masks.xy if r.masks is not None else None
-            dets = []
-            for i, b in enumerate(r.boxes):
-                w = r.names[int(b.cls[0])]
-                x1, y1, x2, y2 = (float(v) for v in b.xyxy[0])
-                q = YR.corners_of(polys[i]) if polys is not None and w in YR.FLAT else None
-                dets.append((w, float(b.conf[0]), x1, y1, x2, y2, q))
             if time.time() - self.t_last > self.forget_s:
                 self.last_C = self.last_R = None
-            s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H,
-                              self.last_C, self.last_R)
+                self.follow = None
+            if hasattr(self.m, "detect"):
+                dets, s = self._tiny(f)
+            else:
+                r = self.m.predict(f, imgsz=self.imgsz, conf=0.15, verbose=False)[0]
+                polys = r.masks.xy if r.masks is not None else None
+                dets = []
+                for i, b in enumerate(r.boxes):
+                    w = r.names[int(b.cls[0])]
+                    x1, y1, x2, y2 = (float(v) for v in b.xyxy[0])
+                    q = YR.corners_of(polys[i]) if polys is not None and w in YR.FLAT else None
+                    dets.append((w, float(b.conf[0]), x1, y1, x2, y2, q))
+                s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H,
+                                  self.last_C, self.last_R)
             if s is not None and self.last_C is not None and np.linalg.norm(s["C"] - self.last_C) > 0.8:
                 # a jump of more than 80 cm since the last position: believe it
                 # only when the next answer agrees with it (no single-frame jumps)
