@@ -409,6 +409,11 @@ def main():
                          "e.g. yoloe_room_416_ncnn_model")
     ap.add_argument("--no-show", action="store_true",
                     help="no window (Raspberry Pi over SSH): the keys are typed in the terminal")
+    ap.add_argument("--pi-phone", action="store_true",
+                    help="Raspberry Pi: a scaled-down phone stream (code/pi_phone.py) instead of the full screen")
+    ap.add_argument("--max-size", type=int, default=1024, help="--pi-phone: longest side of the streamed screen")
+    ap.add_argument("--max-fps", type=int, default=8, help="--pi-phone: frames per second the phone sends")
+    ap.add_argument("--no-record", action="store_true", help="do not record the flight video (saves CPU on a Pi)")
     ap.add_argument("--speed", type=float, default=0.3, help="forward stick (grows to 0.5 if not moving)")
     ap.add_argument("--up-to", type=float, default=1.25, help="climb until the YOLO height is this (m)")
     ap.add_argument("--up-s", type=float, default=3.0, help="... or this many seconds of pressing up in all")
@@ -436,15 +441,24 @@ def main():
         cap = None
         sticks = DrySticks()
     else:
-        from neo_live import Phone, NeoCapture, derive_K
+        from neo_live import Phone, NeoCapture, derive_K, find_repo
         base = dict(np.load(a.base_calib, allow_pickle=True))
-        K, use, _s = derive_K(base, tuple(a.video_rect), (0.0, 0.12, 0.10, 0.02))
+        phone, rect = None, tuple(a.video_rect)
+        if a.pi_phone:
+            # Raspberry Pi: the phone sends a scaled-down picture; the camera's
+            # place on the screen (--video-rect, full-screen pixels) scales with it
+            import pi_phone as PP
+            phone = PP.PiPhone(find_repo(a.repo), a.device, max_size=a.max_size, max_fps=a.max_fps)
+            phone.wait_first()
+            rect = tuple(int(round(v * phone.scale)) for v in a.video_rect)
+        K, use, _s = derive_K(base, rect, (0.0, 0.12, 0.10, 0.02))
         dist = np.array(base["dist"], float).ravel()
         W, H = use[2], use[3]
         np.savez(out + "_calib.npz", K=K, dist=dist, width=W, height=H, rms=base.get("rms", np.nan),
                  note="yolo_fly.py, same crop as neo_live.py")
-        phone = Phone(a.repo, a.device)
-        phone.wait_first()
+        if phone is None:
+            phone = Phone(a.repo, a.device)
+            phone.wait_first()
         if a.dry:
             sticks = DrySticks()
         else:
@@ -453,10 +467,11 @@ def main():
                 sys.exit("no stick positions yet - run once: python code\\neo_live.py --repo ..\\DJI-Neo-to-PC-main --stick-setup")
             cfg = json.load(open(p))
             f0 = phone.latest()
-            if list(cfg.get("screen", [])) != [f0.shape[1], f0.shape[0]]:
-                sys.exit(f"phone screen {f0.shape[1]}x{f0.shape[0]} but sticks set up on {cfg.get('screen')}")
+            full = list(getattr(phone, "screen", None) or (f0.shape[1], f0.shape[0]))
+            if list(cfg.get("screen", [])) != full:
+                sys.exit(f"phone screen {full[0]}x{full[1]} but sticks set up on {cfg.get('screen')}")
             sticks = Sticks(phone.dev, cfg)
-        cap = NeoCapture(phone, use, out + ".mp4")
+        cap = NeoCapture(phone, use, None if a.no_record else out + ".mp4")
         cap.gyro_K = D.scale_K(K, (W, H), (W // 4, H // 4))
 
     model = YR.load_model(a.yolo, YR.WORDS, a.imgsz, custom_words=False)
