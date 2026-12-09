@@ -212,7 +212,10 @@ class Mission:
 
     def set(self, state, msg):
         with self.lock:
+            changed = self.state != state
             self.state, self.msg = state, msg
+        if changed:
+            print(f"\n  ##### STATE {state} #####")
         if state == "IDLE":
             self.s.zero()
         print(f"  [fly] {state}: {msg}")
@@ -289,10 +292,14 @@ class Mission:
         again), land."""
         if not self.to_bed():
             return
+        print(f"\n  ===== STOPPED. next: TURN in place until the window above the bed is seen again "
+              f"(after {self.min_turn:.0f} deg) =====")
+        self.s.move(0, 0, 0, 0)
+        time.sleep(1.0)
         if not self.turn_until_window():
             return
         C = self.pos(2.5)
-        if C is not None and C[0] > BED_OK:
+        if not self.tiny and C is not None and C[0] > BED_OK:
             print(f"  [fly] x {C[0]:.2f}: not over the bed - forward again")
             if not self.to_bed():
                 return
@@ -324,21 +331,23 @@ class Mission:
         if C0 is None:
             print("  [fly] no position for 6 s - not going forward blind; turning to find the window")
             return True
-        # the goal comes from the ROOM MODEL: a point well on the bed (09.12 18:25 it
-        # stopped at x 2.3 - the bed's edge - when the window went out of the picture)
-        goal = self.land_x
-        print(f"  [fly] forward to x {goal:.2f} (on the bed, from the room model) in pushes of "
-              f"{self.pulse_s:.1f} s: from x {C0[0]:.2f}")
-        pushes, last_x, stuck, blind, meas = 0, C0[0], 0, 0, (C0[0], 0)
+        # 09.12 18:53: "1 m toward the window and STOP". About 1 m from where g was
+        # pressed, onto the bed (the room model: the bed ends at x 2.1, so never
+        # stop short of BED_X), and never more than 1.3 m in all.
+        goal = min(C0[0] - self.dist, BED_X)
+        far = C0[0] - 1.3
+        print(f"\n  ===== FORWARD: from x {C0[0]:.2f} to x {goal:.2f} in pushes of {self.pulse_s:.1f} s "
+              f"(stick {self.speed:.2f}); every push checked by a new position, none = STOP =====")
+        pushes, last_x, stuck = 0, C0[0], 0
         C = C0
         while self.alive("GO"):
             if C[0] <= goal + 0.05:
-                print(f"  [fly] over the bed: x {C[0]:.2f}" + (" (by push length)" if blind else ""))
+                print(f"  [fly] reached x {C[0]:.2f} (goal {goal:.2f}) - STOP")
                 return True
-            if C0[0] - C[0] >= (C0[0] - goal) + 0.3 or pushes >= 14:
-                print(f"  [fly] {C0[0] - C[0]:.2f} m in {pushes} pushes - enough, stopping at x {C[0]:.2f}")
+            if C[0] <= far or pushes >= 12:
+                print(f"  [fly] {C0[0] - C[0]:.2f} m in {pushes} pushes - enough, STOP at x {C[0]:.2f}")
                 return True
-            self.msg = f"forward push {pushes + 1}: x {C[0]:.2f} -> {goal:.2f} (stick {self.speed:.2f})"
+            self.msg = f"FORWARD push {pushes + 1}: x {C[0]:.2f} -> {goal:.2f} (stick {self.speed:.2f})"
             self.cmd = (0.0, 0.0, self.speed)
             self.s.move(bf=self.speed)
             time.sleep(self.pulse_s)
@@ -347,7 +356,9 @@ class Mission:
             with self.lock:
                 n0 = self.n_pos
             t0 = time.time()
-            while self.alive("GO") and time.time() - t0 < (4.0 if blind == 0 else 2.0):
+            fresh = 0
+            while self.alive("GO") and time.time() - t0 < 4.0:
+                self.msg = f"FORWARD: hovering after push {pushes}, waiting for a new position"
                 with self.lock:
                     fresh = self.n_pos - n0
                 # a position arrives ~1.2 s after its picture was taken: only answers
@@ -358,30 +369,24 @@ class Mission:
             if not self.alive("GO"):
                 break
             if fresh < 2:
-                # the window left the picture (too close / too low): go on by what one push
-                # MEASURED so far, a few pushes at most - not by a guess
-                # metres per push = all measured travel / all measured pushes (a single
-                # push's reading lags: one reads 0, the next two pushes' worth)
-                step = (C0[0] - meas[0]) / meas[1] if meas[1] > 0 and C0[0] - meas[0] > 0.05 else None
-                if blind >= 6 or step is None:
-                    print(f"  [fly] no position after push {pushes} - stopping at about x {C[0]:.2f}")
-                    return True
-                blind += 1
-                C = C.copy(); C[0] -= step
-                print(f"  [fly] no position after push {pushes}: by the measured {step:.2f} m per push, x ~{C[0]:.2f}")
-                last_x = C[0]
-                continue
+                # 09.12 18:53: pushing on "by push length" without positions was the
+                # sprint forward. No position = no more pushes.
+                print(f"  [fly] no position after push {pushes} - STOP at about x {C[0]:.2f}")
+                return True
             C = self.pos(self.age)
             if C is None:
+                print(f"  [fly] position too old after push {pushes} - STOP")
                 return True
             moved = last_x - C[0]
-            if blind == 0:
-                meas = (C[0], pushes)
             print(f"  [fly] push {pushes}: x {last_x:.2f} -> {C[0]:.2f} ({moved:+.2f} m)")
-            if moved < 0.03:
+            if moved > 0.25 and self.speed > 0.3:
+                self.speed = round(self.speed - 0.05, 2)
+                print(f"  [fly] {moved:.2f} m in one push - softer: stick {self.speed:.2f}")
+                stuck = 0
+            elif moved < 0.03:
                 stuck += 1
-                if stuck >= 2 and self.speed < 0.5:
-                    self.speed = round(min(0.5, self.speed + 0.05), 2)
+                if stuck >= 2 and self.speed < 0.45:
+                    self.speed = round(self.speed + 0.05, 2)
                     stuck = 0
                     print(f"  [fly] not getting closer - forward stick up to {self.speed:.2f}")
             else:
@@ -459,6 +464,7 @@ class Mission:
         with self.head.lock:
             R_prev = self.head.acc.copy()
         turned, looks, base_n = 0.0, [], None
+        t_turn = time.time()
         while self.alive("GO"):
             with self.head.lock:
                 R_now = self.head.acc.copy()
@@ -473,17 +479,26 @@ class Mission:
                 if turned >= self.min_turn and base_n is None:
                     base_n = self.wab_n
                 again = base_n is not None and self.wab_n > base_n
+                # close to the wall the window is cut and gives no position. The turn
+                # started FACING that window, so: back at the start heading by the gyro
+                # (within 35 deg of a full turn) + a window in a new answer = the same window
+                if not again and turned >= self.min_turn and abs(turned % 360 - 180) > 145:
+                    with self.lock:
+                        dets, t_d = self.dets, self.t_dets
+                    if t_d > t_turn and time.time() - t_d < 2.0 and any(d[0] == "window" and d[1] >= 0.4 for d in dets):
+                        print(f"  [fly] a window at {turned:.0f} deg, the heading the turn started at (gyro)")
+                        again = True
             else:
                 again = sum(looks) >= 2
             if turned >= self.min_turn and again:
-                print(f"  [fly] window above the bed seen again after {turned:.0f} deg (gyro)")
+                print(f"\n  ===== TURN done: window above the bed seen again after {turned:.0f} deg (gyro). next: LAND =====")
                 self.s.move(0, 0, 0, 0)
                 time.sleep(1.0)                          # a fresh position before landing
                 return True
-            if turned > self.min_turn + 180:
+            if turned > self.min_turn + 240:
                 self.set("IDLE", f"turned {turned:.0f} deg and did not see the window above the bed - hovering")
                 return False
-            self.msg = f"turning in place: {turned:.0f} deg (gyro)" + ("  - window above the bed in view" if seen else "")
+            self.msg = f"TURN: {turned:.0f} deg (gyro)" + ("  - window above the bed in view" if seen else "")
             # the last part of the turn - where the window must come back - in small steps
             # with a pause long enough for one detector answer per view (09.12: ~1.5 s per
             # answer; the window went past between two answers)
