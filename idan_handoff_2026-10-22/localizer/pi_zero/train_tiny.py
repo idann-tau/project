@@ -403,6 +403,52 @@ def add_box_classes(ds, dst, box_words, kind="pose"):
 
 # ───────────────────────────── training ────────────────────────────────────
 
+def transfer_report(src_shapes, dst_shapes):
+    """Which tensors of a pretrained checkpoint fit the model being built.
+
+    Pure dict-in, dict-out so the decision can be tested without torch. A
+    layer transfers only if the name AND the shape match, which is exactly
+    ultralytics' own rule.
+
+    This exists because of the one failure mode that makes pretraining
+    worthless without saying so: load a checkpoint whose widths differ, nothing
+    matches, training proceeds from random initialisation, and the only
+    evidence is a line of log nobody read. Hence `fraction` and a hard floor
+    at the call site.
+    """
+    matched = [k for k, v in src_shapes.items()
+               if k in dst_shapes and tuple(dst_shapes[k]) == tuple(v)]
+    skipped_shape = [k for k, v in src_shapes.items()
+                     if k in dst_shapes and tuple(dst_shapes[k]) != tuple(v)]
+    absent = [k for k in src_shapes if k not in dst_shapes]
+    return {"matched": sorted(matched), "shape_mismatch": sorted(skipped_shape),
+            "not_in_model": sorted(absent), "model_tensors": len(dst_shapes),
+            "fraction": len(matched) / max(1, len(dst_shapes))}
+
+
+def load_pretrained(model, weights, floor=0.25):
+    """Put a pretrained backbone under a fresh head, loudly."""
+    import torch
+    ckpt = torch.load(weights, map_location="cpu", weights_only=False)
+    net = ckpt.get("model", ckpt) if isinstance(ckpt, dict) else ckpt
+    src = {k: tuple(v.shape) for k, v in net.float().state_dict().items()}
+    dst = {k: tuple(v.shape) for k, v in model.model.state_dict().items()}
+    r = transfer_report(src, dst)
+    print(f"\n  pretrained: {os.path.basename(weights)}")
+    print(f"    {len(r['matched'])} of {r['model_tensors']} model tensors "
+          f"reused ({100 * r['fraction']:.0f}%)")
+    print(f"    {len(r['shape_mismatch'])} skipped on shape, "
+          f"{len(r['not_in_model'])} not present in this design")
+    if r["fraction"] < floor:
+        sys.exit(
+            f"\n  only {100 * r['fraction']:.0f}% transferred - that is not pretraining,\n"
+            "  that is a random start with extra steps. Almost always the two models\n"
+            "  were built at different widths: a checkpoint from yolo11n (width 0.25)\n"
+            "  cannot seed a femto (0.0625). Pretrain the SAME design, or drop --init.")
+    model.load(weights)
+    return r
+
+
 def require_ultralytics():
     """Fail loudly on the wrong interpreter, before an hour of training.
 
@@ -474,6 +520,13 @@ def main():
                     help="epochs without improvement before stopping. pico stopped at "
                          "86 of 120 with 30; a smaller net plateaus later, so raise it "
                          "rather than only raising --epochs")
+    ap.add_argument("--init", default=None, metavar="WEIGHTS.pt",
+                    help="start from a checkpoint of the SAME design, e.g. a femto_det "
+                         "pretrained on Open Images (see openimages_prep.py). Reports how "
+                         "much actually transferred and refuses a near-empty transfer")
+    ap.add_argument("--data", default=None, metavar="DATA.yaml",
+                    help="train on an arbitrary ultralytics data.yaml instead of the "
+                         "auto-labelled dataset - used for the pretraining stage")
     ap.add_argument("--check", action="store_true", help="inspect the dataset and stop")
     ap.add_argument("--out", default=os.path.join(HERE, "models"))
     a = ap.parse_args()
@@ -484,6 +537,9 @@ def main():
     # to things like pose_4cls. Never pass subdir to ultralytics.
     kind = "pose" if a.design.endswith("_pose") else "detect"
     subdir = kind
+    if a.data and (a.keep_classes or a.box_classes):
+        sys.exit("--data replaces the auto-labelled dataset, so --keep-classes and "
+                 "--box-classes do not apply to it.")
     if a.box_classes and not a.keep_classes:
         sys.exit("--box-classes needs --keep-classes: without it there is no filtered "
                  "copy to add to, and adding in place would corrupt the dataset "
@@ -502,9 +558,16 @@ def main():
             json.dump({"keep": keep, "box": box, "kind": kind},
                       open(os.path.join(dst, MARK), "w", encoding="utf-8"))
         subdir = os.path.basename(dst)
-    if a.check:
+    if a.data:
+        if not os.path.isfile(a.data):
+            sys.exit(f"no such data.yaml: {a.data}")
+        print(f"\ntraining on {a.data} (the auto-labelled dataset is not used)")
+    elif a.check:
         sys.exit(0 if check_dataset(a.dataset, subdir, kind) else 1)
-    check_dataset(a.dataset, subdir, kind)
+    else:
+        check_dataset(a.dataset, subdir, kind)
+    if a.check and a.data:
+        sys.exit(0)
 
     w, h = (int(v) for v in a.size.lower().split("x"))
     work = os.path.join(HERE, "_work")
@@ -512,7 +575,11 @@ def main():
 
     from ultralytics import YOLO
     model = YOLO(cfg, task=kind)
-    data = os.path.join(a.dataset, subdir, "data.yaml")
+    if a.init:
+        if not os.path.isfile(a.init):
+            sys.exit(f"no such checkpoint: {a.init}")
+        load_pretrained(model, a.init)
+    data = a.data or os.path.join(a.dataset, subdir, "data.yaml")
     print(f"\ntraining {a.design} ({kind}) at {w}x{h} for {a.epochs} epochs on {data}")
     model.train(
         data=data, epochs=a.epochs, imgsz=max(w, h), rect=True, batch=a.batch,

@@ -282,6 +282,30 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+print("\n9b. the pretraining transfer is judged on names AND shapes")
+# The whole point of --init is that a backbone trained on Open Images reaches
+# the model. The failure that must never pass silently is a checkpoint of a
+# DIFFERENT width: every name matches, no shape does, nothing transfers, and
+# training quietly starts from random weights.
+backbone = {f"model.{i}.conv.weight": (16, 16, 3, 3) for i in range(23)}
+same = dict(backbone, **{"model.23.detect.weight": (5, 16)})
+pose = dict(backbone, **{"model.23.pose.weight": (12, 16)})
+r = TT.transfer_report(same, pose)
+check("a same-width checkpoint transfers the backbone",
+      len(r["matched"]) == 23 and r["fraction"] > 0.9, f"{r['fraction']:.2f}")
+check("the head is not transferred onto a different head",
+      r["not_in_model"] == ["model.23.detect.weight"], str(r["not_in_model"]))
+
+wider = {k: (64, 64, 3, 3) for k in backbone}          # yolo11n-sized, not femto
+r2 = TT.transfer_report(wider, pose)
+check("a wider checkpoint transfers NOTHING", len(r2["matched"]) == 0, str(r2["fraction"]))
+check("and it is reported as a shape mismatch, not as absent",
+      len(r2["shape_mismatch"]) == 23 and r2["not_in_model"] == [],
+      f"{len(r2['shape_mismatch'])} / {len(r2['not_in_model'])}")
+check("the fraction is measured against the MODEL, not the checkpoint",
+      TT.transfer_report({list(backbone)[0]: (16, 16, 3, 3)}, pose)["model_tensors"] == 24,
+      str(TT.transfer_report({list(backbone)[0]: (16, 16, 3, 3)}, pose)["model_tensors"]))
+
 print("\n10. a manifest that disagrees with the files on disk is reported")
 tmp2 = tempfile.mkdtemp()
 try:

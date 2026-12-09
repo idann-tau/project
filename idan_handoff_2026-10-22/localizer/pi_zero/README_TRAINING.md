@@ -105,6 +105,36 @@ python3 tiny_bench.py          # על ה-Pi
 
 אף אחד משניהם לא נמדד באימון. **אל תדווחו ציון אימון כדיוק של הפרויקט.**
 
+## 6. אימון מראש על Open Images (שני שלבים)
+
+`femto_pose` אומן **מאפס**. ‏`pretrained: true` מופיע בארגומנטים אבל הוא חסר
+משמעות כשבונים מ-YAML, ו-ultralytics לא הדפיס `Transferred … items` — כלומר
+152 אלף פרמטרים באתחול אקראי, על 1,923 תמונות מחדר אחד. זה המצב הגרוע ביותר
+להכללה לחדר אחר.
+
+אי אפשר פשוט לטעון את המשקלים המאומנים של ultralytics: `yolo11n` הוא ברוחב
+0.25 ו-femto ב-0.0625, אז אף טנזור לא מתאים בצורה. הדרך לקבל משקלים מאומנים
+לארכיטקטורה **שלנו** היא לאמן את הארכיטקטורה שלנו.
+
+```
+python pi_zero/openimages_prep.py --check           # לא מוריד כלום
+python pi_zero/openimages_prep.py --max-per-class 3000
+
+# שלב 1 — גוף שיודע מה זה חלון בכלל
+python pi_zero/train_tiny.py --design femto_det --size 160x96     --data pi_zero/dataset_oi/dataset.yaml --epochs 60
+
+# שלב 2 — ראש הפינות מעליו, על הנתונים שלנו
+python pi_zero/train_tiny.py --design femto_pose --size 160x96     --keep-classes "window,wardrobe,door,television" --box-classes "bed"     --epochs 300 --patience 60     --init pi_zero/runs/femto_det_160x96/weights/best.pt
+```
+
+**מה שלב 2 ידפיס, ולמה זה הדבר היחיד שחשוב שם:** כמה טנזורים באמת עברו. אם
+המספר נמוך — הוא יסרב לאמן. התקלה שהדגל הזה קיים בשבילה היא טעינת צ'קפוינט
+ברוחב אחר: כל השמות מתאימים, אף צורה לא, שום דבר לא עובר, והאימון ממשיך
+מאתחול אקראי בשקט מוחלט.
+
+**מה שזה לא נותן: פינות.** אף מערך ציבורי לא מתייג את ארבע הפינות של חלון —
+זה שלנו בלבד ומגיע מהמסכות של YOLOE. לכן שני שלבים ולא אחד.
+
 ## בדיקות
 
 ```
