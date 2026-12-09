@@ -48,7 +48,7 @@ def predict_quads(R, C, K, dist, cat, room, W, H, margin=15):
 
 
 def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_yaw=180.0, gyro=None,
-        whole_only=False, video_out=None, use_gyro_predict=False):
+        whole_only=False, video_out=None, use_gyro_predict=False, hold_s=3.0):
     """gyro: {frame: yaw} standing in for the mission's visual gyro (e.g. the line
     tracker's yaw). Without it, the last known yaw is used - a gyro that never turns."""
     z = np.load(calib)
@@ -83,7 +83,7 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
         if (n - 1) % every:
             continue
         n_seen += 1
-        if n - last_n > 90:
+        if n - last_n > hold_s * 30:
             last_C = last_R = None; last_dets = None
         s = None
         # 1. follow: sharpen last frame's corners against this picture
@@ -133,7 +133,7 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
                                   (0, 255, 255) if followed else (0, 255, 0), 3)
             txt = (f"{'FOLLOW ' if followed else 'NETWORK'}  x {s['C'][0]:.2f}  y {s['C'][1]:.2f}  z {s['C'][2]:.2f}"
                    f"  yaw {s['yaw']:.0f}  ({s['obj']})" if s is not None else "no position")
-            if s is None and use_gyro_predict and last_C is not None and R_fix is not None and n - last_n <= 90:
+            if s is None and use_gyro_predict and last_C is not None and R_fix is not None:
                 yg = YP.pitch_yaw(acc @ acc_fix.T @ R_fix)[0]
                 txt = (f"HELD {(n - last_n) / 30:.1f}s  x {last_C[0]:.2f}  y {last_C[1]:.2f}  z {last_C[2]:.2f}"
                        f"  yaw {yg:.0f} (gyro)")
@@ -143,7 +143,7 @@ def run(source, det_csv, calib, model, every=10, max_track=15, jump=0.4, start_y
             cv2.putText(vis, "green: network   yellow: followed, no network", (10, 25),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
             vw.write(vis)
-        if s is None and use_gyro_predict and last_C is not None and R_fix is not None and n - last_n <= 90:
+        if s is None and use_gyro_predict and last_C is not None and R_fix is not None:
             held.append((n, (n - last_n) / 30.0, last_C.copy(), YP.pitch_yaw(acc @ acc_fix.T @ R_fix)[0]))
         if s is not None:
             last_C, last_R, last_n, last_yaw = s["C"], s["R"], n, s["yaw"]
@@ -168,6 +168,7 @@ def main():
     ap.add_argument("--video-out", help="write an annotated video here")
     ap.add_argument("--gyro-predict", action="store_true",
                     help="when nothing to follow, project the windows with the visual gyro's rotation and sharpen there")
+    ap.add_argument("--hold-s", type=float, default=3.0, help="keep the last position this long (the gyro turns it)")
     a = ap.parse_args()
     gyro = None
     if a.gyro_from:
@@ -175,7 +176,7 @@ def main():
         gyro = {int(r["frame"]): float(r["yaw"]) for r in csv.DictReader(open(a.gyro_from)) if r.get("yaw")}
     rows, seen, n_nn, n_tr = run(a.source, a.detections, a.calib, a.model, a.every, a.max_track, gyro=gyro,
                                  whole_only=a.whole_only, video_out=a.video_out,
-                                 use_gyro_predict=a.gyro_predict)
+                                 use_gyro_predict=a.gyro_predict, hold_s=a.hold_s)
     print(f"  {seen} frames: network ran on {n_nn} ({100 * n_nn / seen:.0f}%), followed {n_tr}, "
           f"{len(rows)} positions" + (f", {run.n_pred} re-found by the gyro" if a.gyro_predict else ""))
     YP.compare(rows, a.compare)
@@ -183,7 +184,7 @@ def main():
         import csv as _csv
         ref = {int(r["frame"]): (np.array([float(r["x"]), float(r["y"]), float(r["z"])]), float(r["yaw"]))
                for r in _csv.DictReader(open(a.compare)) if r["x"] and r["mode"] in ("TRACK", "SEARCH", "FOUND AGAIN", "SWITCH")}
-        for lo, hi in ((0, 1), (1, 2), (2, 3.1)):
+        for lo, hi in ((0, 1), (1, 3), (3, 6), (6, 10.1)):
             e = [(np.linalg.norm(C - ref[fr][0]), abs((y - ref[fr][1] + 180) % 360 - 180))
                  for fr, age, C, y in run.held if lo <= age < hi and fr in ref]
             if e:
