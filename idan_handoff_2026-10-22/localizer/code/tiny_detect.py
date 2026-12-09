@@ -33,7 +33,9 @@ sys.path.insert(0, os.path.join(ROOT, "pi_zero"))
 import pi_infer as PI  # noqa: E402
 import corner_refine as CR  # noqa: E402
 
-NAMES = ["window", "wardrobe", "door", "television"]   # the trained model's classes, in order
+NAMES = ["window", "wardrobe", "door", "television", "bed"]   # class ids 0-4 (pico has 0-3 only)
+BOX_ONLY = {"bed"}        # trained with invisible corners (v=0): a box, never a PnP input -
+                          # yolo_pose uses it to tell the window above the bed from the other one
 
 
 class TinyModel:
@@ -59,6 +61,9 @@ class TinyModel:
                 continue
             x1, y1, x2, y2 = (float(v) for v in d["box"])
             q = np.asarray(d["corners"], float)
+            if w in BOX_ONLY:
+                out.append((w, float(d["score"]), x1, y1, x2, y2, None))
+                continue
             if self.refine:
                 q = CR.refine(frame, q, dark_inside=w in self.DARK_INSIDE)
             out.append((w, float(d["score"]), x1, y1, x2, y2, q))
@@ -72,7 +77,8 @@ def main():
     ap.add_argument("--source", required=True, help="a recording")
     ap.add_argument("--every", type=int, default=10, help="every Nth frame (yolo_room.py uses 10)")
     ap.add_argument("--conf", type=float, default=0.5, help="0.5+: an invented object is a FALSE match for PnP")
-    ap.add_argument("--drop", default="", help="words to ignore, e.g. door")
+    ap.add_argument("--drop", default="wardrobe,door",
+                    help="words to ignore (femto: wardrobe recall 0, door is noise - Idan 7.12)")
     ap.add_argument("--refine", action="store_true", help="sharpen the corners on image edges (corner_refine.py)")
     ap.add_argument("--out", help="default: results/yolo/tiny_<recording>.csv (tinyref_ with --refine)")
     a = ap.parse_args()
@@ -95,7 +101,7 @@ def main():
                 continue
             seen += 1
             for d in m.detect(f):
-                q = " ".join(f"{v:.1f}" for v in d[6].ravel())
+                q = "" if d[6] is None else " ".join(f"{v:.1f}" for v in d[6].ravel())
                 w.writerow([n, d[0], f"{d[1]:.3f}", *(f"{v:.0f}" for v in d[2:6]), q])
                 rows += 1
     print(f"  {seen} frames, {rows} detections, median {np.median(m.ms):.1f} ms/frame here   -> {out}")
