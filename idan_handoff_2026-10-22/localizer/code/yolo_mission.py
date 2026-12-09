@@ -96,6 +96,10 @@ class Mission:
         self.dets, self.t_dets, self.W = [], 0.0, 950
         self.last_obj, self.t_obj = "", 0.0
         self.tiny = False                    # set by main(): the detector is the tiny model
+        self.age = 0.7                       # a position older than this is "lost" (tiny on the Pi: 2.0)
+        self.vmax = 0.3                      # brake above this speed (m/s)
+        self.turn_stick, self.turn_push, self.turn_pause = 0.3, 0.35, 0.45
+        self.wab_n = 0                       # positions taken from the window above the bed so far
         self.scan = []
         self.cmd = (0.0, 0.0, 0.0)
         self.stop = False
@@ -109,21 +113,24 @@ class Mission:
         (2.41, 0.90) to (1.90, 0.39) in 0.25 s and stopped the flight early)."""
         now = time.time()
         C = np.array(C, float)
+        if not 0.15 <= C[2] <= 1.9:
+            return                                   # not where a flying Neo in this room can be
         with self.lock:
             if self.C is not None and now - self.t_C < 4.0 and np.hypot(*(C[:2] - self.C[:2])) > 0.3:
                 if self.odd is None or np.hypot(*(C[:2] - self.odd[:2])) > 0.3:
                     self.odd = C                     # wait for a second opinion
                     return
             self.odd = None
-            self.buf = [(t, c) for t, c in self.buf if now - t < 1.0] + [(now, C)]
+            self.buf = [(t, c) for t, c in self.buf if now - t < (2.5 if self.tiny else 1.0)] + [(now, C)]
             self.C, self.t_C = np.median(np.array([c for _, c in self.buf]), axis=0), now
 
     def height(self):
         """The height, only when 3 or more answers of the last second agree."""
         with self.lock:
             now = time.time()
-            zs = [c[2] for t, c in self.buf if now - t < 1.0]
-        if len(zs) < 3 or np.ptp(zs) > 0.25:
+            win, need = (2.5, 2) if self.tiny else (1.0, 3)
+            zs = [c[2] for t, c in self.buf if now - t < win]
+        if len(zs) < need or np.ptp(zs) > 0.25:
             return None
         return float(np.median(zs))
 
@@ -132,6 +139,8 @@ class Mission:
         'bed': the window above the bed is then known from the position)."""
         with self.lock:
             self.last_obj, self.t_obj = obj, time.time()
+            if obj.startswith("window above bed"):
+                self.wab_n += 1
 
     def on_dets(self, dets, W):
         with self.lock:
@@ -140,7 +149,7 @@ class Mission:
     def sees_room(self):
         with self.lock:
             dets, t = self.dets, self.t_dets
-        return time.time() - t < 0.8 and any(d[0] in ("window", "bed", "picture frame") and d[1] >= 0.3 for d in dets)
+        return time.time() - t < self.age + 0.3 and any(d[0] in ("window", "bed", "picture frame") and d[1] >= 0.3 for d in dets)
 
     def window_above_bed(self):
         """The window above the bed in the newest YOLO answer (<0.6 s old):
@@ -187,6 +196,11 @@ class Mission:
                     return
             self.set("GO", f"forward until over the bed (x <= {BED_X}), turn in place, land at the window above the bed")
         elif c == "l":
+            with self.lock:
+                landing = self.state == "LAND"
+            if landing:
+                print("  [fly] already landing (left stick held down) - h stops it")
+                return
             self.land("l pressed")
         elif c == "q":
             self.close()
@@ -296,25 +310,26 @@ class Mission:
         goal = BED_X if C0 is None else max(1.0, min(BED_X, C0[0] - self.dist))
         print(f"  [fly] forward toward the window: x {'?' if C0 is None else f'{C0[0]:.2f}'} -> {goal:.2f}")
         while self.alive("GO"):
-            C = self.pos(0.7)
+            C = self.pos(self.age)
             if C is None:
                 self.s.move(0, 0, 0, 0); self.cmd = (0.0, 0.0, 0.0)
                 self.msg = "position lost - stopped, waiting 2 s for it"
                 t0 = time.time()
-                while self.alive("GO") and time.time() - t0 < 2.0 and self.pos(0.7) is None:
+                while self.alive("GO") and time.time() - t0 < 2.0 and self.pos(self.age) is None:
                     time.sleep(0.1)
-                if self.pos(0.7) is None:
+                if self.pos(self.age) is None:
                     if self.alive("GO"):
-                        print("  [fly] position lost - landing here")
+                        print("  [fly] position lost for 2 s - turning to find the window above the bed")
                     return True
                 continue
-            if C[0] <= goal:
+            # ~1 position a second: stop a little early, the last second's travel still comes
+            if C[0] <= goal + (0.15 if self.tiny else 0.0):
                 print(f"  [fly] over the bed: x {C[0]:.2f}")
                 return True
             now = time.time()
             if prev is not None and now - prev[1] > 0.15:
                 v = (prev[0] - C[0]) / (now - prev[1])
-                if v > 0.3:
+                if v > self.vmax:
                     self.s.move(0, 0, 0, 0); self.cmd = (0.0, 0.0, 0.0)
                     self.msg = f"fast ({v:.2f} m/s) - braking"
                     time.sleep(0.5)
@@ -348,7 +363,7 @@ class Mission:
         450 deg: hover."""
         with self.head.lock:
             R_prev = self.head.acc.copy()
-        turned, looks = 0.0, []
+        turned, looks, base_n = 0.0, [], None
         while self.alive("GO"):
             with self.head.lock:
                 R_now = self.head.acc.copy()
@@ -357,7 +372,15 @@ class Mission:
             R_prev = R_now
             seen = self.window_above_bed() is not None
             looks = (looks + [seen])[-3:]
-            if turned >= self.min_turn and sum(looks) >= 2:
+            if self.tiny:
+                # ~1 answer a second: "2 of the last 3 looks" can never happen. Count
+                # positions taken from the window above the bed after min_turn instead.
+                if turned >= self.min_turn and base_n is None:
+                    base_n = self.wab_n
+                again = base_n is not None and self.wab_n > base_n
+            else:
+                again = sum(looks) >= 2
+            if turned >= self.min_turn and again:
                 print(f"  [fly] window above the bed seen again after {turned:.0f} deg (gyro)")
                 self.s.move(0, 0, 0, 0)
                 time.sleep(1.0)                          # a fresh position before landing
@@ -366,12 +389,12 @@ class Mission:
                 self.set("IDLE", f"turned {turned:.0f} deg and did not see the window above the bed - hovering")
                 return False
             self.msg = f"turning in place: {turned:.0f} deg (gyro)" + ("  - window above the bed in view" if seen else "")
-            self.cmd = (0.3, 0.0, 0.0)
-            self.s.move(rcw=0.3)
-            time.sleep(0.35)
+            self.cmd = (self.turn_stick, 0.0, 0.0)
+            self.s.move(rcw=self.turn_stick)
+            time.sleep(self.turn_push)
             self.s.move(0, 0, 0, 0)
             self.cmd = (0.0, 0.0, 0.0)
-            time.sleep(0.45)
+            time.sleep(self.turn_pause)
         return False
 
 
@@ -435,6 +458,8 @@ def main():
     ap.add_argument("--web", type=int, default=0, metavar="PORT",
                     help="live view in a browser on the PC: http://<pi-address>:PORT (one picture a second)")
     ap.add_argument("--speed", type=float, default=0.3, help="forward stick (grows to 0.5 if not moving)")
+    ap.add_argument("--vmax", type=float, default=0.45, help="tiny model: brake above this speed (m/s)")
+    ap.add_argument("--turn-stick", type=float, default=0.4, help="tiny model: turn stick in each turning step")
     ap.add_argument("--up-to", type=float, default=1.25, help="climb until the YOLO height is this (m)")
     ap.add_argument("--up-s", type=float, default=3.0, help="... or this many seconds of pressing up in all")
     ap.add_argument("--up-stick", type=float, default=0.35,
@@ -505,7 +530,15 @@ def main():
     run = YL.Runner(model, K, dist, cat, room, W, H, 5.0, a.imgsz)
     pilot = Mission(sticks, head, speed=a.speed, up_stick=a.up_stick, up_s=a.up_s, dist=a.dist, up_to=a.up_to,
                     min_turn=a.min_turn)
+    if not a.source:
+        import blackbox
+        run.box = blackbox.BlackBox(out + "_box")
     pilot.tiny = hasattr(model, "detect")
+    if pilot.tiny:
+        # ~1 answer a second on the Pi Zero: a position is fresh for 2 s, and the
+        # moves are firmer (09.12: "more decisive sticks")
+        pilot.age, pilot.vmax = 2.0, a.vmax
+        pilot.turn_stick, pilot.turn_push, pilot.turn_pause = a.turn_stick, 0.4, 0.4
     run.hint = head.yaw                             # the gyro tells the two windows apart
     run.rot = head.R                                # tiny model: where the window must be after a turn
     LZ.HOOKS["key"] = pilot.on_key                  # keys typed in the terminal (Windows)
@@ -644,6 +677,8 @@ def main():
         pilot.close()
         run.stop = True
         logw.close()
+        if run.box is not None:
+            run.box.close()
         if cap is not None:
             cap.stop = True
             cap.release()

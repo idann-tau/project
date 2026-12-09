@@ -62,6 +62,8 @@ class Runner:
         self.start_yaw = 180.0           # the mission starts facing the window above the bed
         self.follow, self.followed, self.max_follow = None, 0, 15
         self.rot = None                  # callable -> the gyro's camera rotation now, or None
+        self.box = None                  # blackbox.BlackBox: every answer kept for afterwards
+        self.mode = ""
         self.n_net = self.n_follow = self.n_pred = 0
         threading.Thread(target=self._run, daemon=True).start()
 
@@ -82,6 +84,7 @@ class Runner:
                 s = None
             if s is not None:
                 self.followed += 1; self.n_follow += 1; self.follow = dets
+                self.mode = "follow"
                 return dets, s
         # nothing to follow: the gyro says where the window must be now (camera
         # held at the last position, turned by the visual gyro) - sharpen there
@@ -96,8 +99,10 @@ class Runner:
                 if s is not None and not s.get("partial") and np.linalg.norm(s["C"] - self.last_C) < 0.4:
                     self.follow, self.followed = d, 1
                     self.n_pred += 1
+                    self.mode = "gyro"
                     return d, s
         self.followed = 0; self.n_net += 1
+        self.mode = "network"
         dets = sharpen(self.m.detect(f))
         h = self.hint() if callable(self.hint) else None
         if h is None and self.last_C is None:
@@ -157,6 +162,11 @@ class Runner:
             if s is not None:
                 self.last_C, self.last_R, self.t_last = s["C"], s["R"], time.time()
             self.ms.append((time.time() - t0) * 1000)
+            if self.box is not None:
+                try:
+                    self.box.answer(n, f, dets, s, self.mode or "yoloe", self.ms[-1])
+                except Exception as e:
+                    print(f"  (black box: {e})")
             with self.lock:
                 self.out = (n, dets, s, time.time())
             self.busy = False
