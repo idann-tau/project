@@ -100,6 +100,9 @@ class Mission:
         self.vmax = 0.3                      # brake above this speed (m/s)
         self.turn_stick, self.turn_push, self.turn_pause = 0.3, 0.35, 0.45
         self.wab_n = 0                       # positions taken from the window above the bed so far
+        self.n_pos = 0                       # positions accepted so far
+        self.pulse_s = 0.6                   # tiny model: one forward push, then wait for fresh positions
+        self.latency = 1.8                   # s from a picture to its position, plus margin (Pi Zero)
         self.scan = []
         self.cmd = (0.0, 0.0, 0.0)
         self.stop = False
@@ -122,6 +125,7 @@ class Mission:
                     return
             self.odd = None
             self.buf = [(t, c) for t, c in self.buf if now - t < (2.5 if self.tiny else 1.0)] + [(now, C)]
+            self.n_pos += 1
             self.C, self.t_C = np.median(np.array([c for _, c in self.buf]), axis=0), now
 
     def height(self):
@@ -149,7 +153,7 @@ class Mission:
     def sees_room(self):
         with self.lock:
             dets, t = self.dets, self.t_dets
-        return time.time() - t < self.age + 0.3 and any(d[0] in ("window", "bed", "picture frame") and d[1] >= 0.3 for d in dets)
+        return time.time() - t < self.age + 0.3 and any(d[0] in ("window", "bed", "picture frame", "television") and d[1] >= 0.3 for d in dets)
 
     def window_above_bed(self):
         """The window above the bed in the newest YOLO answer (<0.6 s old):
@@ -296,6 +300,74 @@ class Mission:
             self.land("over the bed" + (f" at ({C[0]:.2f}, {C[1]:.2f})" if C is not None else ""))
 
     def to_bed(self):
+        if self.tiny:
+            return self.to_bed_pulsed()
+        return self.to_bed_continuous()
+
+    def to_bed_pulsed(self):
+        """For ~1 position a second (tiny model on the Pi Zero). 09.12 flight 2:
+        pushing forward continuously on positions up to 2 s old, it did not
+        stop. Now: ONE short push, let go (the Neo brakes by itself), wait for
+        TWO new positions that arrive >= latency after letting go, look, decide. It never pushes
+        on a position that is older than its last push. No new positions within
+        3.5 s -> stop there and go on to the turn. And a distance cap: never
+        more pushes than the planned metre needs, measured or not."""
+        C0 = self.pos(self.age)
+        if C0 is None:
+            print("  [fly] no position before going forward - turning instead")
+            return True
+        goal = max(1.0, min(BED_X, C0[0] - self.dist))
+        print(f"  [fly] forward toward the window in pushes of {self.pulse_s:.1f} s: x {C0[0]:.2f} -> {goal:.2f}")
+        pushes, last_x, stuck = 0, C0[0], 0
+        C = C0
+        while self.alive("GO"):
+            if C[0] <= goal + 0.05:
+                print(f"  [fly] over the bed: x {C[0]:.2f}")
+                return True
+            # never more than the planned metre (+10 cm), measured from the start
+            if C0[0] - C[0] >= self.dist + 0.1 or pushes >= int(math.ceil(self.dist / 0.15)) + 2:
+                print(f"  [fly] {C0[0] - C[0]:.2f} m in {pushes} pushes - enough, stopping at x {C[0]:.2f}")
+                return True
+            self.msg = f"forward push {pushes + 1}: x {C[0]:.2f} -> {goal:.2f} (stick {self.speed:.2f})"
+            self.cmd = (0.0, 0.0, self.speed)
+            self.s.move(bf=self.speed)
+            time.sleep(self.pulse_s)
+            self.s.move(0, 0, 0, 0); self.cmd = (0.0, 0.0, 0.0)
+            pushes += 1
+            with self.lock:
+                n0 = self.n_pos
+            t0 = time.time()
+            while self.alive("GO") and time.time() - t0 < 4.0:
+                with self.lock:
+                    fresh = self.n_pos - n0
+                # a position arrives ~1.2 s after its picture was taken: only answers
+                # that arrive well after letting go show where the push ended
+                if fresh >= 2 and time.time() - t0 >= self.latency:
+                    break
+                time.sleep(0.1)
+            if not self.alive("GO"):
+                break
+            if fresh < 2:
+                print(f"  [fly] no fresh position after push {pushes} - stopping here")
+                return True
+            C = self.pos(self.age)
+            if C is None:
+                return True
+            moved = last_x - C[0]
+            print(f"  [fly] push {pushes}: x {last_x:.2f} -> {C[0]:.2f} ({moved:+.2f} m)")
+            if moved < 0.03:
+                stuck += 1
+                if stuck >= 2 and self.speed < 0.5:
+                    self.speed = round(min(0.5, self.speed + 0.05), 2)
+                    stuck = 0
+                    print(f"  [fly] not getting closer - forward stick up to {self.speed:.2f}")
+            else:
+                stuck = 0
+            last_x = C[0]
+        self.s.move(0, 0, 0, 0); self.cmd = (0.0, 0.0, 0.0)
+        return False
+
+    def to_bed_continuous(self):
         """Forward until the position says over the bed (x <= BED_X).
         10.11 13:58: at stick 0.40 it suddenly sped up, the position was lost
         at x 2.3, and 4 BLIND pushes took it on towards the wall. So now:
