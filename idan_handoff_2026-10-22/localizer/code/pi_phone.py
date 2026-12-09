@@ -53,9 +53,32 @@ class PyAdb:
             os.makedirs(os.path.dirname(key_path), exist_ok=True)
             keygen(key_path)
         signer = PythonRSASigner(open(key_path + ".pub").read(), open(key_path).read())
-        self.dev = AdbDeviceUsb(serial=serial, default_transport_timeout_s=9.0)
         print("  connecting to the phone over USB (accept 'Allow USB debugging' on the phone)...")
-        self.dev.connect(rsa_keys=[signer], auth_timeout_s=60.0)
+        # a second connection right after another program's (09.12: --ping, then the
+        # stream test) can fail with LIBUSB_ERROR_IO until the phone resets the link
+        last = None
+        for attempt in range(4):
+            self.dev = AdbDeviceUsb(serial=serial, default_transport_timeout_s=9.0)
+            try:
+                self.dev.connect(rsa_keys=[signer], auth_timeout_s=60.0)
+                break
+            except Exception as e:
+                last = e
+                try:
+                    self.dev.close()
+                except Exception:
+                    pass
+                print(f"  (USB connect failed, retrying: {type(e).__name__})")
+                time.sleep(2.0 + attempt)
+        else:
+            raise SystemExit(f"cannot talk to the phone over USB: {last}\n"
+                             "  unplug and plug the phone back in, and accept 'Allow USB debugging'")
+
+    def close(self):
+        try:
+            self.dev.close()
+        except Exception:
+            pass
 
     def shell(self, cmd, timeout=15):
         return self.dev.shell(cmd, timeout_s=timeout, read_timeout_s=timeout)
@@ -111,7 +134,9 @@ def screen_size(serial=None, pyadb=None):
     out = pyadb.shell("wm size") if pyadb is not None else _adb(serial, "shell", "wm", "size").stdout
     sizes = [l.split(":")[1].strip() for l in out.splitlines() if "size" in l.lower()]
     w, h = (int(v) for v in sizes[-1].split("x"))
-    return w, h
+    # the scrcpy picture is the screen rounded down to multiples of 8 (2340 -> 2336
+    # on the S24): stick positions were set up on that picture, so use the same size
+    return w - w % 8, h - h % 8
 
 
 class _Dev:
@@ -248,6 +273,8 @@ class PiPhone:
 
     def close(self):
         self._live = False
+        if getattr(self, "pyadb", None) is not None:
+            threading.Timer(0.5, self.pyadb.close).start()
         for s in (self._vs, self._cs):
             try:
                 s.close()
@@ -268,7 +295,8 @@ if __name__ == "__main__":
             print(_adb(None, "devices").stdout)
         else:
             A = PyAdb()
-            print("  phone:", A.shell("getprop ro.product.model").strip(), "| screen:", screen_size(pyadb=A))
+            print("  phone:", A.shell("getprop ro.product.model").strip(), "| screen (as streamed):", screen_size(pyadb=A))
+            A.close()
         sys.exit(0)
     repo = sys.argv[1] if len(sys.argv) > 1 else "../DJI-Neo-to-PC-main"
     ms = int(sys.argv[2]) if len(sys.argv) > 2 else 1024
