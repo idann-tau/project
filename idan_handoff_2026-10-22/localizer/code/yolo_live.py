@@ -54,6 +54,7 @@ class Runner:
         self.pending = None
         self.ms = []
         self.stop = False
+        self.busy = False
         # tiny model only (Pi Zero): follow the last corners instead of running
         # the network every frame; the gyro names the window (no 'bed' in pico)
         self.hint = None                 # callable -> gyro yaw or None (set by the mission)
@@ -123,6 +124,7 @@ class Runner:
                 time.sleep(0.003)
                 continue
             n, f = job
+            self.busy = True
             t0 = time.time()
             if time.time() - self.t_last > self.forget_s:
                 self.last_C = self.last_R = None
@@ -154,6 +156,7 @@ class Runner:
             self.ms.append((time.time() - t0) * 1000)
             with self.lock:
                 self.out = (n, dets, s, time.time())
+            self.busy = False
 
 
 def room_map(room_json, room, trail, cur, held):

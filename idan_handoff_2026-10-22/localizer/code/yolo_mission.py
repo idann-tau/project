@@ -412,8 +412,10 @@ def main():
     ap.add_argument("--pi-phone", action="store_true",
                     help="Raspberry Pi: a scaled-down phone stream (code/pi_phone.py) instead of the full screen")
     ap.add_argument("--max-size", type=int, default=1024, help="--pi-phone: longest side of the streamed screen")
-    ap.add_argument("--max-fps", type=int, default=8, help="--pi-phone: frames per second the phone sends")
+    ap.add_argument("--max-fps", type=int, default=6, help="--pi-phone: frames per second the phone sends")
     ap.add_argument("--no-record", action="store_true", help="do not record the flight video (saves CPU on a Pi)")
+    ap.add_argument("--web", type=int, default=0, metavar="PORT",
+                    help="live view in a browser on the PC: http://<pi-address>:PORT (one picture a second)")
     ap.add_argument("--speed", type=float, default=0.3, help="forward stick (grows to 0.5 if not moving)")
     ap.add_argument("--up-to", type=float, default=1.25, help="climb until the YOLO height is this (m)")
     ap.add_argument("--up-s", type=float, default=3.0, help="... or this many seconds of pressing up in all")
@@ -473,7 +475,10 @@ def main():
             if list(cfg.get("screen", [])) != full:
                 sys.exit(f"phone screen {full[0]}x{full[1]} but sticks set up on {cfg.get('screen')}")
             sticks = Sticks(phone.dev, cfg)
-        cap = NeoCapture(phone, use, None if a.no_record else out + ".mp4")
+        if a.pi_phone:
+            cap = PP.PiCapture(phone, use)       # gyro from the brightness plane, colour only on demand
+        else:
+            cap = NeoCapture(phone, use, None if a.no_record else out + ".mp4")
         cap.gyro_K = D.scale_K(K, (W, H), (W // 4, H // 4))
 
     model = YR.load_model(a.yolo, YR.WORDS, a.imgsz, custom_words=False)
@@ -493,6 +498,11 @@ def main():
     signal.signal(signal.SIGINT, lambda *_: stop.__setitem__(0, True))
     WIN = "YOLO MISSION  (h = STOP)"
     trail, last_out, n = [], None, 0
+    last_f, t_web = None, 0.0
+    web = None
+    if a.web:
+        import web_view
+        web = web_view.WebView(a.web)
     last_line = None
     small_prev = None
     logw = open(out + "_log.csv", "w", newline="")
@@ -501,7 +511,11 @@ def main():
     try:
         while not stop[0] and not pilot.stop:
             if cap is not None:
-                ok, f = cap.read()
+                if a.pi_phone:
+                    # one core: convert a frame to colour only when the detector is free for it
+                    ok, f = cap.read(convert=not run.busy)
+                else:
+                    ok, f = cap.read()
                 if not ok or getattr(cap, "stop_requested", False):
                     break
                 head.add(cap.take_rotation())
@@ -518,8 +532,10 @@ def main():
                 small_prev = g
                 time.sleep(1 / 30)
             n += 1
-            head.mark(n)
-            run.give(n, f)
+            if f is not None:
+                head.mark(n)
+                run.give(n, f)
+                last_f = f
             o = run.take()
             dets, obj = [], ""
             if o is not None:
@@ -540,6 +556,21 @@ def main():
                          round(s["yaw"], 1) if (o is not None and o[2] is not None) else "",
                          "" if yaw is None else round(yaw, 1), "" if age is None else round(age, 2),
                          *[round(v, 2) for v in pilot.cmd], obj, msg])
+            if web is not None and last_f is not None and time.time() - t_web > 1.0:
+                t_web = time.time()
+                v = last_f.copy()
+                for d in dets:
+                    if d[6] is not None:
+                        cv2.polylines(v, [np.asarray(d[6], np.int32).reshape(-1, 1, 2)], True, (0, 255, 0), 2)
+                for i, txt in enumerate([f"{st}: {msg[:60]}",
+                                         "no position" if C is None else
+                                         f"x {C[0]:.2f}  y {C[1]:.2f}  z {C[2]:.2f}  ({age:.1f} s)"
+                                         + ("" if yaw is None else f"  heading {yaw:.0f}")]):
+                    cv2.putText(v, txt, (6, 18 + 18 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3, cv2.LINE_AA)
+                    cv2.putText(v, txt, (6, 18 + 18 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+                okj, jb = cv2.imencode(".jpg", v, [cv2.IMWRITE_JPEG_QUALITY, 70])
+                if okj:
+                    web.update(jb.tobytes())
             if a.no_show:                            # no drawing at all: the Pi's CPU is for YOLO
                 line = f"  [{st}] {msg[:90]}"
                 if line != last_line or n % 150 == 0:       # on a change, or every ~5 s
@@ -547,6 +578,8 @@ def main():
                     last_line = line
                 continue
             # ── screen ──
+            if f is None:
+                continue
             vis = f.copy()
             YR.draw(vis, dets, YR.WORDS, stale=False)
             col = {"IDLE": (200, 200, 200), "LAND": (0, 200, 255)}.get(st, (0, 230, 0))
@@ -597,7 +630,8 @@ def main():
         print(f"\n  sticks released. saved {out}_log.csv" + ("" if a.source else f", {out}.mp4"))
         if hasattr(model, "detect"):
             print(f"  tiny model: network {run.n_net} times, followed {run.n_follow}, re-found by the gyro {run.n_pred}; "
-                  f"median {np.median(run.ms):.0f} ms per answer")
+                  f"median {np.median(run.ms):.0f} ms per answer"
+                  + (f"; gyro {np.median(cap.gyro_ms):.0f} ms per frame" if getattr(cap, "gyro_ms", None) else ""))
 
 
 if __name__ == "__main__":

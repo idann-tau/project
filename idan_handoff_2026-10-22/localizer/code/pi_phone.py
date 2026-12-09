@@ -242,6 +242,16 @@ class PiPhone:
                     self.decoded += 1
         self._live = False
 
+    def wait_raw(self, last_seq, timeout=1.0):
+        """(seq, decoded frame) newer than last_seq, without converting it, or (last_seq, None)."""
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            with self._lock:
+                if self._raw is not None and self._seq != last_seq:
+                    return self._seq, self._raw
+            time.sleep(0.004)
+        return last_seq, None
+
     def latest(self):
         with self._lock:
             raw, seq = self._raw, self._seq
@@ -285,6 +295,89 @@ class PiPhone:
                 self._proc.terminate()
         except Exception:
             pass
+
+
+class PiCapture:
+    """Like neo_live.NeoCapture, made for one slow core. Every frame feeds the
+    visual gyro from the brightness plane the decoder already has (no colour
+    conversion); a frame is converted to colour only when the mission asks for
+    one (read(convert=True)) - i.e. when the detector is free to look at it."""
+
+    def __init__(self, phone, use):
+        import localize as LZ
+        self.LZ, self.phone, self.use = LZ, phone, use
+        self.lock = threading.Lock()
+        self.raw, self.seq, self.read_seq = None, 0, 0
+        self.acc, self.acc_ok, self.gyro_K, self.fails, self.last_fails = np.eye(3), False, None, 0, 0
+        self.stop = self.stop_requested = False
+        self.gyro_ms = []
+        threading.Thread(target=self._pump, daemon=True).start()
+
+    def _gray(self, raw):
+        ux, uy, uw, uh = self.use
+        pl = raw.planes[0]
+        y = np.frombuffer(pl, np.uint8).reshape(raw.height, pl.line_size)
+        return y[uy:uy + uh, ux:ux + uw]
+
+    def _pump(self):
+        import cv2
+        LZ = self.LZ
+        ux, uy, uw, uh = self.use
+        prev, last = None, 0
+        while not self.stop:
+            last, raw = self.phone.wait_raw(last, 1.0)
+            if raw is None:
+                continue
+            t0 = time.time()
+            g = cv2.resize(self._gray(raw), (uw // 4, uh // 4), interpolation=cv2.INTER_AREA)
+            bh = LZ.banner_height(g)
+            if bh:
+                g = LZ.hide_banner(g, bh)
+            if prev is not None and self.gyro_K is not None:
+                try:
+                    Rs = LZ.gyro_step(prev, g, self.gyro_K)
+                except Exception:
+                    Rs = None
+                with self.lock:
+                    if Rs is not None:
+                        self.acc = Rs @ self.acc; self.acc_ok = True
+                    else:
+                        self.fails += 100 if getattr(LZ.gyro_step, "jump", False) else 1
+            prev = g
+            self.gyro_ms.append((time.time() - t0) * 1000)
+            with self.lock:
+                self.raw, self.seq = raw, self.seq + 1
+
+    def read(self, convert=True):
+        t0 = time.time()
+        while time.time() - t0 < 3.0:
+            with self.lock:
+                raw, seq = self.raw, self.seq
+            if raw is not None and seq != self.read_seq:
+                self.read_seq = seq
+                if not convert:
+                    return True, None
+                ux, uy, uw, uh = self.use
+                return True, np.ascontiguousarray(raw.to_ndarray(format="bgr24")[uy:uy + uh, ux:ux + uw])
+            time.sleep(0.004)
+        print("no new picture for 3 s - stopping (is the drone's camera picture live on the phone?)")
+        return False, None
+
+    def take_rotation(self):
+        with self.lock:
+            R = self.acc if self.acc_ok else None
+            self.acc, self.acc_ok = np.eye(3), False
+            self.last_fails, self.fails = self.fails, 0
+        return R
+
+    def isOpened(self):
+        return True
+
+    def set(self, *a):
+        return False
+
+    def release(self):
+        self.stop = True
 
 
 if __name__ == "__main__":
