@@ -108,6 +108,9 @@ class Runner:
         if self.follow is not None and self.last_C is not None and self.followed < self.max_follow and not turning:
             dets = sharpen(self.follow)
             s = YP.frame_pose(dets, self.K, self.dist, self.cat, self.room, self.W, self.H, self.last_C, self.last_R)
+            # 09.12 18:48: followed 0 times - the free fit (z ~0.7) was compared with the
+            # LEVEL last position (z ~1.2) and always looked like a 0.5 m jump
+            s = self._level(s)
             if s is not None and (s.get("partial") or np.linalg.norm(s["C"] - self.last_C) > 0.4):
                 s = None
             if s is not None:
@@ -124,6 +127,7 @@ class Runner:
                 d = [("window", 1.0, *q.min(0), *q.max(0), q)]
                 s = YP.frame_pose(d, self.K, self.dist, self.cat, self.room, self.W, self.H, self.last_C, R_now,
                                   yaw_hint=YP.pitch_yaw(R_now)[0])
+                s = self._level(s)
                 if s is not None and not s.get("partial") and np.linalg.norm(s["C"] - self.last_C) < 0.4:
                     self.follow, self.followed = d, 1
                     self.n_pred += 1

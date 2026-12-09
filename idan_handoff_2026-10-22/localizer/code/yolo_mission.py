@@ -314,8 +314,15 @@ class Mission:
         3.5 s -> stop there and go on to the turn. And a distance cap: never
         more pushes than the planned metre needs, measured or not."""
         C0 = self.pos(self.age)
+        t0 = time.time()
+        while C0 is None and self.alive("GO") and time.time() - t0 < 6.0:
+            # 09.12 18:48: g came 2 s after the last position and it skipped the forward
+            # leg altogether. Hover and wait for one.
+            self.msg = f"waiting for a position before going forward ({time.time() - t0:.0f} s)"
+            time.sleep(0.2)
+            C0 = self.pos(self.age)
         if C0 is None:
-            print("  [fly] no position before going forward - turning instead")
+            print("  [fly] no position for 6 s - not going forward blind; turning to find the window")
             return True
         # the goal comes from the ROOM MODEL: a point well on the bed (09.12 18:25 it
         # stopped at x 2.3 - the bed's edge - when the window went out of the picture)
@@ -477,12 +484,18 @@ class Mission:
                 self.set("IDLE", f"turned {turned:.0f} deg and did not see the window above the bed - hovering")
                 return False
             self.msg = f"turning in place: {turned:.0f} deg (gyro)" + ("  - window above the bed in view" if seen else "")
+            # the last part of the turn - where the window must come back - in small steps
+            # with a pause long enough for one detector answer per view (09.12: ~1.5 s per
+            # answer; the window went past between two answers)
+            late = self.tiny and turned >= self.min_turn - 90
+            push = 0.25 if late else self.turn_push
+            pause = 1.8 if late else self.turn_pause
             self.cmd = (self.turn_stick, 0.0, 0.0)
             self.s.move(rcw=self.turn_stick)
-            time.sleep(self.turn_push)
+            time.sleep(push)
             self.s.move(0, 0, 0, 0)
             self.cmd = (0.0, 0.0, 0.0)
-            time.sleep(self.turn_pause)
+            time.sleep(pause)
         return False
 
 

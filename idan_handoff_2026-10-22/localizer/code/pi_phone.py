@@ -307,7 +307,7 @@ class PiCapture:
     conversion); a frame is converted to colour only when the mission asks for
     one (read(convert=True)) - i.e. when the detector is free to look at it."""
 
-    def __init__(self, phone, use, gyro_div=8):
+    def __init__(self, phone, use, gyro_div=5):
         import localize as LZ
         self.gyro_div = gyro_div                 # the gyro works on 1/gyro_div of the picture
         self.cpu = 0.0
