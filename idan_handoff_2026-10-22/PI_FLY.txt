@@ -1,0 +1,18 @@
+pi_fly - flying the Neo from the Raspberry Pi Zero (09.12.2026)
+
+Chain: Neo --Wi-Fi--> phone (DJI Fly, sticks screen) --USB/OTG--> Pi Zero
+       Pi: phone stream (scaled down) -> tiny model (pico) + corner sharpening + following + gyro
+           -> position -> mission -> stick touches back to the phone.
+
+Copy:  scp -r pi_fly elhar@<pi-address>:~
+Once:  cd ~/pi_fly && bash setup_fly.sh
+Then, in order:
+  1. bash 1_check_phone.sh   phone seen, stream speed (decoded / converted per second)
+  2. bash 2_fly_dry.sh       hold the drone by hand in front of the window above the bed:
+                             positions must appear and make sense. Nothing is sent.
+  3. bash 3_fly.sh           the real thing. t, then g. h = STOP, l = land, q = quit.
+
+Inside: localizer/code (repo main), pico_pose_trained_160x96.onnx, room model,
+calib/neo_phone_mirror_elhar.npz, configs/neo_sticks.json (YOUR phone),
+DJI-Neo-to-PC-main/scrcpy-server-*.jar.
+If the phone's screen is not 1080x2336 the mission stops and says so (sticks set up on another screen).
