@@ -53,8 +53,14 @@ desktop.ini
 *.npz.shards/
 
 # ── stray scratch files with no extension ──────────────────────────────────
-# e.g. "new solver/zisgxr3t", 99 MB of nothing anybody needs
-new solver/zisgxr3t
+# 99 MB of nothing anybody needs.
+#
+# NOTE the leading **: a pattern containing a slash is ANCHORED to the repo
+# root, so plain "new solver/zisgxr3t" stopped matching the moment the folder
+# was moved into archive/ - and the next `git add -A` committed all 99 MB of
+# it. GitHub accepted it with a warning. Patterns for a specific file inside
+# a specific folder get ** so they survive the folder being moved.
+**/new solver/zisgxr3t
 *.partial
 
 # ── big scratch images ─────────────────────────────────────────────────────
