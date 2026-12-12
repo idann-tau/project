@@ -41,25 +41,24 @@ python code/run.py configs/idan_check3.json --no-show --log results/check3.csv
 ## מבנה
 
 ```
-localize.py                      פקודה אחת מתיקיית השורש: python3 localize.py check3.MP4
-room.json                        מודל החדר: 10 אובייקטים, 80 צלעות
-camera_calibration_neo.npz       הרחפן. 1920x1080, fx 1224
-camera_calibration.npz           הטלפון. 1280x720, fx 954
-new solver/                      הפותר: pnl, edge_fit, live_track, mark_edges, vp_init
-room_model.py                    טעינה, ציור, הנחה על תמונה, pose_6dof
+FOR_DAN.md                       מדריך למנחה: הטיסה האוטונומית מהפיי זירו
 
-idan_handoff_2026-10-22/         המערכת הפועלת, הגרסה הנוכחית
-  localizer/code/                localize, detect_rects, neo_live, neo_fly ועוד
+idan_handoff_2026-10-22/         המערכת הפועלת. זו התיקייה היחידה שצריך כדי להטיס
+  setup_fly.sh, 1_check_phone.sh, 2_fly_dry.sh, 3_fly.sh
+                                 ההרצה על הפיי, לפי הסדר
+  localizer/code/                yolo_mission, yolo_live, tiny_detect, corner_refine,
+                                 level_pose, pi_phone, localize, line_track ועוד
   localizer/configs/             איזה וידאו הולך עם איזה מודל ועם איזה כיול
-  localizer/models/idan_room/    אותו room.json
+  localizer/models/elhar_room/   מודל החדר המדוד שהטיסה מכוילת אליו
   localizer/calib/               הכיולים. לא מתחלפים, ואין שלב שיתפוס החלפה
+  localizer/pi_zero/             הרשת הזעירה: תיוג, אימון, מדידות על הזירו
   localizer/results/             תוצאות מדודות (csv). ההקלטות עצמן לא ב-git
   DJI-Neo-to-PC-main/            שיקוף מסך והזרקת מגע לאנדרואיד
-  README_ANDROID.md              טיסה מהמחשב: מה צריך ובאיזה סדר
-  check_setup.py                 בודק שהכל מותקן לפני טיסה
 
-מצגת/                            מצגות האמצע והעדכון, עם הקוד שמייצר אותן
-NIGHT_REPORT.md                  ביקורת קוד מלאה וסקירת ספרות
+docs/                            דוחות, מצגות, והקוד שמייצר אותן
+archive/                         ניסויים מוקדמים שאינם חלק מהמערכת: Gaussian
+                                 Splatting, SIFT, ArUco, הפותר הישן, וסקריפטים
+                                 חד-פעמיים. נשמר להיסטוריה, לא נדרש לכלום
 ```
 
 ---
@@ -128,7 +127,7 @@ idan_handoff_2026-10-22/localizer/pi_zero/
 ## מוסכמות
 
 - `python3`, לא `python`.
-- בתיקייה `new solver` יש רווח — מרכאות בכל פקודה.
+- בתיקייה `archive/new solver` יש רווח בשם — מרכאות בכל פקודה שנוגעת בה.
 - כיול לכל מצלמה, ואין החלפה. כיול שגוי לא קורס, הוא מחזיר מספרים שגויים.
 - כל מספר בדוחות מגיע מקובץ מדידה ששמור כאן. אם מספר לא ניתן לשחזור — הוא לא
   נכנס.
