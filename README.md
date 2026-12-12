@@ -42,6 +42,7 @@ python code/run.py configs/idan_check3.json --no-show --log results/check3.csv
 
 ```
 FOR_DAN.md                       מדריך למנחה: הטיסה האוטונומית מהפיי זירו
+NEW_ROOM.md                      מדריך: בניית מודל לחדר חדש (code/new_room.py)
 
 idan_handoff_2026-10-22/         המערכת הפועלת. זו התיקייה היחידה שצריך כדי להטיס
   setup_fly.sh, 1_check_phone.sh, 2_fly_dry.sh, 3_fly.sh
