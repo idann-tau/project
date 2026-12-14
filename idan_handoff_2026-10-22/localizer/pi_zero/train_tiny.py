@@ -527,6 +527,11 @@ def main():
     ap.add_argument("--data", default=None, metavar="DATA.yaml",
                     help="train on an arbitrary ultralytics data.yaml instead of the "
                          "auto-labelled dataset - used for the pretraining stage")
+    ap.add_argument("--run", default=None, metavar="NAME",
+                    help="name of the run folder under runs/ (default: <design>_<size>). "
+                         "Use a different one for throwaway runs")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="allow a run to replace an existing one of the same name")
     ap.add_argument("--check", action="store_true", help="inspect the dataset and stop")
     ap.add_argument("--out", default=os.path.join(HERE, "models"))
     a = ap.parse_args()
@@ -570,6 +575,17 @@ def main():
         sys.exit(0)
 
     w, h = (int(v) for v in a.size.lower().split("x"))
+    run = a.run or f"{a.design}_{w}x{h}"
+    # A 1-epoch smoke test once overwrote a 179-epoch model and the ONNX
+    # exported from it, because the run name is derived from the design and
+    # ultralytics was told exist_ok=True. Only git had the good weights. A run
+    # now refuses to land on top of another one.
+    prev = os.path.join(HERE, "runs", run, "weights", "best.pt")
+    if os.path.exists(prev) and not a.overwrite:
+        sys.exit(f"\nruns/{run} already holds a trained model:\n  {prev}\n"
+                 f"Training would replace it, and the exported ONNX with it.\n"
+                 f"  --run {run}_v2      to keep both\n"
+                 f"  --overwrite         to replace it on purpose")
     work = os.path.join(HERE, "_work")
     cfg, is_pose = build_cfg(a.design, work)
 
@@ -583,7 +599,7 @@ def main():
     print(f"\ntraining {a.design} ({kind}) at {w}x{h} for {a.epochs} epochs on {data}")
     model.train(
         data=data, epochs=a.epochs, imgsz=max(w, h), rect=True, batch=a.batch,
-        project=os.path.join(HERE, "runs"), name=f"{a.design}_{w}x{h}", exist_ok=True,
+        project=os.path.join(HERE, "runs"), name=run, exist_ok=True,
         # our pictures come from one room and one camera: flipping left-right
         # is the one augmentation that genuinely adds a view we might see,
         # and rotation is not - a drone keeps the horizon roughly level.
@@ -593,10 +609,10 @@ def main():
     )
 
     os.makedirs(a.out, exist_ok=True)
-    best = os.path.join(HERE, "runs", f"{a.design}_{w}x{h}", "weights", "best.pt")
+    best = os.path.join(HERE, "runs", run, "weights", "best.pt")
     print(f"\nexporting {best} to ONNX opset 12 (what OpenCV dnn on the Pi reads)")
     onnx = YOLO(best).export(format="onnx", imgsz=[h, w], opset=12, simplify=True, dynamic=False)
-    dest = os.path.join(a.out, f"{a.design}_trained_{w}x{h}.onnx")
+    dest = os.path.join(a.out, f"{run.replace('_' + f'{w}x{h}', '')}_trained_{w}x{h}.onnx")
     os.replace(onnx, dest)
     print(f"  -> {dest}")
     print("\nnext, in this order:")
