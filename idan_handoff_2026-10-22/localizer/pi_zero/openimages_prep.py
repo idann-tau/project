@@ -166,9 +166,28 @@ def main():
     # special case. The class ORDER here is the order of `ok`, and it does not
     # have to match our room words: stage 2 discards this head entirely.
     out = os.path.abspath(a.out)
-    view_train = ds.take(int(len(ds) * 0.9), seed=51)
-    ids = set(view_train.values("id"))
-    view_val = ds.match(~fo.ViewField("id").is_in(ids))
+    if os.path.isdir(out):
+        import shutil
+        print(f"  clearing {out} (a merged export is how train and val overlap)")
+        shutil.rmtree(out)
+
+    # Disjoint split, by SLICING a shuffled view. The previous version matched
+    # on sample ids with a ViewField expression; it silently matched nothing,
+    # so val came out as the whole dataset - 3000 of 3000, every training
+    # image included. A validation set that contains the training set reports
+    # memorisation as accuracy, which is the one number nobody can sanity-check
+    # by eye. Slicing cannot do that: the two views are halves of one order.
+    shuffled = ds.shuffle(seed=51)
+    cut = int(len(shuffled) * 0.9)
+    view_train, view_val = shuffled[:cut], shuffled[cut:]
+
+    ids_t = set(view_train.values("id"))
+    ids_v = set(view_val.values("id"))
+    overlap = ids_t & ids_v
+    if overlap or not ids_v:
+        sys.exit(f"split is wrong: {len(ids_t)} train, {len(ids_v)} val, "
+                 f"{len(overlap)} in BOTH - refusing to write it")
+
     for name, view in (("train", view_train), ("val", view_val)):
         view.export(
             export_dir=out,
@@ -178,6 +197,8 @@ def main():
             classes=ok,
         )
         print(f"  {name}: {len(view)} images")
+    print(f"  split checked: {len(ids_t)} + {len(ids_v)} = {len(ids_t) + len(ids_v)}, "
+          f"no image in both")
 
     print(f"\nwrote {out}")
     print("\nstage 1 - pretrain the backbone on it:")

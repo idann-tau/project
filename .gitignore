@@ -160,3 +160,11 @@ idan_handoff_2026-10-14/
 # the code. Note both rules end in /* - git does not descend into an
 # excluded directory, so a "!" rule inside one would never fire.
 !**/pi_zero/models/*_trained_*.onnx
+
+# Open Images pulled by openimages_prep.py - thousands of photos, rebuildable
+# in one command, and never ours to redistribute.
+**/pi_zero/dataset_oi/
+
+# Open Images pulled by openimages_prep.py - thousands of photos, rebuildable
+# in one command, and never ours to redistribute.
+**/pi_zero/dataset_oi/
