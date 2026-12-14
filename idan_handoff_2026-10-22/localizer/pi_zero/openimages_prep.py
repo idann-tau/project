@@ -49,14 +49,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # calls them. The right-hand side is NOT guessed: --check validates every one
 # against fiftyone's own class list and suggests near matches, because a
 # misspelt class name here is a silent empty download.
+# Open Images name -> our room word. Only the PLANAR ones can ever feed PnP:
+# a pose comes from four corners of a flat rectangle, and a chair has no such
+# face in the picture. The rest are landmarks - they tell the net what a room
+# looks like and what the window is NOT, which is worth real accuracy on the
+# window, but they never produce a position themselves.
+PLANAR = {"Window", "Door", "Television", "Picture frame", "Mirror", "Poster"}
 WORD_OF = {
     "Window": "window",
-    "Wardrobe": "wardrobe",
     "Door": "door",
     "Television": "television",
+    "Picture frame": "picture frame",
+    "Mirror": "mirror",
+    "Poster": "picture frame",
+    "Wardrobe": "wardrobe",
+    "Cupboard": "wardrobe",
     "Bed": "bed",
+    "Couch": "couch",
+    "Table": "table",
+    "Desk": "table",
+    "Chair": "chair",
+    "Nightstand": "nightstand",
+    "Shelf": "shelf",
 }
-DEFAULT = "Window,Door,Bed,Television"       # wardrobe left out: see --check output
+# Planar first - those are the ones that pay off twice.
+DEFAULT = ("Window,Door,Television,Picture frame,"
+           "Bed,Couch,Table,Chair,Cupboard,Shelf")
 
 
 def oi_classes():
@@ -90,7 +108,8 @@ def validate(wanted):
     for w in wanted:
         if w in names:
             ok.append(w)
-            print(f"  OK       {w:14s} -> our word '{WORD_OF.get(w, w.lower())}'")
+            tag = "corners -> PnP" if w in PLANAR else "landmark only"
+            print(f"  OK       {w:16s} -> '{WORD_OF.get(w, w.lower())}'   ({tag})")
         else:
             bad.append(w)
             print(f"  MISSING  {w:14s}   did you mean: {', '.join(near(w, names)) or '(nothing close)'}")
@@ -118,8 +137,13 @@ def main():
                  "Nothing was downloaded.")
     if a.check:
         n = a.max_per_class * len(ok)
+        flat = [w for w in ok if w in PLANAR]
         print(f"\nAll {len(ok)} class names are valid. A real run would fetch up to "
               f"{n} images\ninto {a.out} - expect several GB. Nothing downloaded now.")
+        print(f"\n{len(flat)} of them are planar and can feed PnP: {', '.join(flat)}")
+        print(f"{len(ok) - len(flat)} are landmarks only - they improve recognition of the "
+              "room,\nnot the pose. That is still worth having: most false windows are\n"
+              "furniture, and a net that knows what a couch is stops calling it a window.")
         return
 
     import fiftyone as fo
