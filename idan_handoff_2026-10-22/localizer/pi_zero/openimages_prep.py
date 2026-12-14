@@ -124,6 +124,12 @@ def main():
     ap.add_argument("--max-per-class", type=int, default=3000,
                     help="cap per class. 3000 x 4 classes is a few GB and a few hours "
                          "of training; start smaller to prove the pipeline")
+    ap.add_argument("--max-per-image", type=int, default=6,
+                    help="drop an image if any ONE class appears more than this many "
+                         "times in it. Measured on the first pull: 79%% of all Window "
+                         "boxes came from 319 photographs of building facades, up to 378 "
+                         "windows in one picture. Those teach a window seen from the "
+                         "street, and we need one seen from inside a room. 0 disables")
     ap.add_argument("--split", default="train", choices=("train", "validation", "test"))
     ap.add_argument("--out", default=os.path.join(HERE, "dataset_oi"))
     ap.add_argument("--check", action="store_true",
@@ -161,6 +167,28 @@ def main():
         dataset_name=f"oi_{'_'.join(ok)[:40]}_{a.max_per_class}",
     )
     print(f"  {len(ds)} images")
+
+    if a.max_per_image > 0:
+        # Done with plain .select() over ids we counted ourselves, not with a
+        # view expression: the split bug in this file was a view expression
+        # that matched nothing and was silently taken as "everything".
+        keep, dropped, lost = [], 0, 0
+        for smp in ds.select_fields("ground_truth"):
+            det = (smp["ground_truth"].detections if smp["ground_truth"] else []) or []
+            per = {}
+            for x in det:
+                per[x.label] = per.get(x.label, 0) + 1
+            if per and max(per.values()) > a.max_per_image:
+                dropped += 1
+                lost += len(det)
+            else:
+                keep.append(smp.id)
+        ds = ds.select(keep)
+        print(f"  crowded images dropped: {dropped} (more than {a.max_per_image} of one "
+              f"class), {lost} boxes with them")
+        print(f"  {len(ds)} images left")
+        if len(ds) < 50:
+            sys.exit("almost nothing survived the --max-per-image filter - raise it")
 
     # Export in the same layout auto_label.py writes, so train_tiny.py needs no
     # special case. The class ORDER here is the order of `ok`, and it does not
