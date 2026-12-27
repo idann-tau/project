@@ -25,7 +25,7 @@ weak detections). A Pi will be slower; it has to be measured there.
 sudo apt update && sudo apt install -y python3-venv adb git
 git clone https://github.com/idann-tau/project.git && cd project/idan_handoff_2026-10-22
 python3 -m venv ~/venv && source ~/venv/bin/activate
-pip install -r localizer/requirements_pi.txt
+bash install.sh          # from the repo root; detects the Pi and uses apt
 cd localizer
 python code/yolo_export.py                 # once: makes code/yoloe_room_416_ncnn_model
 ```

@@ -204,7 +204,7 @@ python code\model_audit.py --source videos\idan\check2.MP4 videos\idan\check3.MP
 1. מורידים את https://github.com/Penkov-D/DJI-Neo-to-PC (Code → Download ZIP)
    ופורסים ליד הפרויקט: `C:\Elhar\Project\lehakat_rehafim\DJI-Neo-to-PC-main`.
    לפי ה-README שלהם: את תיקיית `windows` שבתוכו פורסים באותה תיקייה.
-2. `pip install av`
+2. התקנה: `install.cmd` בוינדוס או `bash install.sh` בלינוקס, מתיקיית השורש
 
 כל פעם:
 1. טלפון בכבל, ניפוי באגים פעיל, DJI Fly פתוח ומחובר לרחפן, **הטלפון לאורך**
@@ -475,7 +475,7 @@ python code\run.py configs\elhar_live_mirror.json --source results\live\neo_<ז�
 
 ## 08.11 – זיהוי עם YOLO (YOLOE, אוצר מילים פתוח)
 - `code/yolo_room.py`: מראה מה רשת מאומנת רואה בחדר – קופסה, שם, ביטחון, ולחלון/תמונה/דלת גם 4 פינות מתוך קו המתאר (פינה חלולה = נחתכה בקצה התמונה). רק זיהוי, עדיין לא מיקום.
-- המודל `code/yoloe_room.pt`: YOLOE-11s-seg עם המילים של החדר כבר בפנים (window, picture frame, wardrobe, door, bed, headboard, television, nightstand) – לא צריך להוריד כלום חוץ מ-`pip install ultralytics`. YOLO רגיל (COCO) לא מכיר חלון/תמונה/ארון, ולכן אוצר מילים פתוח. YOLO-World לא נבחר: מודל הטקסט שלו לא נגיש מכאן.
+- המודל `code/yoloe_room.pt`: YOLOE-11s-seg עם המילים של החדר כבר בפנים (window, picture frame, wardrobe, door, bed, headboard, television, nightstand) – לא צריך להוריד כלום חוץ מחבילות האימון: `install.cmd train`. YOLO רגיל (COCO) לא מכיר חלון/תמונה/ארון, ולכן אוצר מילים פתוח. YOLO-World לא נבחר: מודל הטקסט שלו לא נגיש מכאן.
 - הרצה: `python code\yolo_room.py --source results\live\neo_20261014_000855.mp4`, לייב: `python code\yolo_room.py --repo ..\DJI-Neo-to-PC-main`. שומר ב-`results\yolo\` וידאו עם קופסאות ו-csv.
 - תוצאות (כל פריים עשירי, ~190 ms לפריים על 2 ליבות בענן):
   - 00:08 (מואר): חלון ב-251/471 פריימים (ביטחון 0.47), תמונה 119 (0.47), דלת 63, ארון 56 (כל דלת ארון בנפרד), מיטה 145. הפינות של החלון והתמונה יושבות על המסגרת.

@@ -11,7 +11,8 @@ Zero W, פי מאה מדי איטי. רשת זעירה עם שמונה המיל�
 ## 1. התקנה, פעם אחת
 
 ```
-pip install ultralytics
+install.cmd train          # וינדוס, מתיקיית השורש
+bash install.sh train      # לינוקס
 ```
 
 ## 2. תיוג אוטומטי
