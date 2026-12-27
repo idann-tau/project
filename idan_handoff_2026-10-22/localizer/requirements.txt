@@ -1,5 +1,10 @@
-# PC (Windows): the YOLO part on top of the localizer
+# What the LOCALIZER needs, and nothing else.
+#
+# localize.py, detect_rects.py, line_track.py and the Pi flight path import
+# numpy and OpenCV and nothing further - checked, not assumed. So reproducing
+# a measurement or flying does NOT need torch, and this file does not pull it.
+#
+# Training and auto-labelling do: requirements-train.txt.
 numpy
 opencv-python
 av            # the phone stream (DJI-Neo-to-PC)
-ultralytics   # YOLOE; pulls torch (CPU) with it

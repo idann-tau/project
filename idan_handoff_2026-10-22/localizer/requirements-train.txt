@@ -1,0 +1,9 @@
+# On top of requirements.txt, only for making models - not for flying.
+#   auto_label.py      YOLOE labels our recordings
+#   train_tiny.py      trains and exports the tiny model
+#   openimages_prep.py pulls a slice of Open Images
+#
+# ultralytics brings torch with it: about 2 GB. Skip this file unless you are
+# going to train.
+ultralytics>=8.3     # 8.0.x predates YOLOE and will fail at import
+fiftyone             # only for openimages_prep.py

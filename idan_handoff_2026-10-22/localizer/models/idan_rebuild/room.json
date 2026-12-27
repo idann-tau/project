@@ -1,0 +1,151 @@
+{
+ "_from": "new_room.py",
+ "_name": "idan_rebuild",
+ "_frame": "origin = the floor corner where walls y0 and x0 meet; x along y0 (L), y along x0 (W), z up",
+ "room_m": [
+  2.927,
+  2.693,
+  2.644
+ ],
+ "objects": [
+  {
+   "name": "poster2",
+   "kind": "rect",
+   "on": "y0",
+   "u_m": 0.487,
+   "z_m": 1.316,
+   "w_m": 0.3,
+   "h_m": 0.428,
+   "_kind": "other"
+  },
+  {
+   "name": "closet",
+   "kind": "box",
+   "at_m": [
+    1.962,
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.965,
+    0.63,
+    2.644
+   ],
+   "yaw_deg": 0.0,
+   "_against": "y0"
+  },
+  {
+   "name": "door_frame",
+   "kind": "rect",
+   "on": "xL",
+   "u_m": 1.051,
+   "z_m": 0.0,
+   "w_m": 0.905,
+   "h_m": 2.1,
+   "_kind": "door"
+  },
+  {
+   "name": "poster3",
+   "kind": "rect",
+   "on": "yW",
+   "u_m": 1.94,
+   "z_m": 0.929,
+   "w_m": 0.763,
+   "h_m": 0.516,
+   "_kind": "other"
+  },
+  {
+   "name": "nightstand",
+   "kind": "box",
+   "at_m": [
+    1.862,
+    2.276,
+    0.0
+   ],
+   "size_m": [
+    0.769,
+    0.417,
+    0.763
+   ],
+   "yaw_deg": 0.0,
+   "_against": "yW"
+  },
+  {
+   "name": "desk",
+   "kind": "box",
+   "at_m": [
+    0.813,
+    2.165,
+    0.0
+   ],
+   "size_m": [
+    1.049,
+    0.528,
+    0.749
+   ],
+   "yaw_deg": 0.0,
+   "_against": "yW"
+  },
+  {
+   "name": "poster",
+   "kind": "rect",
+   "on": "x0",
+   "u_m": 0.294,
+   "z_m": 1.328,
+   "w_m": 0.429,
+   "h_m": 0.299,
+   "_kind": "other"
+  },
+  {
+   "name": "window",
+   "kind": "rect",
+   "on": "x0",
+   "u_m": 1.056,
+   "z_m": 1.058,
+   "w_m": 1.07,
+   "h_m": 0.97,
+   "_kind": "window"
+  },
+  {
+   "name": "bed",
+   "kind": "box",
+   "at_m": [
+    0.0,
+    0.0,
+    0.02
+   ],
+   "size_m": [
+    0.981,
+    1.978,
+    0.153
+   ],
+   "yaw_deg": 0.0,
+   "_against": "x0"
+  },
+  {
+   "name": "mattress",
+   "kind": "box",
+   "at_m": [
+    0.0,
+    0.0,
+    0.173
+   ],
+   "size_m": [
+    0.92,
+    1.92,
+    0.185
+   ],
+   "yaw_deg": 0.0,
+   "_against": "x0"
+  }
+ ],
+ "_saved": "2026-12-14 18:18",
+ "_walls_done": [
+  "y0",
+  "xL",
+  "yW",
+  "x0",
+  "free"
+ ],
+ "_home": "window"
+}

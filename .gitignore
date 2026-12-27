@@ -168,3 +168,6 @@ idan_handoff_2026-10-14/
 # Open Images pulled by openimages_prep.py - thousands of photos, rebuildable
 # in one command, and never ours to redistribute.
 **/pi_zero/dataset_oi/
+
+# a local environment built by install.cmd / install.sh
+.venv/

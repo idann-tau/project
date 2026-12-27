@@ -257,7 +257,7 @@ and cannot feed PnP.
 - `python3`, never `python`. Idan's `python` is a 3.7 that broke an ultralytics
   install once already (8.0.145 predates YOLOE; you need ≥ 8.3).
 - `--model` is always explicit. No default model path anywhere.
-- Quote paths containing spaces — `"new solver"` exists.
+- Quote paths containing spaces — `"new_solver"` exists.
 - In `train_tiny.py`, `kind` is the ultralytics task (`pose`/`detect`) and
   `subdir` is the folder on disk (which `--keep-classes` renames to e.g.
   `pose_4cls`). Conflating them broke the script three separate times

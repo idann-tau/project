@@ -47,11 +47,11 @@
 ## איך להריץ
 
 ```
-python3 "code/new solver/live_track.py" --source video/drone_test.mp4 --model room.json --calib camera_calibration_neo.npz --bootstrap-click --display-width 1280 --log out.csv
+python3 "code/new_solver/live_track.py" --source video/drone_test.mp4 --model room.json --calib camera_calibration_neo.npz --bootstrap-click --display-width 1280 --log out.csv
 ```
 
 ייפתח חלון, תסמן שש צלעות או יותר על לפחות שלושה אובייקטים שונים, ומשם זה
-אוטומטי. שים לב ש‑`new solver` מכיל רווח — צריך מרכאות.
+אוטומטי. שים לב ש‑`new_solver` מכיל רווח — צריך מרכאות.
 
 ## מה יש בתיקיות
 

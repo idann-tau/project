@@ -37,19 +37,19 @@ measurement discipline around it (§5), not the tracker itself.
 
 ## 2. The pieces, in dependency order
 
-All code is under `code/`; run the commands from the folder that contains this file, so that `room.json` and the calibration files resolve. **The folder `new solver` contains a space —
+All code is under `code/`; run the commands from the folder that contains this file, so that `room.json` and the calibration files resolve. **The folder `new_solver` contains a space —
 quote it in every command.** The user runs `python3`, never `python`.
 
 | file | what it is |
 |---|---|
 | `room_model.py` | the model: load/check/draw `room.json`, 3D and plan views, overlay on a photo, `pose_6dof` |
 | `rect_pnp.py` | PnP foundations, calibration loading, the accuracy budget |
-| `new solver/pnl.py` | **P**erspective-n-**L**ine: pose from 2D–3D *line* correspondences by Levenberg–Marquardt |
-| `new solver/edge_fit.py` | LSD detection, matching image segments to model edges, ICP-style `refine`, the `agreement` health metric |
-| `new solver/mark_edges.py` | the marking UI (click edges, never corners) and `solve_from_edges` |
-| `new solver/live_track.py` | the real-time tracker — bootstrap, per-frame loop, gate, recovery |
-| `new solver/vp_init.py` | vanishing-point initialisation (works for rotation, not for the whole pose — §6) |
-| `new solver/auto_init.py` | correspondence-free chamfer search (**does not work** — kept as a documented negative result) |
+| `new_solver/pnl.py` | **P**erspective-n-**L**ine: pose from 2D–3D *line* correspondences by Levenberg–Marquardt |
+| `new_solver/edge_fit.py` | LSD detection, matching image segments to model edges, ICP-style `refine`, the `agreement` health metric |
+| `new_solver/mark_edges.py` | the marking UI (click edges, never corners) and `solve_from_edges` |
+| `new_solver/live_track.py` | the real-time tracker — bootstrap, per-frame loop, gate, recovery |
+| `new_solver/vp_init.py` | vanishing-point initialisation (works for rotation, not for the whole pose — §6) |
+| `new_solver/auto_init.py` | correspondence-free chamfer search (**does not work** — kept as a documented negative result) |
 | `calibrate_camera.py` | chessboard calibration, `--from FOLDER` for video frames |
 
 Entry points worth knowing:
@@ -96,12 +96,12 @@ stacked in the origin corner.
 
 ```bash
 # track a recorded clip, marking the first frame by hand
-python3 "code/new solver/live_track.py" --source video/drone_test.mp4 \
+python3 "code/new_solver/live_track.py" --source video/drone_test.mp4 \
         --model room.json --calib camera_calibration_neo.npz \
         --bootstrap-click --display-width 1280 --log out.csv
 
 # or start from a pose that is already solved and verified
-python3 "code/new solver/live_track.py" --source video/drone_test.mp4 \
+python3 "code/new_solver/live_track.py" --source video/drone_test.mp4 \
         --model room.json --calib camera_calibration_neo.npz \
         --bootstrap results/drone_bootstrap_pose.npz --log out.csv
 ```
