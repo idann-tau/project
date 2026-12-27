@@ -1,7 +1,7 @@
 task: pose
 mode: train
-model: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\_work\pico_pose-x.yaml
-data: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\dataset\pose_5cls\data.yaml
+model: pi_zero\_work\pico_pose-x.yaml
+data: pi_zero\dataset\pose_5cls\data.yaml
 epochs: 300
 time: null
 patience: 60
@@ -12,7 +12,7 @@ save_period: -1
 cache: false
 device: ""
 workers: 8
-project: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\runs
+project: pi_zero\runs
 name: pico_pose_oi
 exist_ok: true
 pretrained: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\runs\pico_pose_oi
+save_dir: pi_zero\runs\pico_pose_oi

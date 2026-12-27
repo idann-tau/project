@@ -3,9 +3,9 @@
 """
 mark_edges.py — mark EDGES, not corners, and never touch a hidden corner.
 
-    python3 "new solver/mark_edges.py" --selftest
-    python3 "new solver/mark_edges.py" --image shot.png
-    python3 "new solver/mark_edges.py" --camera 0
+    python3 "new_solver/mark_edges.py" --selftest
+    python3 "new_solver/mark_edges.py" --image shot.png
+    python3 "new_solver/mark_edges.py" --camera 0
 
 Why this exists
 ---------------

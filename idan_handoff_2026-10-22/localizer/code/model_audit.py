@@ -17,7 +17,7 @@ its own wrong position. That is the one to re-measure first.
 
     python model_audit.py --source video/check2.MP4 --model room.json \
         --detector-model ../blockout/partner_room_model.json \
-        --calib camera_calibration_neo.npz --solver "code/new solver"
+        --calib camera_calibration_neo.npz --solver "code/new_solver"
 """
 from __future__ import annotations
 import argparse, json, os, sys

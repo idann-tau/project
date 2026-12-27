@@ -3,8 +3,8 @@
 """
 edge_fit.py — refine a pose by fitting the model's edges to detected lines.
 
-    python3 "new solver/edge_fit.py" --selftest
-    python3 "new solver/edge_fit.py" --image room_model_frame.png \
+    python3 "new_solver/edge_fit.py" --selftest
+    python3 "new_solver/edge_fit.py" --image room_model_frame.png \
                                      --pose room_model_pose.npz
 
 What this does, and what it does not

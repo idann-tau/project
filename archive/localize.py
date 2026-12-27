@@ -219,7 +219,7 @@ def render_video(src, logpath, out, model_path, calib_path, every=4):
     import csv
     import cv2
     import numpy as np
-    sys.path.insert(0, os.path.join(ROOT, "new solver"))
+    sys.path.insert(0, os.path.join(ROOT, "new_solver"))
     sys.path.insert(0, ROOT)
     from room_model import RoomModel, draw_6dof
     import live_track as lt

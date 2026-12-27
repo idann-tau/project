@@ -42,7 +42,7 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for p in (HERE, os.path.join(HERE, "new solver")):
+for p in (HERE, os.path.join(HERE, "new_solver")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -149,7 +149,7 @@ def main():
     print("  struggle, and raising the recording quality is the fix.")
     print()
     print("  then, per frame:")
-    print('    python3 "new solver/mark_edges.py" --image FRAME '
+    print('    python3 "new_solver/mark_edges.py" --image FRAME '
           '--model room.json --calib camera_calibration_neo.npz')
     return 0
 

@@ -3,9 +3,9 @@
 """
 mark_edges.py — mark EDGES, not corners, and never touch a hidden corner.
 
-    python3 "new solver/mark_edges.py" --selftest
-    python3 "new solver/mark_edges.py" --image shot.png
-    python3 "new solver/mark_edges.py" --camera 0
+    python3 "new_solver/mark_edges.py" --selftest
+    python3 "new_solver/mark_edges.py" --image shot.png
+    python3 "new_solver/mark_edges.py" --camera 0
 
 Why this exists
 ---------------
@@ -190,19 +190,49 @@ def solve_from_edges(model, idx, lines, K, dist, room, verbose=True):
     a = np.array([A[i] for i in idx])
     b = np.array([B[i] for i in idx])
 
+    def finite(pose):
+        """A pose is only a pose if all twelve numbers are numbers."""
+        return (pose is not None and np.isfinite(pose[0]).all()
+                and np.isfinite(pose[1]).all())
+
     init, n_virt = init_from_intersections(model, idx, lines, K, dist)
     how = f"{n_virt} virtual corners from edge intersections"
-    if init is None:
+
+    # An initialisation can come back as NaN, and it used to be returned.
+    #
+    # Mark six edges that all lie on the bed and the mattress -- two boxes
+    # stacked in one corner -- and their virtual corners are very nearly
+    # coplanar. PnP on them returns a pose of NaNs rather than failing, and
+    # every check downstream silently passes it along: the self-test
+    # reported "6 virtual corners" and an error of nan for 7 runs in 60, and
+    # the live path would have handed those NaNs to the tracker. The caller
+    # cannot tell a NaN pose from a bad one, so it has to be caught here.
+    #
+    # Falling back to the grid search is right rather than giving up: the
+    # intersections being degenerate says nothing about whether the edges
+    # themselves determine the pose, and the search uses the edges directly.
+    if not finite(init):
         if verbose:
-            print(f"    only {n_virt} virtual corners — falling back to a "
-                  f"grid search over the room")
+            if init is not None:
+                print(f"    the {n_virt} intersections were degenerate "
+                      f"(the pose came out NaN) — falling back to a grid "
+                      f"search")
+            else:
+                print(f"    only {n_virt} virtual corners — falling back to "
+                      f"a grid search over the room")
         init, c0 = init_by_search(model, idx, lines, K, dist, room)
         how = f"grid search (residual {c0:.1f} px)"
-        if init is None:
+        if not finite(init):
             return None, None, None, "no initialisation"
     R0, t0 = init
     rv0, _ = cv2.Rodrigues(R0)
     R, t, rms = solve_pnl(a, b, np.asarray(lines, float), K, dist, rv0, t0)
+    if not (np.isfinite(R).all() and np.isfinite(t).all()
+            and np.isfinite(rms)):
+        # PnL itself can diverge. Same rule: do not hand back NaN.
+        if verbose:
+            print("    PnL diverged — no pose")
+        return None, None, None, "PnL diverged"
     if verbose:
         print(f"    init: {how}")
         print(f"    PnL over {len(idx)} edges -> residual {rms:.2f} px")
@@ -233,10 +263,25 @@ def describe_edge(model, obj, ei):
     nm = obj.get("name", "?")
     c = model.corners(obj)
     if model.kind(obj) == "box":
+        # "edge 7" told the person nothing.
+        #
+        # A rectangle's edges got words -- top, right side -- but a box's
+        # got their index, so the prompt for the one edge of the mattress
+        # that cannot be seen at all read "mattress, 0.92 x 1.92 x 0.18 m
+        # box, edge 7". There is no way to act on that except to guess,
+        # and the guess was wrong twice.
+        #
+        # Which rim it is, plus the midpoint in room coordinates, is
+        # unambiguous: the person can put a finger on the spot.
+        from room_model import BOX_EDGES
         s = c.max(0) - c.min(0)
-        what = RECT_EDGE_NAMES[ei % 4] if ei < 4 else f"edge {ei}"
+        e = BOX_EDGES[ei % len(BOX_EDGES)]
+        mid = (c[e[0]] + c[e[1]]) / 2.0
+        rim = ("bottom rim" if ei < 4 else
+               "top rim" if ei < 8 else "upright corner")
         return (f"{nm}", f"{s[0]:.2f} x {s[1]:.2f} x {s[2]:.2f} m box",
-                f"edge {ei}")
+                f"{rim}, middle at ({mid[0]:.2f}, {mid[1]:.2f}, "
+                f"{mid[2]:.2f}) m")
     w = float(np.linalg.norm(c[1] - c[0]))
     h = float(np.linalg.norm(c[3] - c[0]))
     wall = obj.get("on", "?")
@@ -434,6 +479,72 @@ def pick_edges(img, model, segs, order, labels, obj_of_edge,
 
 # ══════════════════════════════════════════════════════════════════════
 
+def edge_owners(rmodel):
+    """
+    Which object and which local edge each flattened edge belongs to.
+
+    `model_edges` concatenates every object's edges into one list, and the
+    index into that list is all the rest of the code ever sees. Several
+    things need to get back from the index to the object -- which is why
+    this is one function rather than the same loop written out three times.
+    """
+    from room_model import BOX_EDGES
+    out = []
+    for o in rmodel.objects:
+        kind = rmodel.kind(o)
+        n = len(BOX_EDGES) if kind == "box" else 4
+        for j in range(n):
+            out.append((o, kind, j))
+    return out
+
+
+def hidden_box_edges(rmodel, C):
+    """
+    Box edges on the far side, which the box itself hides.
+
+    A box has twelve edges and never shows more than nine. The other three
+    are behind it, and offering one for marking is asking the person to
+    click a line that is not in the picture -- so they click the nearest
+    line that looks like it, which is a different edge or a different
+    object, and the solve absorbs the mistake by moving the pose.
+
+    This cost two markings before it was noticed, and both times the
+    offending edge was the same one: `mattress[7]`, the top rim along
+    x = 0, which lies against the wall behind the mattress and cannot be
+    seen from anywhere in the room. It was duly offered, duly clicked, and
+    took the residual from 2.3 px to 24.3 px.
+
+    A box is convex, so the test is exact and cheap: an edge is visible if
+    at least one of the two faces meeting at it faces the camera.
+    """
+    from room_model import BOX_EDGES, BOX_FACES
+    hidden = {}
+    for o in rmodel.objects:
+        if rmodel.kind(o) != "box":
+            continue
+        c = np.asarray(rmodel.corners(o), float)
+        centre = c.mean(0)
+        front = []
+        for f in BOX_FACES:
+            fc = c[list(f)].mean(0)
+            nrm = np.cross(c[f[1]] - c[f[0]], c[f[2]] - c[f[1]])
+            nl = np.linalg.norm(nrm)
+            if nl < 1e-12:
+                front.append(False)
+                continue
+            nrm = nrm / nl
+            if nrm @ (fc - centre) < 0:        # make it point outwards
+                nrm = -nrm
+            front.append(bool(nrm @ (np.asarray(C, float) - fc) > 0))
+        flags = []
+        for e in BOX_EDGES:
+            adj = [k for k, f in enumerate(BOX_FACES)
+                   if e[0] in f and e[1] in f]
+            flags.append(not any(front[k] for k in adj))
+        hidden[id(o)] = flags
+    return hidden
+
+
 def build_order(model, rmodel, R_guess, t_guess, K, dist, W, H):
     """Which edges to offer, longest-looking first."""
     from edge_fit import floor_shadow_px
@@ -441,10 +552,16 @@ def build_order(model, rmodel, R_guess, t_guess, K, dist, W, H):
     sh = floor_shadow_px(A, B, R_guess, t_guess, K, dist)
     rv, _ = cv2.Rodrigues(R_guess)
     tv = t_guess.reshape(3, 1)
+    owners = edge_owners(rmodel)
+    hidden = hidden_box_edges(rmodel, -R_guess.T @ t_guess)
     scored = []
     for i, (a, b) in enumerate(zip(A, B)):
         if (R_guess @ a + t_guess)[2] < 0.05 or sh[i] < 18:
             continue
+        if i < len(owners):
+            o, kind, j = owners[i]
+            if kind == "box" and hidden.get(id(o), [False] * 12)[j]:
+                continue          # the box is in the way of its own edge
         p, _ = cv2.projectPoints(np.stack([a, b]), rv, tv, K, dist)
         p = p.reshape(2, 2)
         if not np.isfinite(p).all():
@@ -558,6 +675,7 @@ def main():
     ap.add_argument("--image")
     ap.add_argument("--camera")
     ap.add_argument("--model", default=os.path.join(PARENT, "room.json"))
+    ap.add_argument("--calib", default=None, help="path to the calibration for THIS camera. A drone and a phone have different intrinsics; pointing at the wrong file scales every distance by a constant and nothing in the output says so.")
     ap.add_argument("--min-len", type=float, default=15.0)
     ap.add_argument("--out", default=None,
                     help="basename for what this run writes. By default a "
@@ -624,7 +742,8 @@ def main():
         print("[ERROR] no image")
         return 1
     H, W = img.shape[:2]
-    K, dist, calib = load_calibration(W, H)
+    K, dist, calib = load_calibration(
+        W, H, **({'path': args.calib} if args.calib else {}))
     m = RoomModel.load(args.model)
     A, B, lab = model_edges(m)
     model = (A, B, lab)

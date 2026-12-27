@@ -3,7 +3,7 @@
 """
 pnl.py — pose from LINES instead of corners.
 
-    python3 "new solver/pnl.py" --selftest
+    python3 "new_solver/pnl.py" --selftest
 
 Why lines
 ---------
@@ -333,7 +333,7 @@ def selftest():
     # not a fair one, and reporting it alone would overstate what the line
     # SOLVER contributes. A corner is where two edges meet, so corners can
     # also be obtained by intersecting the fitted lines, and that gets most
-    # of the benefit without any new solver at all. Including that third
+    # of the benefit without any new_solver at all. Including that third
     # column is what separates "use the whole edge" from "solve on lines",
     # which are two different claims with two different sizes.
     print()

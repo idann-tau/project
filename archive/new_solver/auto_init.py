@@ -3,7 +3,7 @@
 """
 auto_init.py — find the camera pose in the room with NO clicking at all.
 
-    python3 "new solver/auto_init.py" --image frame.png --model room.json \
+    python3 "new_solver/auto_init.py" --image frame.png --model room.json \
             --calib camera_calibration.npz
 
 Why this file exists

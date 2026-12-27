@@ -1,6 +1,6 @@
 task: detect
 mode: train
-model: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\_work\pico_det-x.yaml
+model: pi_zero\_work\pico_det-x.yaml
 data: pi_zero\dataset_oi\dataset.yaml
 epochs: 60
 time: null
@@ -12,7 +12,7 @@ save_period: -1
 cache: false
 device: ""
 workers: 8
-project: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\runs
+project: pi_zero\runs
 name: oi_pretrain_pico
 exist_ok: true
 pretrained: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\idans\PycharmProjects\project\idan_handoff_2026-10-22\localizer\pi_zero\runs\oi_pretrain_pico
+save_dir: pi_zero\runs\oi_pretrain_pico

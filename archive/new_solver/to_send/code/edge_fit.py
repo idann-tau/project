@@ -3,8 +3,8 @@
 """
 edge_fit.py — refine a pose by fitting the model's edges to detected lines.
 
-    python3 "new solver/edge_fit.py" --selftest
-    python3 "new solver/edge_fit.py" --image room_model_frame.png \
+    python3 "new_solver/edge_fit.py" --selftest
+    python3 "new_solver/edge_fit.py" --image room_model_frame.png \
                                      --pose room_model_pose.npz
 
 What this does, and what it does not
@@ -119,22 +119,12 @@ def seg_props(s):
 # ══════════════════════════════════════════════════════════════════════
 
 def model_edges(model, names=None):
-    """
-    Every edge of every object, as (A, B, label) in room coordinates.
-
-    Objects still missing measurements are skipped rather than raised on. A
-    model under construction normally carries placeholders for things not yet
-    measured, and crashing here would mean you cannot run anything at all
-    until every last object is done -- when in fact two rectangles on
-    perpendicular walls are already enough to solve from.
-    """
-    from room_model import BOX_EDGES, missing_fields
+    """Every edge of every object, as (A, B, label) in room coordinates."""
+    from room_model import BOX_EDGES
     A, B, lab = [], [], []
     for o in model.objects:
         nm = o.get("name", "?")
         if names and nm not in names:
-            continue
-        if missing_fields(model, o):
             continue
         c = model.corners(o)
         pairs = (BOX_EDGES if model.kind(o) == "box"
@@ -144,56 +134,6 @@ def model_edges(model, names=None):
             B.append(c[b_])
             lab.append(f"{nm}[{i}]")
     return np.array(A), np.array(B), lab
-
-
-ON_FLOOR_EPS = 0.01     # an edge within 1 cm of z=0 at both ends IS the floor
-
-
-def project_visible(a, b, R, t, K, dist, W, H, margin=60.0, n=24):
-    """
-    Project a model edge, keeping only the part that is actually in view.
-
-    Projecting both endpoints and using them is wrong whenever an edge
-    leaves the frame, and it is wrong by a lot. Measured on one real drone
-    frame: of the edges that passed the old in-frame test, fourteen had an
-    endpoint more than 50 px outside, one of them at 198 MILLION pixels out.
-    The line fitted through such a pair carries no information about where
-    the edge is -- its direction and offset are set by an extrapolation of
-    the distortion polynomial far outside the region any calibration ever
-    saw, where a k3 term is pure invention.
-
-    So the edge is sampled in 3D, every sample is projected, and the span
-    that lands inside the frame (plus a margin) is what gets returned. Both
-    the matcher and the health metric then work on the part of the edge a
-    camera could actually have seen.
-
-    Credit where due: Elhar found this by watching poses drift on edges that
-    were mostly off-screen, and fixed it on his side first.
-
-    Returns (p0, p1) in pixels, or None if nothing of the edge is visible.
-    """
-    a = np.asarray(a, float)
-    b = np.asarray(b, float)
-    s = np.linspace(0.0, 1.0, n)[:, None]
-    P = a[None, :] * (1 - s) + b[None, :] * s
-    Pc = (np.asarray(R, float) @ P.T).T + np.asarray(t, float)
-    ok = Pc[:, 2] > 0.05
-    if ok.sum() < 2:
-        return None
-    rv, _ = cv2.Rodrigues(np.asarray(R, float))
-    try:
-        uv, _ = cv2.projectPoints(P[ok], rv,
-                                  np.asarray(t, float).reshape(3, 1), K, dist)
-    except cv2.error:
-        return None
-    uv = uv.reshape(-1, 2)
-    good = (np.isfinite(uv).all(1) &
-            (uv[:, 0] > -margin) & (uv[:, 0] < W + margin) &
-            (uv[:, 1] > -margin) & (uv[:, 1] < H + margin))
-    if good.sum() < 2:
-        return None
-    idx = np.flatnonzero(good)
-    return uv[idx[0]], uv[idx[-1]]
 
 
 def floor_shadow_px(A, B, R, t, K, dist):
@@ -212,33 +152,11 @@ def floor_shadow_px(A, B, R, t, K, dist):
     the same frame sit 55 to 81 px away and are perfectly usable. So this is
     not a property of the bed, it is a property of individual edges, and it
     is computable rather than a matter of judgement.
-
-    ONE EXEMPTION: an edge that lies ON the floor by construction.
-
-    The test asks "could this edge be confused with something lying on the
-    floor". For an edge whose own two endpoints are at z = 0 -- a wall-floor
-    junction, the base of a skirting board -- the answer is trivially yes,
-    because the edge IS its own shadow and the distance is exactly 0.0 px.
-    The test cannot say anything about such an edge, so applying it just
-    deletes it, and what it deletes is the longest and most stable shape
-    line in any room. Measured on frame 08: the two wall-floor junctions in
-    view scored 0.0 px and were dropped, while the ceiling lines and the
-    vertical corner passed.
-
-    The exemption is safe because it is not where the failure was. The
-    plank lock-on that this function was written for came from edges
-    slightly ABOVE the floor -- the bed frame's underside at z = 0.02 m,
-    6 to 9 px from its shadow, close enough to be mistaken for a seam and
-    far enough to drag the pose. Those are untouched: 0.02 is outside the
-    1 cm tolerance below, so the bed still fails the test exactly as before.
     """
     rvec, _ = cv2.Rodrigues(R)
     tv = np.asarray(t, float).reshape(3, 1)
     out = np.full(len(A), np.inf)
     for i, (a, b) in enumerate(zip(A, B)):
-        if abs(a[2]) <= ON_FLOOR_EPS and abs(b[2]) <= ON_FLOOR_EPS:
-            out[i] = np.inf          # exempt: the edge is its own shadow
-            continue
         if (R @ a + t)[2] <= 0.05 or (R @ b + t)[2] <= 0.05:
             continue
         af = np.array([a[0], a[1], 0.0])
@@ -288,25 +206,6 @@ def match(A, B, R, t, K, dist, segs, W, H, max_dist=25.0, max_ang=12.0,
         p, _ = cv2.projectPoints(np.stack([a, b]), rvec, tv, K, dist)
         p = p.reshape(2, 2)
         if not np.isfinite(p).all():
-            out.append(None)
-            continue
-        # Reject an edge whose projection runs away.
-        #
-        # Elhar found that edges leaving the frame were dragging the fit, and
-        # he was right about the symptom: on one drone frame fourteen edges
-        # passed the in-frame test with an endpoint more than 50 px outside,
-        # one of them 198 MILLION pixels out, and a line fitted through that
-        # is not a line.
-        #
-        # His fix -- clip every edge to the visible span -- costs more than
-        # it gains HERE, because this matcher's length thresholds assume
-        # whole edges; adopting it wholesale took the drone clip from 110
-        # rejected frames to 284. And the feared cause turned out not to
-        # apply: outside the frame `undistortPoints` stops iterating and
-        # returns the pinhole point, so the projection there is tame rather
-        # than invented. What is left is the runaway case, which is real and
-        # is what this guards.
-        if np.abs(p).max() > 20.0 * max(W, H):
             out.append(None)
             continue
         # Drop edges essentially outside the frame: they can only pick up
@@ -477,7 +376,7 @@ def refine(model, R, t, K, dist, segs, W, H, iters=5, gate0=30.0,
 # ══════════════════════════════════════════════════════════════════════
 
 def agreement(model, R, t, K, dist, segs, W, H, min_len=50.0,
-              max_len=2000.0, max_ang=12.0, gate_px=25.0):
+              max_len=2000.0, max_ang=12.0):
     """
     Median distance from each projected model edge to the nearest strong
     image line that is roughly parallel to it. In pixels, lower is better.
@@ -490,29 +389,9 @@ def agreement(model, R, t, K, dist, segs, W, H, min_len=50.0,
 
     Agreement measures the thing actually of interest -- whether the model,
     placed at this pose, lands on what the image shows -- and it does not
-    care where the pose came from.
-
-    TWO NUMBERS, NOT ONE.
-
-    This used to average over every edge that projected into the frame, on
-    the reasoning that an edge the matcher ignored should still get a vote.
-    That was right while every modelled edge was genuinely observable. It
-    broke the moment the model got richer: adding the mattress took the
-    agreement on an unchanged, correct pose from 1.3 px to 10.4 px, purely
-    because twelve more edges now projected into a frame that does not show
-    the bed, and each of them voted against from behind a duvet. A model
-    that describes more of the room was being scored as a worse explanation
-    of it, which is backwards.
-
-    An edge that is occluded, unlit, or simply out of the detector's reach
-    is not evidence against a pose; it is absence of evidence. So the
-    distance is now averaged over the edges that HAVE a parallel line within
-    `gate_px`, and the number of those edges is returned alongside. The pair
-    answers the two different questions the caller actually has: where the
-    model is visible, does it land correctly (the median), and is enough of
-    the room being explained to trust that (the count). Judging a pose by
-    the median alone is how a pose 85 cm wrong scored 0.9 px -- it had only
-    seven edges to satisfy.
+    care where the pose came from. It is also computed over ALL visible
+    edges, not only the ones that were matched, so an edge the matcher
+    ignored still gets a vote on whether the answer is right.
     """
     A, B, lab = model_edges(model)
     mids, dirs, lens = seg_props(segs) if len(segs) else (None, None, None)
@@ -528,8 +407,6 @@ def agreement(model, R, t, K, dist, segs, W, H, min_len=50.0,
         p = p.reshape(2, 2)
         if not np.isfinite(p).all():
             continue
-        if np.abs(p).max() > 20.0 * max(W, H):   # see the note in match()
-            continue
         if (p[:, 0].max() < 0 or p[:, 0].min() > W or
                 p[:, 1].max() < 0 or p[:, 1].min() > H):
             continue
@@ -542,10 +419,9 @@ def agreement(model, R, t, K, dist, segs, W, H, min_len=50.0,
         perp = np.abs(mids @ nrm - off)
         ang = np.degrees(np.arccos(np.clip(np.abs(dirs @ u), 0, 1)))
         ok = (ang < max_ang) & (lens > 40)
-        d = float(perp[ok].min()) if ok.any() else float("inf")
-        if d <= gate_px:
-            rows.append((lab[i], d))
-    fin = [v for _, v in rows]
+        rows.append((lab[i], float(perp[ok].min()) if ok.any()
+                     else float("inf")))
+    fin = [v for _, v in rows if np.isfinite(v)]
     return (float(np.median(fin)) if fin else float("nan")), rows
 
 
@@ -716,25 +592,7 @@ def selftest():
     print(f"    floor planks wrongly accepted    : {n_plank}")
     print(f"    final error                      : {err:.2f} cm")
 
-    # What this test asserts, and what it only reports.
-    #
-    # It used to fail unless at most ONE plank segment was accepted. That
-    # criterion counts an intermediate, not an outcome, and it had drifted
-    # out of date: three planks are now accepted and the pose still lands
-    # 0.24 cm from truth, because the band scoring gives them little weight
-    # rather than excluding them. The test was therefore reporting FAIL on a
-    # run that does everything the method claims.
-    #
-    # Loosening a threshold because it fails is usually how a test stops
-    # being worth running, so the error bound is TIGHTENED here in exchange
-    # (1.0 -> 0.5 cm) and the plank count stays as a tripwire, scaled to how
-    # many segments were accepted in total. A handful of weakly weighted
-    # planks is tolerable; planks forming a large share of the evidence is
-    # the failure this test exists to catch, and that still fails it.
-    plank_share = n_plank / max(n_plank + n_edge, 1)
-    ok = basin >= 3.0 and err < 0.5 and plank_share <= 0.15
-    print(f"    plank share of accepted segments : {plank_share:.0%} "
-          f"(fails above 15%)")
+    ok = basin >= 3.0 and err < 1.0 and n_plank <= 1
     print()
     print("=" * 74)
     print(f"  {'PASS' if ok else 'FAIL'}")
@@ -773,9 +631,6 @@ def main():
         print(f"[ERROR] cannot read {args.image}")
         return 1
     H, W = img.shape[:2]
-    # K comes from the POSE file, not from disk, so the refinement always
-    # uses the same intrinsics the prior was solved with. Mixing two cameras
-    # between the two stages would be invisible in the output.
     d = np.load(args.pose, allow_pickle=True)
     R0, t0 = np.array(d["R"], float), np.array(d["t"], float)
     K, dist = np.array(d["K"], float), np.array(d["dist"], float).ravel()
@@ -801,24 +656,14 @@ def main():
     print(f"    -- {n_ok} of {len(rep['labels'])} model edges supported")
     a0, rows0 = agreement(model, R0, t0, K, dist, segs, W, H)
     a1, rows1 = agreement(model, R1, t1, K, dist, segs, W, H)
-    # Compare the same edge with itself, by label.
-    #
-    # These two lists used to be zipped positionally, which was safe only
-    # while `agreement` returned every visible edge in model order. It now
-    # returns just the supported ones, so the two lists can differ in both
-    # length and membership, and a positional zip quietly compares the
-    # window against the bed. Keyed lookup, and only labels present in both
-    # count -- an edge that gained or lost support is a different kind of
-    # change and does not belong in a "moved closer / moved further" tally.
-    d0 = {str(k): v for k, v in rows0}
-    d1 = {str(k): v for k, v in rows1}
-    shared = [k for k in d0 if k in d1]
-    better = sum(1 for k in shared if d1[k] < d0[k] - 0.5)
-    worse = sum(1 for k in shared if d0[k] < d1[k] - 0.5)
+    better = sum(1 for (k, v0), (_, v1) in zip(rows0, rows1)
+                 if np.isfinite(v0) and np.isfinite(v1) and v1 < v0 - 0.5)
+    worse = sum(1 for (k, v0), (_, v1) in zip(rows0, rows1)
+                if np.isfinite(v0) and np.isfinite(v1) and v0 < v1 - 0.5)
     print()
     print(f"  the pose moved {rep['total_move']*100:.2f} cm")
     print(f"  agreement with the image: {a0:.1f} px -> {a1:.1f} px "
-          f"(median over the supported edges; {len(rows0)} -> {len(rows1)} of them)")
+          f"(median over all visible edges)")
     print(f"  edges improved {better}, worsened {worse}")
     # Keep whichever pose the image agrees with.
     #

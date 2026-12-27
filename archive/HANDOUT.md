@@ -23,18 +23,18 @@
 |---|---|
 | `room_model.py` | מגדיר את המודל, מצייר אותו, בודק אותו |
 | `rect_pnp.py` | PnP על פינות + תקציב הדיוק של השיטה |
-| `new solver/pnl.py` | **PnL** — תנוחה מקווים, Levenberg–Marquardt |
-| `new solver/edge_fit.py` | LSD, התאמת קטעים לצלעות, עידון |
-| `new solver/mark_edges.py` | סימון ידני של צלעות, אתחול, פתרון |
+| `new_solver/pnl.py` | **PnL** — תנוחה מקווים, Levenberg–Marquardt |
+| `new_solver/edge_fit.py` | LSD, התאמת קטעים לצלעות, עידון |
+| `new_solver/mark_edges.py` | סימון ידני של צלעות, אתחול, פתרון |
 
 לכל אחד יש `--selftest` שרץ בלי מצלמה ובלי חדר ומדפיס את המדידות שעליהן
 הכל נשען. **תריץ אותם קודם** — הם מסבירים את השיטה טוב יותר מכל טקסט.
 
 ```
 python3 room_model.py --selftest
-python3 "new solver/pnl.py" --selftest
-python3 "new solver/edge_fit.py" --selftest
-python3 "new solver/mark_edges.py" --selftest
+python3 "new_solver/pnl.py" --selftest
+python3 "new_solver/edge_fit.py" --selftest
+python3 "new_solver/mark_edges.py" --selftest
 ```
 
 ---
@@ -45,8 +45,8 @@ python3 "new solver/mark_edges.py" --selftest
 python3 room_model.py --model club.json --check     # המספרים
 python3 room_model.py --model club.json --view      # תלת־ממד ומבט־על
 
-python3 "new solver/mark_edges.py" --camera 0 --model club.json
-python3 "new solver/edge_fit.py" --image FRAME --pose POSE \
+python3 "new_solver/mark_edges.py" --camera 0 --model club.json
+python3 "new_solver/edge_fit.py" --image FRAME --pose POSE \
         --min-len 15 --model club.json --truth X Y Z
 ```
 
@@ -108,7 +108,7 @@ x=0  =  הקיר הקצר  (5.934 מ')   מרחקים לאורכו הם y
 מדלג על כל שלב ההתאמה. זה ארבע התאמות צלעות ישירות לתוך הפותר:
 
 ```python
-import sys; sys.path.insert(0, "new solver")
+import sys; sys.path.insert(0, "new_solver")
 from room_model import RoomModel
 from edge_fit  import model_edges
 from mark_edges import solve_from_edges

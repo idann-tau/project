@@ -29,12 +29,12 @@ right sometimes, and wrong in ways that look wrong.
         --their-model room.json \
         --model partner_room_model.json \
         --calib camera_calibration_neo.npz \
-        --solver "code/new solver" \
+        --solver "code/new_solver" \
         -o auto_boot.npz
 
 Then their tracker takes it from there, unchanged:
 
-    python "code/new solver/live_track.py" --source video/drone_test.mp4 \
+    python "code/new_solver/live_track.py" --source video/drone_test.mp4 \
         --model room.json --calib camera_calibration_neo.npz \
         --bootstrap auto_boot.npz
 """
@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--their-model", required=True, help="their room.json")
     ap.add_argument("--model", required=True, help="detector-format model json")
     ap.add_argument("--calib", required=True, help="their *.npz calibration")
-    ap.add_argument("--solver", required=True, help="their 'new solver' folder")
+    ap.add_argument("--solver", required=True, help="their 'new_solver' folder")
     ap.add_argument("-o", "--out", default="auto_boot.npz")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--max-frames", type=int, default=600)

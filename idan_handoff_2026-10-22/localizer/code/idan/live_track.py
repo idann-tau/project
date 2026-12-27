@@ -4,16 +4,16 @@
 live_track.py — six degrees of freedom, live, with no clicking per frame.
 
     # phone or webcam, bootstrapped from a pose you already solved
-    python3 "new solver/live_track.py" --source 0 --model room.json \
+    python3 "new_solver/live_track.py" --source 0 --model room.json \
             --calib camera_calibration.npz \
-            --bootstrap "new solver/final08_pose.npz"
+            --bootstrap "new_solver/final08_pose.npz"
 
     # a drone video, same thing
-    python3 "new solver/live_track.py" --source test5.mp4 --model room.json \
+    python3 "new_solver/live_track.py" --source test5.mp4 --model room.json \
             --calib camera_calibration_neo.npz --bootstrap pose.npz
 
     # no pose to start from: click the edges once on the first frame
-    python3 "new solver/live_track.py" --source 0 --model room.json \
+    python3 "new_solver/live_track.py" --source 0 --model room.json \
             --calib camera_calibration.npz --bootstrap-click
 
 What is automatic and what is not

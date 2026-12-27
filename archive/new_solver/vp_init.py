@@ -3,7 +3,7 @@
 """
 vp_init.py — bootstrap the pose with NO clicking, using the room's own axes.
 
-    python3 "new solver/vp_init.py" --image frame.png --model room.json \
+    python3 "new_solver/vp_init.py" --image frame.png --model room.json \
             --calib camera_calibration.npz
 
 Why this exists, and why the previous attempt failed
