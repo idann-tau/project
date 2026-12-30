@@ -22,7 +22,7 @@
 
 **הפותר הישן** (`new_solver/`) — ‏`pnl`, ‏`edge_fit`, ‏`live_track`, ‏`mark_edges`,
 ‏`vp_init`. הגרסה שרצה היום נמצאת ב-`idan_handoff_2026-10-22/localizer/code/`,
-ושם היא ממשיכה להתפתח. שימו לב לרווח בשם התיקייה — מרכאות בכל פקודה.
+ושם היא ממשיכה להתפתח. (השם היה `new solver` עם רווח ושונה ב-27.12 לפי הערת ישראל.)
 
 **דוחות וסקריפטים חד-פעמיים** (`make_report.py`, `make_summary.py`,
 `make_delivery.py`, `make_flythrough.py`, `score_*.py`) — ייצרו קבצים שכבר הוגשו.
